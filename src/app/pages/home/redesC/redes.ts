@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ColaboracionService } from '../../../services/colaboracion.service'; // Ajusta la ruta
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-consulta-colaboraciones',
@@ -13,7 +14,7 @@ export class RedesComponent implements OnInit {
 
   listaColaboraciones: any[] = [];
 
-  constructor(private colaboracionService: ColaboracionService) { }
+  constructor(private colaboracionService: ColaboracionService,  private router: Router) { }
 
   ngOnInit(): void {
     this.obtenerColaboraciones();
@@ -38,4 +39,9 @@ export class RedesComponent implements OnInit {
       alert('El archivo no está disponible.');
     }
   }
+
+  public regresarMenu() {
+  this.router.navigate(['/home']);
+}
+
 }
