@@ -6,6 +6,27 @@ import { CafeService } from '../../../services/cafe.service';
 import { RouterModule } from '@angular/router';
 import { Location } from '@angular/common';
 import { SimuladorService } from '../../../services/simulador.service';
+import { Router } from '@angular/router';
+
+export interface ResultadoSimulacion {
+  inversionPuestaPunto: number;
+  mermaTrilla: number;
+  mermaTostado: number;
+  pesoFinal: number;
+  costoEmpaqueTotal: number;
+  costoLogisticaTotal: number;
+  precioADICAM: number;
+  utilidadTradicional: number;
+  utilidadADICAM: number;
+  viabilidad: string;
+  // Campos nuevos que te faltaban:
+  costoTrilla: number;
+  costoTostado: number;
+  costoMolido: number;
+  costoFitosanitarios: number;
+  costoEmbalajeLiner: number;
+  costoEmpacadoEtiquetado: number;
+}
 
 @Component({
   selector: 'app-productores',
@@ -32,6 +53,7 @@ export class ProductoresComponent implements OnInit {
   tipoCafe: string = 'pergamino';
   calidad: string = 'comercial';
   certificacion: string = 'ninguna';
+  
   
   factoresCalidad: any = { comercial: 1, primera: 1.15, especial: 1.30 };
   factoresCertificacion: any = { ninguna: 1, organico: 1.15, comercioJusto: 1.10 };
@@ -64,17 +86,31 @@ export class ProductoresComponent implements OnInit {
   paisesDestino = ['USA', 'Alemania', 'Japón', 'Canadá', 'España'];
 
   // Resultados del Simulador
-  res = {
-    inversionPuestaPunto: 0,
-    mermaTrilla: 0, mermaTostado: 0, pesoFinal: 0,
-    costoEmpaqueTotal: 0, costoLogisticaTotal: 0,
-    precioADICAM: 0, utilidadTradicional: 0, utilidadADICAM: 0,
-    viabilidad: 'Rojo'
-  };
+ // Dentro de tu clase ProductoresComponent
+res: ResultadoSimulacion = {
+  inversionPuestaPunto: 0,
+  mermaTrilla: 0, 
+  mermaTostado: 0, 
+  pesoFinal: 0,
+  costoEmpaqueTotal: 0, 
+  costoLogisticaTotal: 0,
+  precioADICAM: 0, 
+  utilidadTradicional: 0, 
+  utilidadADICAM: 0,
+  viabilidad: 'Rojo',
+  // Inicializa los nuevos campos
+  costoTrilla: 0,
+  costoTostado: 0,
+  costoMolido: 0,
+  costoFitosanitarios: 0,
+  costoEmbalajeLiner: 0,
+  costoEmpacadoEtiquetado: 0
+};
+  
 
   readonly KILOS_POR_QUINTAL = 46;
 
-  constructor(private cafeService: CafeService, private location: Location, private simuladorService: SimuladorService) {}
+  constructor(private cafeService: CafeService, private location: Location, private simuladorService: SimuladorService,  private router: Router) {}
 
   ngOnInit(): void {
     this.obtenerPrecioReal();
@@ -175,4 +211,9 @@ obtenerPrecioSegmentoFrontend(segmento: string): number {
       }
     });
     }
+
+    public regresarMenu() {
+  this.router.navigate(['/home']);
+}
+
 }
