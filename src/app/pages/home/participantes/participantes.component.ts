@@ -52,4 +52,8 @@ export class ParticipantesComponent implements OnInit {
       default: return 'bg-secondary text-white';
     }
   }
+
+  public regresarMenu() {
+  this.router.navigate(['/home']);
+}
 }
