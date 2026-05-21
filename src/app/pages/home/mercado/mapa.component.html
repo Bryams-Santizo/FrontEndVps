@@ -7,352 +7,238 @@
 </nav>
 
 <nav class="navbar-inferior">
-  <div class="titulo-navbar">
-    Mercados
+  <div class="nav-content">
+    <button class="btn-regreso" (click)="regresarMenu()">
+      <i class="fas fa-home"></i> <span>Volver al Inicio</span>
+    </button>
+    <div class="nav-titulo">Mercados de café</div>
   </div>
 </nav>
 
-<div class="globo-page">
+<div class="globo-page main-layout">
 
-  <!-- PANEL IZQUIERDO -->
-  <aside class="sidebar sidebar-left">
-
+  <aside class="sidebar-left">
     <h2 class="sidebar-title">Filtros de Mercado</h2>
 
-    <!-- Tipo de mercado -->
     <div class="market-selector">
-      <button (click)="setMarket('nacional')" 
-              [class.active]="selectedMarket === 'nacional'" 
-              class="btn-toggle">
-        NACIONAL
-      </button>
-
-      <button (click)="setMarket('internacional')" 
-              [class.active]="selectedMarket === 'internacional'" 
-              class="btn-toggle">
-        INTERNACIONAL
-      </button>
+      <button (click)="setMarket('nacional')" [class.active]="selectedMarket === 'nacional'" class="btn-toggle">NACIONAL</button>
+      <button (click)="setMarket('internacional')" [class.active]="selectedMarket === 'internacional'" class="btn-toggle">INTERNACIONAL</button>
     </div>
 
     <hr class="divider">
 
-    <!-- Segmentos -->
-    <div class="market-list">
-      <h3 class="section-label">Selecciona Segmento</h3>
-
-      <button *ngFor="let s of segmentsData"
-              (click)="selectSegment(s)"
-              [class.active]="selectedSegment?.id === s.id"
-              class="btn-market-card">
-        {{ s.nombre }}
-      </button>
-    </div>
-
-    <!-- ESTRUCTURA TÉCNICA (DINÁMICA DESDE JSON) -->
-    <div class="detailed-market-info" *ngIf="technicalData.length">
-
-      <h3 class="section-label-gold">Estructura Técnica</h3>
-
+    <div class="detailed-market-info">
+      <h3 class="section-label-gold">Estructura Técnica de Mercados</h3>
       <div class="accordion-container">
-
-        <details *ngFor="let t of technicalData"
-                 class="market-details"
-                 [open]="selectedSegment?.id === t.id">
-
-          <summary class="market-summary">
-            {{ t.titulo }}
-          </summary>
-
+        <details class="market-details" *ngFor="let s of segmentsData" [open]="selectedSegment?.id === s.id">
+          <summary class="market-summary" (click)="selectSegment(s)">{{ s.nombre }}</summary>
           <div class="accordion-content">
-
-            <div *ngFor="let b of t.bloques" class="sub-section">
-
-              <span class="badge-tech">{{ b.tipo }}</span>
-
-              <p *ngIf="b.texto" class="text-mini">
-                {{ b.texto }}
-              </p>
-
-              <ul *ngIf="b.lista" class="tech-list">
-                <li *ngFor="let li of b.lista">
-                  {{ li }}
-                </li>
-              </ul>
-
+            <div class="sub-section">
+              <span class="badge-tech">Características</span>
+              <p class="text-mini">{{ s.definicion }}</p>
+              <table class="market-compare-table">
+                <tbody>
+                  <tr>
+                    <td><strong>Precio:</strong></td>
+                    <td>{{ selectedMarket === 'nacional' ? s.nacional?.precio : s.internacional?.precio }}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Normativa:</strong></td>
+                    <td>{{ selectedMarket === 'nacional' ? s.nacional?.normativa : s.internacional?.normativa }}</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
 
+            <div class="sub-section">
+              <span class="badge-tech">Requisitos</span>
+              <ul class="tech-list-mini">
+                <li *ngFor="let req of s.requisitos">{{ req }}</li>
+              </ul>
+            </div>
+
+            <div class="sub-section">
+              <span class="badge-tech">Economía</span>
+              <p class="text-mini"><strong>Riesgos:</strong> {{ s.economia?.riesgos }}</p>
+            </div>
           </div>
-
         </details>
-
       </div>
     </div>
 
-    <!-- Nichos -->
     <div class="market-list fade-in" *ngIf="selectedSegment">
       <h3 class="section-label-gold">Nichos de Alto Valor</h3>
-
-      <button *ngFor="let n of getNichesForSegment(selectedSegment.id)"
-              (click)="selectNiche(n)"
-              [class.active]="selectedNiche?.nombre === n.nombre"
+      <button *ngFor="let n of getNichesForSegment(selectedSegment.id)" 
+              (click)="selectNiche(n)" 
+              [class.active]="selectedNiche?.nombre === n.nombre" 
               class="btn-niche-card">
         {{ n.nombre }}
       </button>
     </div>
-
   </aside>
 
-
-  <!-- GLOBO -->
-  <main class="globe-wrapper">
-    <div id="coffee-globe"></div>
-
-    <div class="view-indicator">
-      {{ selectedMarket === 'nacional'
-        ? 'MÉXICO: ANÁLISIS POR ESTADO'
-        : 'MUNDIAL: ANÁLISIS DE EXPORTACIÓN' }}
+  <main class="center-content">
+    <div class="globe-container">
+      <div id="coffee-globe"></div>
+      <div class="view-indicator">
+        {{ selectedMarket === 'nacional' ? 'MÉXICO: ANÁLISIS POR ESTADO' : 'GIRA EL MAPA PARA VISUALIZAR LOS PAISES' }}
+      </div>
     </div>
+
+    <section id="info-section-bottom" class="info-section-bottom">
+      <div class="info-detail-card-wide fade-in" *ngIf="activeDetail; else placeholderDetail">
+        <div class="card-header-detail">
+          <h2 class="title-gold">{{ activeDetail.nombre }}</h2>
+          <span class="badge-context">{{ selectedMarket === 'nacional' ? 'Mercado Local' : 'Destino Global' }}</span>
+        </div>
+        
+        <div class="grid-detalles">
+          <div class="info-item box-styled">
+            <div class="info-item-header">
+              <span class="icon-det">👤</span>
+              <label>{{ selectedMarket === 'nacional' ? 'Perfil del Consumidor' : 'Perfil del Mercado' }}</label>
+            </div>
+            <p>{{ activeDetail.perfil }}</p>
+          </div>
+          
+          <div class="info-item box-styled">
+            <div class="info-item-header">
+              <span class="icon-det">💼</span>
+              <label>{{ selectedMarket === 'nacional' ? 'Canal de Ventas' : 'Requisitos Requeridos' }}</label>
+            </div>
+            <p>{{ activeDetail.canal }}</p>
+          </div>
+          
+          <div class="info-item box-styled">
+            <div class="info-item-header">
+              <span class="icon-det">🚚</span>
+              <label>{{ selectedMarket === 'nacional' ? 'Logística y Eventos' : 'Ventana de Compra' }}</label>
+            </div>
+            <p>{{ activeDetail.logistica }}</p>
+          </div>
+          
+          <div class="info-item box-styled">
+            <div class="info-item-header">
+              <span class="icon-det">💰</span>
+              <label>{{ selectedMarket === 'nacional' ? 'Precios de Referencia' : 'Competencia Directa' }}</label>
+            </div>
+            <p>{{ activeDetail.precios }}</p>
+          </div>
+        </div>
+        
+        <div class="info-item-full box-styled-full">
+          <div class="info-item-header">
+            <span class="icon-det">🏢</span>
+            <label>Directorio de Actores Clave y Enlaces de Interés</label>
+          </div>
+          <div class="directorio-tags">
+            <ng-container *ngFor="let actor of activeDetail.directorioProcesado">
+              <a *ngIf="actor.isLink; else plainText" [href]="actor.url" target="_blank" class="tag-actor">
+                {{ actor.text }} 🔗
+              </a>
+              <ng-template #plainText>
+                <span class="tag-actor">{{ actor.text }}</span>
+              </ng-template>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #placeholderDetail>
+        <div class="info-detail-card-wide placeholder-detail-state">
+          <div class="placeholder-icon">☕</div>
+          <h2 class="title-gold">Información del Destino Comercial</h2>
+          <p>Selecciona un país o estado de la lista o interactúa con el globo.</p>
+        </div>
+      </ng-template>
+    </section>
   </main>
 
-
-  <!--  PANEL DERECHO -->
-  <aside class="sidebar sidebar-right" *ngIf="selectedSegment">
-
-    <div class="info-content fade-in">
-
-      <div class="header-segment">
-        <span class="badge-category">{{ selectedMarket | uppercase }}</span>
-        <h2 class="info-title">{{ selectedSegment.nombre }}</h2>
+  <aside class="sidebar-right"> 
+    <div class="panel-header">
+      <span class="badge-category">Inteligencia Comercial</span>
+      <h3 class="section-label">Destinos Clave</h3>
+    </div>
+    
+    <div class="destinos-grid">
+      <div *ngIf="!selectedSegment" class="placeholder-box">
+        <p>Seleccione un segmento técnico para cargar destinos...</p>
       </div>
 
-      <div class="gold-line"></div>
-
-      <!--  TABS -->
-      <div class="tabs-container">
-        <button (click)="activeTab = 'caracteristicas'" 
-                [class.active]="activeTab === 'caracteristicas'">
-          Características
-        </button>
-
-        <button (click)="activeTab = 'requisitos'" 
-                [class.active]="activeTab === 'requisitos'">
-          Requisitos
-        </button>
-
-        <button (click)="activeTab = 'economia'" 
-                [class.active]="activeTab === 'economia'">
-          Economía
-        </button>
-      </div>
-
-      <!-- CONTENIDO -->
-      <div class="tab-content">
-
-        <div *ngIf="activeTab === 'caracteristicas'">
-          <p class="market-desc">{{ selectedSegment.descripcion }}</p>
-
-          <div class="analysis-card">
-            <h4>Precio</h4>
-            <p>{{ selectedSegment.indicadores.precio }}</p>
-          </div>
-
-          <div class="analysis-card">
-            <h4>Comercialización</h4>
-            <p>{{ selectedSegment.indicadores.dominio }}</p>
-          </div>
+      <ng-container *ngIf="selectedSegment">
+        <div *ngFor="let destino of currentDestinosList; let i = index" 
+             class="destino-item fade-in" 
+             [class.selected-item]="selectedLocation === destino">
+          
+          <button class="destino-info-btn" (click)="mostrarDetalle(destino)">
+            <span class="rank-number">#{{ i + 1 }}</span>
+            <span class="destino-name">{{ destino }}</span>
+          </button>
+          
+          <button class="btn-graph-trigger" (click)="mostrarDetalle(destino)" title="Ver Analítica">📊</button>
         </div>
 
-        <div *ngIf="activeTab === 'requisitos'">
-          <div class="analysis-card">
-            <p><strong>Calidad:</strong> {{ selectedSegment.indicadores.entrada }}</p>
-            <p><strong>Normativa:</strong> {{ selectedSegment.detallesExtendidos.normativa }}</p>
-            <p><strong>Logística:</strong> {{ selectedSegment.detallesExtendidos.logistica }}</p>
-          </div>
+        <div *ngIf="currentDestinosList.length === 0" class="placeholder-box">
+          <p class="placeholder-text">No hay destinos disponibles para este segmento.</p>
         </div>
-
-        <div *ngIf="activeTab === 'economia'">
-          <div class="analysis-card">
-            <p><strong>Volumen:</strong> {{ selectedSegment.indicadores.volumen }}</p>
-            <p><strong>Actor Clave:</strong> {{ selectedSegment.indicadores.dominio }}</p>
-          </div>
-        </div>
-
-      </div>
-
-      <!--  DESTINOS -->
-      <h3 class="section-label-gold">
-        {{ selectedMarket === 'nacional'
-          ? 'ESTADOS ESTRATÉGICOS'
-          : 'DESTINOS LÍDERES' }}
-      </h3>
-
-      <div class="items-grid">
-        <div *ngFor="let item of (selectedMarket === 'nacional'
-                                ? selectedSegment.estados
-                                : selectedSegment.paises)"
-             (click)="selectLocation(item)"
-             class="badge-item-gold clickable">
-          {{ item }}
-        </div>
-      </div>
-
+      </ng-container>
     </div>
   </aside>
-
-
-  <!--  PANEL VACÍO -->
-  <aside class="sidebar sidebar-right" *ngIf="!selectedSegment">
-    <div class="empty-state">
-      <p>Seleccione un segmento para iniciar.</p>
-    </div>
-  </aside>
-
 </div>
 
-
-
-<!--  PANEL INFERIOR COMPLETO -->
-<div class="bottom-panel" *ngIf="selectedLocation">
-
-  <!-- ========================= -->
-  <!--  HEADER -->
-  <!-- ========================= -->
+<div id="analisis-mercado-inferior" class="bottom-panel" *ngIf="selectedLocation">
   <div class="bottom-header">
-
     <div class="header-left">
-      <h2>{{ selectedLocation }}</h2>
-      <p class="hint">GIRA EL MAPA PARA VISUALIZAR LOS PAÍSES</p>
+      <h2>Análisis: {{ selectedLocation }}</h2>
+      <p class="hint">Indicadores de rentabilidad y acceso al mercado</p>
     </div>
-
-    <!--  BOTÓN A LA DERECHA -->
-  <div class="header-right">
-
-  <div 
-    routerLink="/certificaciones"
-    style="
-      background: linear-gradient(135deg, #1a3c6d, #0d1f38);
-      border-left: 4px solid #ffd700;
-      border: 1px solid rgba(255,215,0,0.35);
-      border-radius: 10px;
-      padding: 12px 14px;
-      cursor: pointer;
-      max-width: 260px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.35);
-      transition: all 0.25s ease;
-    "
-
-    onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.5)'"
-    onmouseout="this.style.transform='none'; this.style.boxShadow='0 4px 14px rgba(0,0,0,0.35)'"
-  >
-
-    <p style="
-      font-size: 0.7rem;
-      color: #e0f2fe;
-      margin: 0 0 6px 0;
-      line-height: 1.3;
-    ">
-      ¿QUIERES EVALUAR TUS COMPETENCIAS PARA ACCEDER A ESTE SEGMENTO DE MERCADO?
-    </p>
-
-    <span style="
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #ffd700;
-      letter-spacing: 0.4px;
-    ">
-      Ir a Certificaciones →
-    </span>
-
+    <div class="header-right">
+      <div class="btn-certificaciones-box" routerLink="/certificaciones">
+        <p>¿QUIERES EVALUAR TUS COMPETENCIAS?</p>
+        <span>Ir a Certificaciones →</span>
+      </div>
+    </div>
   </div>
 
-</div>
-
-  </div>
-
-
-  <!-- ========================= -->
-  <!--  CONTENIDO -->
-  <!-- ========================= -->
   <div class="bottom-content">
-
-    <!--  NACIONAL -->
-    <div *ngIf="selectedMarket === 'nacional'">
-
-      <p><strong>Perfil del consumidor:</strong> {{ locationData.perfil }}</p>
-      <p><strong>Canal de ventas:</strong> {{ locationData.canal }}</p>
-      <p><strong>Logística:</strong> {{ locationData.logistica }}</p>
-      <p><strong>Precios:</strong> {{ locationData.precios }}</p>
-      <p><strong>Actores clave:</strong> {{ locationData.actores }}</p>
-
+    <div class="table-side">
       <div class="market-table">
-        <h4>Condiciones del Mercado</h4>
+        <h4>Condiciones Contractuales</h4>
         <table>
-          <tr>
-            <th>Concepto</th>
-            <th>Nacional 🇲🇽</th>
-          </tr>
-          <tr>
-            <td>Precio y Moneda</td>
-            <td>MXN, basado en centrales de abasto</td>
-          </tr>
-          <tr>
-            <td>Normativa</td>
-            <td>NOM-149-SCFI</td>
-          </tr>
-          <tr>
-            <td>Contratación</td>
-            <td>Facturación SAT</td>
-          </tr>
-          <tr>
-            <td>Logística</td>
-            <td>Transporte terrestre</td>
-          </tr>
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Descripción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="selectedMarket === 'nacional'">
+              <td>Logística</td>
+              <td>Transporte Terrestre Consolidado</td>
+            </tr>
+            <tr *ngIf="selectedMarket === 'internacional'">
+              <td>Moneda</td>
+              <td>USD - Bolsa NY (Contrato C)</td>
+            </tr>
+            <tr>
+              <td>Normativa</td>
+              <td>{{ selectedMarket === 'nacional' ? 'NOM-149-SCFI' : 'FDA / EUDR (Cero Deforestación)' }}</td>
+            </tr>
+            <tr>
+              <td>Acceso</td>
+              <td>{{ activeDetail?.canal }}</td>
+            </tr>
+          </tbody>
         </table>
       </div>
-
+      <p class="actores-label"><strong>Actores Registrados:</strong> {{ locationData.actores }}</p>
     </div>
 
-    <!-- INTERNACIONAL -->
-    <div *ngIf="selectedMarket === 'internacional'">
-
-      <p><strong>Perfil del mercado:</strong> {{ locationData.perfil }}</p>
-      <p><strong>Requisitos:</strong> {{ locationData.requisitos }}</p>
-      <p><strong>Ventana de compra:</strong> {{ locationData.ventana }}</p>
-      <p><strong>Competencia:</strong> {{ locationData.competencia }}</p>
-      <p><strong>Actores clave:</strong> {{ locationData.actores }}</p>
-
-      <div class="market-table">
-        <h4>Condiciones del Mercado</h4>
-        <table>
-          <tr>
-            <th>Concepto</th>
-            <th>Internacional</th>
-          </tr>
-          <tr>
-            <td>Precio y Moneda</td>
-            <td>USD + Bolsa NY</td>
-          </tr>
-          <tr>
-            <td>Normativa</td>
-            <td>FDA / EUDR</td>
-          </tr>
-          <tr>
-            <td>Contratación</td>
-            <td>Contratos GCA/NCA</td>
-          </tr>
-          <tr>
-            <td>Logística</td>
-            <td>Exportación marítima (FCL)</td>
-          </tr>
-        </table>
+    <div class="chart-side">
+      <h4>Viabilidad y Demanda (%)</h4>
+      <div class="chart-box">
+        <canvas id="marketChart"></canvas>
       </div>
-
     </div>
-
   </div>
-
-  <div class="chart-container">
-    <canvas id="marketChart"></canvas>
-  </div>
-
 </div>
