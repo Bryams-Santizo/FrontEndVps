@@ -1,5 +1,5 @@
 /* ========================================================== */
-/*  NAVBARS */
+/* 🔝 NAVBARS */
 /* ========================================================== */
 
 .navbar-superior { 
@@ -12,7 +12,7 @@
     height: 60px; 
 }
 
-/*  NAVBAR INFERIOR CORREGIDO */
+/* 🔥 NAVBAR INFERIOR CORREGIDO */
 .navbar-inferior { 
     background: #003b6f; 
     color: #fff; 
@@ -22,7 +22,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: nowrap; /*  evita que se bajen */
+    flex-wrap: nowrap; /* 🔥 evita que se bajen */
 }
 
 /* Título */
@@ -54,7 +54,7 @@
 
 
 /* ========================================================== */
-/*  CONTENEDOR PRINCIPAL */
+/* 📦 CONTENEDOR PRINCIPAL */
 /* ========================================================== */
 
 .contenedor-principal-mapa { 
@@ -72,7 +72,7 @@
 
 
 /* ========================================================== */
-/*  MAPA */
+/* 🗺️ MAPA */
 /* ========================================================== */
 
 #map-container { 
@@ -85,7 +85,7 @@
 
 
 /* ========================================================== */
-/*  ELEMENTOS */
+/* 📊 ELEMENTOS */
 /* ========================================================== */
 
 .item-info { 
@@ -109,7 +109,7 @@
 
 
 /* ========================================================== */
-/*  MODAL */
+/* 🪟 MODAL */
 /* ========================================================== */
 
 .modal-content {
@@ -119,12 +119,12 @@
 
 
 /* ========================================================== */
-/*  RESPONSIVE (MÓVIL) */
+/* 📱 RESPONSIVE (MÓVIL) */
 /* ========================================================== */
 
 @media screen and (max-width: 768px) {
 
-    /*  NAVBAR RESPONSIVE */
+    /* 🔥 NAVBAR RESPONSIVE */
     .navbar-inferior {
         flex-direction: column;
         align-items: flex-start;
@@ -203,4 +203,58 @@
 .btn-outline-light.active {
     background-color: white;
     color: #003b6f;
+}
+.navbar-inferior {
+  background: #002147; /* Azul profundo profesional */
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  border-bottom: 3px solid #ffc107; /* Un toque de contraste tipo 'warning' */
+}
+
+.titulo-navbar {
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-left: 20px;
+  letter-spacing: 0.5px;
+}
+
+/* Botón personalizado de Inicio */
+.btn-nav-custom {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-nav-custom:hover {
+  background: #ffc107;
+  color: #000;
+}
+
+/* Botones de navegación (Estado activo mejorado) */
+.nav-botones .btn-outline-light {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: white;
+  margin-left: 10px;
+  border-radius: 4px;
+}
+
+.nav-botones .btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.nav-botones .btn-outline-light.active {
+  background: #ffc107 !important;
+  color: #000 !important;
+  border-color: #ffc107;
+  font-weight: bold;
 }
