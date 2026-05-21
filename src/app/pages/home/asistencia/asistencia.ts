@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { AsistenciaService } from '../../../services/asistencia.service';
 import { CommonModule, SlicePipe } from '@angular/common'; // Importa el pipe específicamente si es necesario
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-asistencia-publico',
@@ -14,7 +15,7 @@ import { FormsModule } from '@angular/forms';
   ],
 })
 export class AsistenciaComponent {
-
+tipoServicio: string = '';
   mostrarOtro: boolean = false;
   campoOtro: string = '';
 
@@ -23,12 +24,13 @@ export class AsistenciaComponent {
   nombreSolicitante: '',
   emailSolicitante: '', // <-- Inicializar
   tipoSolicitante: '',
+  tipoServicio: '',
   problemaEspecifico: '',
   ubicacion: '',
   estatus: 'PENDIENTE'
 };
 
-  constructor(private asistenciaService: AsistenciaService) {}
+  constructor(private asistenciaService: AsistenciaService, private router: Router) {}
 
   manejarCambioTipo() {
     this.mostrarOtro = this.solicitud.tipoSolicitante === 'Otro';
@@ -54,6 +56,11 @@ export class AsistenciaComponent {
       },
       error: (err) => alert("Hubo un error al enviar su solicitud.")
     });
+
+    if (!this.tipoServicio) {
+  alert("Seleccione un tipo de servicio.");
+  return;
+}
   }
 
   limpiarFormulario() {
@@ -66,4 +73,14 @@ export class AsistenciaComponent {
     this.campoOtro = '';
     this.mostrarOtro = false;
   }
+
+  cambiarServicio() {
+  // Guardamos también en la solicitud para enviarlo al backend
+  this.solicitud.tipoServicio = this.tipoServicio;
+}
+
+public regresarMenu() {
+  this.router.navigate(['/home']);
+}
+
 }
