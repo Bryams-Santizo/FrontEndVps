@@ -215,3 +215,53 @@ body {
         font-size: 1.3em;
     }
 }
+
+
+/* Contenedor principal de la barra */
+.navbar-global-cafe {
+  background: #002147; /* Azul institucional TecNM */
+  padding: 12px 25px;
+  display: flex;
+  align-items: center;
+  border-bottom: 4px solid #003b6f; /* Línea de contraste */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  width: 100%;
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* El botón de regreso estilizado */
+.btn-regreso {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 8px 20px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-regreso:hover {
+  background: #003b6f;
+  color: #000000;
+  transform: translateX(-5px); /* Pequeño efecto de movimiento */
+}
+
+/* El título */
+.nav-titulo {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-left: 2px solid #e1e6ef;
+  padding-left: 20px;
+}
