@@ -3,12 +3,13 @@ import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { Router } from '@angular/router';
 
 import actoresJson from '../../../assets/data/actores.json';
 import datosCafeDeJson from '../../../assets/data/regiones-cafe.json';
 import coordsMunicipiosJson from '../../../assets/data/coords.json';
 import iconMapJson from '../../../assets/data/iconMap.json';
-import data from '../../../assets/data/regiones-cafe.json';
+
 const iconMap = iconMapJson as Record<string, string>;
 const coordsMunicipios = coordsMunicipiosJson as unknown as Record<string, [number, number]>;
 
@@ -21,7 +22,7 @@ interface IRegionalData {
   municipios: string[];
   actoresDetalle: { 
     productores: number; cooperativas: number; acopiadores: number; 
-    exportadores: number; tostadores: number; proveedores: number; ayuntamientos: number; 
+    exportadores: number; tostadores: number; proveedores: number; ayuntamientos: number, empresas: number; 
   };
   productoresPorTamano: { small: number; medium: number; large: number; promedioSuperficie: string };
   rangoAltitudinal: string;
@@ -39,6 +40,7 @@ interface IMunicipioData {
     cooperativas: string;
     exportacion: string;
     ayuntamiento: string;
+    empresas: string
   };
   infoProductores: {
     perfil: string;
@@ -61,15 +63,24 @@ let L: any = null;
 })
 export class MapaR implements OnInit, AfterViewInit {
 
-public vistaActual: 'productores' | 'empresas' | 'institutos' = 'productores';
-public empresasMunicipio: any[] = [];
-public institutosMunicipio: any[] = [];
-public modoTabla: boolean = true;
-municipios: any[] = [];
+  public vistaActual: 'productores' | 'empresas' | 'institutos' = 'productores';
+  
+  // Arreglos de datos fuentes originales (sin filtrar) para el municipio seleccionado
+  private fuentesProductores: any[] = [];
+  private fuentesEmpresas: any[] = [];
+  private fuentesInstitutos: any[] = [];
 
-public filtroEslabon: string = '';
-public filtroCertificacion: string = '';
-public actoresData: any = actoresJson;
+  // Arreglos que están bindeados a las tablas del HTML (estos sí mutan con el filtro)
+  public productoresMunicipio: any[] = [];
+  public empresasMunicipio: any[] = [];
+  public institutosMunicipio: any[] = [];
+  
+  public modoTabla: boolean = true;
+  municipios: any[] = [];
+
+  public filtroEslabon: string = '';
+  public filtroCertificacion: string = '';
+  public actoresData: any = actoresJson;
   private map: any;
   private markersGroup: any = null;
   private capaEstadoActual: any = null;
@@ -83,40 +94,46 @@ public actoresData: any = actoresJson;
   public verListado: boolean = false;
   public nombreEstadoSeleccionado: string = 'México';
 
-  // 🔥 AGREGADO (para que no marque error en HTML)
-  public eslabones: string[] = ['productores', 'cooperativas', 'exportacion', 'ayuntamiento'];
+  // Se agregaron 'empresas' e 'institutos' para que coincidan con la propiedad 'tipo' de tus JSONs
+  public eslabones: string[] = ['productores', 'cooperativas', 'exportacion', 'ayuntamiento', 'empresas', 'institutos'];
   public certificaciones: string[] = ['Orgánico', 'Fair Trade', 'Rainforest'];
-  public productoresMunicipio: any[] = [];
-  
 
+  // Zonas duras de Chiapas para control de renderizado de mapas
+  private listaZonas = [
+    { name: "Soconusco", color: "#4b2e2b", mun: ["Tapachula","Cacahoatán","Unión Juárez","Tuxtla Chico","Huixtla","Huehuetán","Tuzantán"] },
+    { name: "Sierra Madre", color: "#6F4E37", mun: ["Siltepec","Motozintla","El Porvenir","Mazapa de Madero","La Grandeza","Frontera Comalapa","Amatenango de la Frontera","Chicomuselo","Bella Vista","Bejucal de Ocampo","Honduras de la Sierra","Capitán Luis Ángel Vidal"] },
+    { name: "Frailesca", color: "#8b5a2b", mun: ["Ángel Albino Corzo","La Concordia","Villa Corzo","Montecristo de Guerrero"] },
+    { name: "Los Altos", color: "#a67c52", mun: ["Chenalhó","Tenejapa","Oxchuc","San Cristóbal de las Casas","Huixtán","Pantelhó","Altamirano"] },
+    { name: "Selva", color: "#cd853f", mun: ["Ocosingo","Yajalón","Chilón","Palenque","Salto de Agua","Maravilla Tenejapa"] },
+    { name: "Norte", color: "#d2691e", mun: ["Pichucalco","Amatán","Ixtacomitán","Solosuchiapa","Cintalapa"] },
+    { name: "Meseta Comiteca", color: "#f4a460", mun: ["Las Margaritas","La Trinitaria","Independencia","Comitán de Domínguez","Las Rosas","Maravilla Tenejapa","Tzimol"] }
+  ];
 
-
-  
   constructor(
+     private router: Router,
     @Inject(PLATFORM_ID) private platformId: Object, 
     private ngZone: NgZone, 
     private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit() {
-  this.municipios = Object.entries(data).map(([nombre, info]: any) => ({
-    nombre,
-    ...info
-  }));
-}
+    this.municipios = Object.entries(datosCafeDeJson).map(([nombre, info]: any) => ({
+      nombre,
+      ...info
+    }));
+  }
 
   async ngAfterViewInit() {
-
-    document.addEventListener('abrirListado', () => {
-  this.ngZone.run(() => {
-    this.activarListado();
-  });
-});
-
     if (isPlatformBrowser(this.platformId)) {
-      const leafletModule = await import('leaflet');
-      L = leafletModule.default || leafletModule;
-      this.initMap();
+        document.addEventListener('abrirListado', () => {
+            this.ngZone.run(() => {
+                this.activarListado();
+            });
+        });
+
+        const leafletModule = await import('leaflet');
+        L = leafletModule.default || leafletModule;
+        this.initMap();
     }
   }
 
@@ -131,7 +148,15 @@ public actoresData: any = actoresJson;
     this.cdr.detectChanges();
   }
 
-  
+  getColorEstado(nombre: string): string {
+    if (!nombre) return '#ccc';
+    const productoresPrincipales = ['Chiapas', 'Veracruz de Ignacio de la Llave', 'Veracruz', 'Oaxaca', 'Puebla', 'Guerrero'];
+    const productoresSecundarios = ['Hidalgo', 'Nayarit', 'San Luis Potosí', 'Jalisco', 'Colima'];
+    
+    if (productoresPrincipales.includes(nombre)) return '#4b2e2b';
+    if (productoresSecundarios.includes(nombre)) return '#a67c52';
+    return '#d2b48c';
+  }
 
   async cargarMapaCompleto() {
     this.markersGroup.clearLayers();
@@ -144,80 +169,79 @@ public actoresData: any = actoresJson;
 
       this.capaEstadoActual = L.geoJSON(this.mexicoFeatures, {
         style: (feature: any) => ({
-          color: '#003b6f',
+          color: '#ffffff', 
           weight: 1,
-          fillOpacity: 0.4,
-          fillColor: feature?.properties.name === 'Chiapas' ? '#003b6f' : '#003b6f'
+          fillOpacity: 0.8,
+          fillColor: this.getColorEstado(feature?.properties.name) 
         }),
         onEachFeature: (feature: any, layer: any) => {
           layer.bindTooltip(feature.properties.name);
           layer.on({
-            mouseover: (e: any) => e.target.setStyle({ fillOpacity: 0.7, weight: 2 }),
-            mouseout: (e: any) => e.target.setStyle({ fillOpacity: 0.4, weight: 1 }),
+            mouseover: (e: any) => e.target.setStyle({ fillOpacity: 1, weight: 2 }),
+            mouseout: (e: any) => e.target.setStyle({ fillOpacity: 0.8, weight: 1 }),
             click: () => this.ngZone.run(() => this.seleccionarEstado(feature))
           });
         }
       }).addTo(this.map);
 
       this.map.fitBounds(this.capaEstadoActual.getBounds());
-
     } catch (error) {
       console.error("Error cargando el mapa:", error);
     }
   }
-crearIconoHTML(tipo: string) {
-  const icono = this.obtenerIcono(tipo);
 
-  return L.divIcon({
-    className: '',
-    html: `
-      <div style="
-        width:32px;
-        height:32px;
-        border-radius:50%;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        color:white;
-        font-size:16px;
-        background:${this.getColor(tipo)};
-        box-shadow:0 2px 6px rgba(0,0,0,0.4);
-      ">
-        <i class="bi ${icono}"></i>
-      </div>
-    `,
-    iconSize: [32, 32],
-    iconAnchor: [16, 16]
-  });
-}
-getColor(tipo: string): string {
-  switch (tipo) {
-    case 'productores': return '#28a745';
-    case 'empresas': return '#0d6efd';
-    case 'cooperativas': return '#ffc107';
-    case 'institutos': return '#6f42c1';
-    default: return '#6c757d';
+  crearIconoHTML(tipo: string) {
+    const icono = this.obtenerIcono(tipo);
+    return L.divIcon({
+      className: '',
+      html: `
+        <div style="
+          width:32px;
+          height:32px;
+          border-radius:50%;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          color:white;
+          font-size:16px;
+          background:${this.getColor(tipo)};
+          box-shadow:0 2px 6px rgba(0,0,0,0.4);
+        ">
+          <i class="bi ${icono}"></i>
+        </div>
+      `,
+      iconSize: [32, 32],
+      iconAnchor: [16, 16]
+    });
   }
-}
 
-obtenerIcono(tipo: string): string {
-  return iconMap[tipo] || 'bi-circle';
-}
+  getColor(tipo: string): string {
+    switch (tipo) {
+      case 'productores': return '#28a745';
+      case 'empresas': return '#0d6efd';
+      case 'cooperativas': return '#ffc107';
+      case 'institutos': return '#6f42c1';
+      default: return '#6c757d';
+    }
+  }
+
+  obtenerIcono(tipo: string): string {
+    return iconMap[tipo] || 'bi-circle';
+  }
+
   private seleccionarEstado(feature: any) {
     const nombre = feature.properties.name;
     this.nombreEstadoSeleccionado = nombre;
 
     const bounds = L.geoJSON(feature).getBounds();
-
-    // 🔥 FIX
     this.map.flyToBounds(bounds, { padding: [20, 20], duration: 1.2 });
 
     if (this.markersGroup) {
-  this.markersGroup.clearLayers();
-}
+      this.markersGroup.clearLayers();
+    }
 
     L.geoJSON(feature, {
-      style: { color: '#6F4E37', weight: 3, fillOpacity: 0.1 }
+      style: { color: '#ffffff', weight: 3, fillOpacity: 0.1 }
     }).addTo(this.markersGroup);
 
     if (nombre === 'Chiapas') {
@@ -227,56 +251,37 @@ obtenerIcono(tipo: string): string {
       this.esChiapasVisible = false;
       this.selectedRegionData = null;
     }
-
     this.cdr.detectChanges();
   }
 
-private cargarZonasIndividuales() {
-  this.markersGroup.clearLayers();
+  private cargarZonasIndividuales() {
+    this.markersGroup.clearLayers();
 
-  const zonas = [
-    { name: "Soconusco", mun: ["Tapachula","Cacahoatán","Unión Juárez","Tuxtla Chico","Huixtla","Huehuetán","Tuzantán"] },
-    { name: "Sierra Madre", mun: ["Siltepec","Motozintla","El Porvenir","Mazapa de Madero","La Grandeza","Frontera Comalapa","Amatenango de la Frontera","Chicomuselo","Bella Vista","Bejucal de Ocampo","Honduras de la Sierra","Capitán Luis Ángel Vidal"] },
-    { name: "Frailesca", mun: ["Ángel Albino Corzo","La Concordia","Villa Corzo","Montecristo de Guerrero"] },
-    { name: "Los Altos", mun: ["Chenalhó","Tenejapa","Oxchuc","San Cristóbal de las Casas","Huixtán","Pantelhó","Altamirano"] },
-    { name: "Selva", mun: ["Ocosingo","Yajalón","Chilón","Palenque","Salto de Agua","Maravilla Tenejapa"] },
-    { name: "Norte", mun: ["Pichucalco","Amatán","Ixtacomitán","Solosuchiapa","Cintalapa"] },
-    { name: "Meseta Comiteca", mun: ["Las Margaritas","La Trinitaria","Independencia","Comitán de Domínguez","Las Rosas","Maravilla Tenejapa","Tzimol"] }
-  ];
+    this.listaZonas.forEach(z => {
+      const rData = this.generarDatosReales(z.name, z.mun);
 
-  zonas.forEach(z => {
+      z.mun.forEach(nombre => {
+        const key = Object.keys(coordsMunicipios).find(k => normalizar(k) === normalizar(nombre));
+        const coord = key ? coordsMunicipios[key] : null;
 
-    const data = this.generarDatosReales(z.name, z.mun);
+        if (!coord) return;
+        
+        const marker = L.circleMarker(coord, {
+          radius: 8,
+          color: '#fff',
+          weight: 2,
+          fillColor: z.color, 
+          fillOpacity: 1
+        }).addTo(this.markersGroup);
 
-    z.mun.forEach(nombre => {
-
-     const key = Object.keys(coordsMunicipios).find(k => normalizar(k) === normalizar(nombre));
-const coord = key ? coordsMunicipios[key] : null;
-
-      if (!coord) {
-  console.warn("No hay coordenadas para:", nombre);
-  return;
-}
-      const marker = L.circleMarker(coord, {
-        radius: 6,
-        color: '#fff',
-        weight: 2,
-        fillColor: '#6F4E37',
-        fillOpacity: 1
-      }).addTo(this.markersGroup);
-
-      marker.bindTooltip(nombre);
-
-      marker.on('click', () => this.ngZone.run(() => {
-        this.selectedRegionData = data;
-        this.seleccionarMunicipio(nombre, z.name);
-        this.cdr.detectChanges();
-      }));
-
+        marker.bindTooltip(nombre);
+        marker.on('click', () => this.ngZone.run(() => {
+          this.selectedRegionData = rData;
+          this.seleccionarMunicipio(nombre, z.name);
+        }));
+      });
     });
-
-  });
-}
+  }
 
   private generarDatosReales(nombre: string, municipios: string[]): IRegionalData {
     const stats: any = (datosCafeDeJson as any).regiones || {};
@@ -287,7 +292,7 @@ const coord = key ? coordsMunicipios[key] : null;
       municipios,
       actoresDetalle: { 
         productores: s.p, cooperativas: 35, acopiadores: 15,
-        exportadores: 10, tostadores: 12, proveedores: 20, ayuntamientos: municipios.length
+        exportadores: 10, tostadores: 12, empresas: 13, proveedores: 20, ayuntamientos: municipios.length
       },
       productoresPorTamano: { 
         small: Math.floor(s.p * 0.9),
@@ -303,53 +308,107 @@ const coord = key ? coordsMunicipios[key] : null;
     };
   }
 
-public seleccionarMunicipio(nombreMun: string, zona: string) {
-  // 1. Mover mapa al municipio
-  const coord = coordsMunicipios[nombreMun];
-  if (coord) {
-    this.map.flyTo(coord, 12, { animate: true, duration: 1.5 });
-    this.markersGroup.clearLayers();
-    this.dibujarPuntosLocalidades(nombreMun);
+  public seleccionarMunicipio(nombreMun: string, zona: string) {
+    // Al seleccionar un nuevo municipio, limpiamos filtros previos para ver todo al inicio
+    this.filtroEslabon = '';
+    this.filtroCertificacion = '';
+
+    const todosRegiones = datosCafeDeJson as Record<string, any>;
+    const keyRegion = Object.keys(todosRegiones).find(k => k.toLowerCase() === nombreMun.toLowerCase());
+    const datosRegionales = keyRegion ? todosRegiones[keyRegion] : null;
+
+    const nombreParaActores = nombreMun === 'Frontera Comalapa' ? 'F. Comalapa' : nombreMun;
+    const datosActores = this.actoresData[nombreParaActores] || this.actoresData[nombreMun];
+
+    if (datosRegionales || datosActores) {
+      this.selectedMunicipio = { 
+        nombre: nombreMun, 
+        zona: zona, 
+        ...datosRegionales, 
+        actores: datosRegionales?.actores || datosActores?.resumenActores 
+      };
+
+      // Guardamos la fuente intacta para poder filtrar de forma local repetidas veces
+      this.fuentesProductores = datosActores?.productores || datosRegionales?.productores || [];
+      this.fuentesEmpresas = datosActores?.empresas || datosRegionales?.empresas || [];
+      this.fuentesInstitutos = datosActores?.institutos || datosRegionales?.institutos || [];
+    } else {
+      this.selectedMunicipio = null;
+      this.fuentesProductores = [];
+      this.fuentesEmpresas = [];
+      this.fuentesInstitutos = [];
+    }
+
+    // Ejecutamos el dibujado inicial sin filtros
+    this.renderizarPuntosYListas();
+    
+    const coord = coordsMunicipios[nombreMun];
+    if (coord && this.map) {
+      this.map.flyTo(coord, 11, { animate: true, duration: 1.5 });
+    }
+
+    this.verListado = true;
+    this.cdr.detectChanges();
   }
 
-  // 2. Obtener datos geográficos/estadísticos (para el MODAL) desde datos-cafe.json
-  const todosRegiones = datosCafeDeJson as Record<string, any>;
-  const keyRegion = Object.keys(todosRegiones).find(k => k.toLowerCase() === nombreMun.toLowerCase());
-  const datosRegionales = keyRegion ? todosRegiones[keyRegion] : null;
+  /**
+   * NUEVO MÉTODO CENTRALIZADO: 
+   * Filtra las colecciones en memoria y dibuja en el mapa únicamente lo que cumple las condiciones.
+   */
+  public applyFilters() {
+    this.renderizarPuntosYListas();
+  }
 
-  // 3. Obtener datos de actores (para las TABLAS) desde el nuevo actores.json
-  // Intentamos buscar por nombre exacto o por la abreviatura que usa el mapa
-  const nombreParaActores = nombreMun === 'Frontera Comalapa' ? 'F. Comalapa' : nombreMun;
-  const datosActores = this.actoresData[nombreParaActores] || this.actoresData[nombreMun];
+  private renderizarPuntosYListas() {
+    if (!this.map || !this.markersGroup) return;
+    
+    // 1. Limpiamos marcadores previos del mapa
+    this.markersGroup.clearLayers();
 
-  // 4. COMBINACIÓN DE DATOS
-  if (datosRegionales || datosActores) {
-    // Para el MODAL: Mezclamos la zona, los datos regionales y lo que venga de actores
-    this.selectedMunicipio = { 
-      nombre: nombreMun, 
-      zona: zona, 
-      ...datosRegionales, // Aquí vienen altura, clima, producciónHa, etc.
-      actores: datosRegionales?.actores || datosActores?.resumenActores // Prioriza el contador del modal
+    // Función de filtrado genérica para los items
+    const cumpleFiltros = (item: any, tipoPorDefecto: string) => {
+      const tipoItem = item.tipo || tipoPorDefecto;
+      const cumpleEslabon = this.filtroEslabon ? tipoItem === this.filtroEslabon : true;
+      const cumpleCert = this.filtroCertificacion ? (item.certificaciones || []).includes(this.filtroCertificacion) : true;
+      return cumpleEslabon && cumpleCert;
     };
 
-    // Para las TABLAS: Priorizamos la lista masiva de actores.json
-    this.productoresMunicipio = datosActores?.productores || datosRegionales?.productores || [];
-    this.empresasMunicipio = datosActores?.empresas || datosRegionales?.empresas || [];
-    this.institutosMunicipio = datosActores?.institutos || datosRegionales?.institutos || [];
+    // 2. Filtrar listas en base a lo que el usuario seleccionó en el Sidebar
+    this.productoresMunicipio = this.fuentesProductores.filter(p => cumpleFiltros(p, 'productores'));
+    this.empresasMunicipio = this.fuentesEmpresas.filter(e => cumpleFiltros(e, 'empresas'));
+    this.institutosMunicipio = this.fuentesInstitutos.filter(i => cumpleFiltros(i, 'institutos'));
 
-  } else {
-    // Reset si no hay nada
-    this.selectedMunicipio = null;
-    this.productoresMunicipio = [];
-    this.empresasMunicipio = [];
-    this.institutosMunicipio = [];
+    // 3. Unificar todo lo filtrado para mandarlo directamente como marcadores individuales al mapa
+    const totalItemsAMapear = [
+      ...this.productoresMunicipio.map(p => ({ ...p, tipoDeducido: 'productores' })),
+      ...this.empresasMunicipio.map(e => ({ ...e, tipoDeducido: 'empresas' })),
+      ...this.institutosMunicipio.map(i => ({ ...i, tipoDeducido: 'institutos' }))
+    ];
+
+    // 4. Dibujar marcadores validados
+    totalItemsAMapear.forEach((item: any) => {
+      // Intentar obtener coordenadas propias del item, sino usar la del municipio seleccionado
+      let latlng: [number, number] | null = item.coords || null;
+      if (!latlng && this.selectedMunicipio) {
+        latlng = coordsMunicipios[this.selectedMunicipio.nombre] || null;
+      }
+
+      if (!latlng) return;
+
+      const marker = L.marker(latlng, {
+        icon: this.crearIconoHTML(item.tipo || item.tipoDeducido)
+      }).addTo(this.markersGroup);
+
+      marker.bindPopup(`
+        <div style="text-align:center; font-family: sans-serif;">
+          <strong style="color: #4b2e2b;">${item.nombre}</strong><br>
+          <span class="badge bg-dark text-white mt-1" style="font-size:10px;">${item.tipo || item.tipoDeducido}</span>
+        </div>
+      `);
+    });
+
+    this.cdr.detectChanges();
   }
-
-  // 5. Activar vista y detectar cambios
-  this.verListado = true;
-  this.cdr.detectChanges();
-}
-
 
   public generateReport() {
     if (!this.selectedRegionData) return;
@@ -359,7 +418,6 @@ public seleccionarMunicipio(nombreMun: string, zona: string) {
 
     doc.setFillColor(0, 59, 111);
     doc.rect(0, 0, 210, 40, 'F');
-
     doc.setTextColor(255, 255, 255);
     doc.text(`REPORTE REGIONAL: ${d.nombreRegion}`, 15, 25);
 
@@ -372,154 +430,48 @@ public seleccionarMunicipio(nombreMun: string, zona: string) {
         ['Variedades', d.variedadesPredominantes.join(', ')],
         ['Altura Media', d.altitudPromedio + ' msnm']
       ],
-      // 🔥 FIX
       headStyles: { fillColor: [0, 59, 111] }
     });
 
     doc.save(`Reporte_Cafe_${d.nombreRegion}.pdf`);
   }
 
-applyFilters() {
-
-  if (!this.selectedMunicipio) return;
-
-  this.markersGroup.clearLayers();
-
-  const todos = datosCafeDeJson as Record<string, any>;
-  const key = Object.keys(todos).find(
-    k => k.toLowerCase() === this.selectedMunicipio!.nombre.toLowerCase()
-  );
-
-  const mun = key ? todos[key] : null;
-  if (!mun) return;
-
-  const lista = [
-    ...(mun.productores || []),
-    ...(mun.empresas || []),
-    ...(mun.institutos || [])
-  ];
-
-  const filtrados = lista.filter((item: any) => {
-
-    const cumpleEslabon = this.filtroEslabon
-      ? item.tipo === this.filtroEslabon
-      : true;
-
-    const cumpleCertificacion = this.filtroCertificacion
-      ? (item.certificaciones || []).includes(this.filtroCertificacion)
-      : true;
-
-    return cumpleEslabon && cumpleCertificacion;
-  });
-
-  filtrados.forEach((item: any) => {
-
-    if (!item.coords) return;
-
-    L.marker(item.coords, {
-      icon: this.crearIconoHTML(item.tipo || 'productores')
-    }).addTo(this.markersGroup);
-
-  });
-}
-
-private dibujarSoloTipo(lista: any[], tipo: string) {
-  lista.forEach((item: any) => {
-
-   
-    if (!item.coords) return;
-const latlng = item.coords;
-
-    L.marker(latlng, {
-      icon: this.crearIconoHTML(tipo)
-    }).addTo(this.markersGroup);
-  });
-}
-
-get municipiosFiltrados() {
-  return this.municipios.filter(m => {
-
-    const cumpleEslabon = this.filtroEslabon
-      ? m.actores?.[this.filtroEslabon]
-      : true;
-
-    const cumpleCertificacion = this.filtroCertificacion
-      ? (m.certificaciones || []).includes(this.filtroCertificacion)
-      : true;
-
-    return cumpleEslabon && cumpleCertificacion;
-  });
-}
-
-public activarListado() {
-  this.verListado = true;
-  // Hacemos scroll suave hacia la sección del listado
-  setTimeout(() => {
-    document.getElementById('seccion-listado')?.scrollIntoView({ behavior: 'smooth' });
-  }, 100);
-}
+  public activarListado() {
+    this.verListado = true;
+    setTimeout(() => {
+      document.getElementById('seccion-listado')?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  }
 
   abrirDetalle(productor: any) {
     this.pSeleccionado = productor;
   }
 
+  cambiarVista(vista: 'productores' | 'empresas' | 'institutos') {
+    this.vistaActual = vista;
+  }
 
-private dibujarPuntosLocalidades(municipio: string) {
+  public contactarTecnologico(municipio: string) {
+    const urlsTec: Record<string, string> = {
+      'Frontera Comalapa': 'http://www.fcomalapa.tecnm.mx/',
+      'Comitán de Domínguez': 'https://comitan.tecnm.mx/',
+      'Ocosingo': 'https://ocosingo.tecnm.mx/',
+      'Tapachula': 'https://tapachula.tecnm.mx/'
+    };
+    const urlDestino = urlsTec[municipio] || 'https://www.tecnm.mx/'; 
+    window.open(urlDestino, '_blank');
+  }
 
-  const todos = datosCafeDeJson as Record<string, any>;
-  const datosMun = todos[municipio];
+  regresarMapa() {
+    this.verListado = false;
+    this.selectedMunicipio = null;
+    this.selectedRegionData = null;
+    this.filtroEslabon = '';
+    this.filtroCertificacion = '';
+    this.cargarMapaCompleto();
+  }
 
-  if (!datosMun) return;
-
-  const lista = [
-    ...(datosMun.productores || []),
-    ...(datosMun.empresas || []),
-    ...(datosMun.institutos || [])
-  ];
-
-  lista.forEach((p: any) => {
-
-    const tipo = p.tipo || 'productores';
-    const latlng: [number, number] = p.coords || coordsMunicipios[municipio];
-
-    const marker = L.marker(latlng, {
-      icon: this.crearIconoHTML(tipo)
-    }).addTo(this.markersGroup);
-
-    marker.bindPopup(`
-      <div style="text-align:center;">
-        <strong>${p.nombre}</strong><br>
-        <small>${tipo}</small>
-      </div>
-    `);
-  });
-}
-
-cambiarVista(vista: 'productores' | 'empresas' | 'institutos') {
-  this.vistaActual = vista;
-}
-
-private calcularCentro(municipios: string[]): [number, number] {
-  let lat = 0, lng = 0, count = 0;
-
-  municipios.forEach(m => {
-    const coord = coordsMunicipios[m];
-    if (coord) {
-      lat += coord[0];
-      lng += coord[1];
-      count++;
-    }
-  });
-
-  return [lat / count, lng / count];
-}
-
-regresarMapa() {
-  this.verListado = false;
-  this.selectedMunicipio = null;
-  this.selectedRegionData = null;
-  this.cargarMapaCompleto();
-}
-
-
+  public regresarMenu() {
+    this.router.navigate(['/home']);
+  }
 }
