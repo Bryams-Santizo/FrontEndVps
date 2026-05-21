@@ -2,129 +2,58 @@
   "segments": [
     {
       "id": "especialidad",
-      "nombre": "Mercado de Especialidad",
-      "descripcion": "Café con puntuación de 84 o más puntos SCA, cero defectos primarios, trazabilidad total y perfiles sensoriales complejos.",
-      "indicadores": {
-        "precio": "Bolsa NY + prima de 1 a 4 USD/libra (según puntaje)",
-        "dominio": "Importadores, tostadores y comercializadores especializados",
-        "entrada": "Alta calidad física y trazabilidad completa",
-        "volumen": "Microlotes desde 60 kg"
-      },
-      "detallesExtendidos": {
-        "normativa": "NOM-149 / FDA / EUDR",
-        "logistica": "GrainPro + exportación o consolidación"
-      },
-      "estados": [
-        "Ciudad de México",
-        "Jalisco",
-        "Nuevo León"
-      ],
-      "paises": [
-        "Corea del Sur",
-        "Noruega",
-        "Suecia"
-      ]
+      "nombre": "Mercado de Especialidad (84+ SCA)",
+      "definicion": "Café con puntuación 84+, cero defectos primarios, trazabilidad total y perfiles sensoriales únicos.",
+      "requisitos": ["Humedad 10-12%, aw < 0.70", "Bolsas GrainPro (alta barrera)", "Trazabilidad y QR de productor"],
+      "economia": { "riesgos": "Alta exigencia técnica y dependencia del sabor.", "rentabilidad": "Mayor utilidad al productor, altos costos de post-cosecha." },
+      "nacional": { "precio": "MXN. Central de abastos / Directo.", "normativa": "NOM-149-SCFI (D.O.).", "logistica": "Transporte terrestre." },
+      "internacional": { "precio": "USD. Bolsa NY + Prima ($1.00 - $4.00/lb).", "normativa": "FDA (EE.UU.) / EUDR (Europa).", "logistica": "Contenedores (FCL) desde puerto." },
+      "estados": ["Chiapas", "Oaxaca", "Veracruz", "Puebla", "Guerrero"],
+      "paises": ["South Korea", "Norway", "Sweden", "United States of America", "Taiwan", "Japan"]
     },
-
     {
       "id": "premium",
-      "nombre": "Mercado Premium",
-      "descripcion": "Café de 80-83 puntos SCA, balanceado, limpio y consistente.",
-      "indicadores": {
-        "precio": "Bolsa NY + $20 a $50 USD por saco",
-        "dominio": "HORECA, supermercados premium",
-        "entrada": "Defectos mínimos, consistencia",
-        "volumen": "Lotes estables"
-      },
-      "detallesExtendidos": {
-        "normativa": "NOM-149 / FDA",
-        "logistica": "Contenedores o consolidado"
-      },
-      "estados": [
-        "Ciudad de México",
-        "Estado de México",
-        "Querétaro",
-        "Quintana Roo"
-      ],
-      "paises": [
-        "Estados Unidos",
-        "Japón"
-      ]
+      "nombre": "Mercado Premium (80-83 SCA)",
+      "definicion": "Taza limpia, balanceada y preparación física superior (Grado 1 o 2).",
+      "requisitos": ["Humedad 10-12%, máximo 8-12 defectos secundarios.", "Cero defectos primarios severos.", "Empaque estándar o GrainPro."],
+      "economia": { "riesgos": "Pérdida de consistencia entre lotes.", "rentabilidad": "Margen superior al comercial, exigencia manejable." },
+      "nacional": { "precio": "MXN. Acuerdos directos.", "normativa": "NOM-149-SCFI.", "logistica": "Transporte terrestre." },
+      "internacional": { "precio": "USD. Bolsa NY + Diferencial (+$20 - +$50/saco).", "normativa": "FDA / EUDR.", "logistica": "Contenedores FCL." },
+      "estados": ["Veracruz", "Chiapas", "Puebla", "San Luis Potosí"],
+      "paises": ["Japan", "United States of America", "Italy", "Spain", "Germany"]
     },
-
     {
       "id": "volumen",
-      "nombre": "Mercado de Volumen",
-      "descripcion": "Café comercial para consumo masivo.",
-      "indicadores": {
-        "precio": "Contrato C Bolsa NY",
-        "dominio": "Traders e industria",
-        "entrada": "Preparación estándar",
-        "volumen": "Producción total"
-      },
-      "detallesExtendidos": {
-        "normativa": "NOM-149",
-        "logistica": "Sacos de yute"
-      },
-      "estados": [
-        "Estado de México",
-        "Veracruz",
-        "Ciudad de México"
-      ],
-      "paises": [
-        "Bélgica",
-        "Estados Unidos"
-      ]
+      "nombre": "Mercado de Volumen (Commodity)",
+      "definicion": "Enfoque en consumo masivo, industria soluble y mezclas comerciales.",
+      "requisitos": ["Preparación Americana (Grado 3, 4 o 5).", "Humedad máx 12%.", "Sacos de yute tradicionales."],
+      "economia": { "riesgos": "Alta volatilidad de bolsa (tomador de precios).", "rentabilidad": "Requiere economías de escala." },
+      "nacional": { "precio": "MXN. Precio Central de Abastos.", "normativa": "NOM-149-SCFI.", "logistica": "Transporte terrestre." },
+      "internacional": { "precio": "USD. Precio Bolsa NY (Contrato C).", "normativa": "Contratos GCA o NCA.", "logistica": "Contenedores FCL." },
+      "estados": ["Veracruz", "Chiapas", "Puebla", "Oaxaca", "Nayarit"],
+      "paises": ["Belgium", "United States of America", "Germany", "France"]
     },
-
     {
       "id": "certificado",
-      "nombre": "Mercado Certificado",
-      "descripcion": "Café con certificaciones orgánicas o éticas.",
-      "indicadores": {
-        "precio": "Bolsa + primas",
-        "dominio": "Cooperativas e importadores éticos",
-        "entrada": "Certificación obligatoria",
-        "volumen": "Contratos"
-      },
-      "detallesExtendidos": {
-        "normativa": "EUDR",
-        "logistica": "Separación de lotes"
-      },
-      "estados": [
-        "Ciudad de México",
-        "Baja California",
-        "Jalisco"
-      ],
-      "paises": [
-        "Alemania",
-        "Países Bajos"
-      ]
+      "nombre": "Mercado Certificado (Ético)",
+      "definicion": "Cumplimiento de estándares sociales y ambientales (Orgánico, Fairtrade, Rainforest).",
+      "requisitos": ["Auditoría externa anual.", "Ley EUDR (Geolocalización).", "Separación física de lotes."],
+      "economia": { "riesgos": "Altos costos de auditoría.", "rentabilidad": "Primas fijas acumulables garantizadas." },
+      "nacional": { "precio": "MXN. Precios diferenciados por sello.", "normativa": "NOM-149-SCFI.", "logistica": "Transporte terrestre." },
+      "internacional": { "precio": "USD. Bolsa NY + Primas (Ej. +$50 USD).", "normativa": "FDA / EUDR / Certificación Digital.", "logistica": "Contenedores FCL." },
+      "estados": ["Chiapas", "Oaxaca", "Guerrero", "Puebla"],
+      "paises": ["Germany", "Netherlands", "Belgium", "Canada", "Switzerland"]
     },
-
     {
-      "id": "valor",
-      "nombre": "Valor Agregado",
-      "descripcion": "Café transformado o con procesos innovadores.",
-      "indicadores": {
-        "precio": "Costo + margen",
-        "dominio": "Venta directa",
-        "entrada": "Procesos y marca",
-        "volumen": "Variable"
-      },
-      "detallesExtendidos": {
-        "normativa": "COFEPRIS / FDA",
-        "logistica": "Empaque especializado"
-      },
-      "estados": [
-        "Nuevo León",
-        "Ciudad de México",
-        "Puebla"
-      ],
-      "paises": [
-        "Taiwán",
-        "Emiratos Árabes Unidos"
-      ]
+      "id": "valor-agregado",
+      "nombre": "Mercado de Valor Agregado",
+      "definicion": "Procesos post-cosecha (Honey, Anaeróbicos) o tostado en origen.",
+      "requisitos": ["Registro de marca, Tabla nutrimental.", "Cofepris/FDA.", "Empaque con válvula desgasificadora."],
+      "economia": { "riesgos": "Desplazamiento de inventario por frescura.", "rentabilidad": "Retención del 100% de la utilidad." },
+      "nacional": { "precio": "MXN. Costo Producción + Margen.", "normativa": "NOM-149-SCFI.", "logistica": "Transporte terrestre." },
+      "internacional": { "precio": "USD. Desvinculado de Bolsa (Margen Marca).", "normativa": "FDA / Tablas nutricionales.", "logistica": "Contenedores FCL." },
+      "estados": ["Ciudad de México", "Jalisco", "Nuevo León", "Chiapas", "Puebla"],
+      "paises": ["Taiwan", "United Arab Emirates", "China", "United States of America"]
     }
   ]
 }
