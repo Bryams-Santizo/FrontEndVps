@@ -152,7 +152,7 @@
 
 
     <!-- FASES -->
-   <!-- FASES -->
+  <!-- FASES -->
     <section id="proyectos-aplicados" class="py-5 bg-white">
         <div class="container">
             <div class="text-center mb-5 wow animate_animated animate_fadeIn">
@@ -341,21 +341,10 @@
                                 <p>Acciones para proteger el ambiente: cuidar suelos, agua,
                                     biodiversidad y adaptarse al cambio climático para mantener la producción a largo
                                     plazo.</p>
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Suelos')">✔ Suelos</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Agua')">✔ Agua</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Biodiversidad')">✔ Biodiversidad</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Captura de carbono')">✔ Captura de carbono</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Adaptación al cambio climático')">✔ Adaptación al cambio
-                                    climático</button>
+                                <button *ngFor="let sub of sustentabilidad" class="btn btn-outline-primary w-100 mb-2"
+                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                                    ✔ {{ sub.nombre }}
+                                </button>
 
                             </div>
                         </div>
@@ -420,21 +409,9 @@
                                 <p>Proceso inicial clave donde se separa pulpa, mucílago y se gestionan aguas mieles.
                                 </p>
 
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Cosecha y selección del fruto')">✔ Cosecha y selección del
-                                    fruto</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Despulpado')">✔ Despulpado</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Fermentación')">✔ Fermentación</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Lavado')">✔ Lavado</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Manejo de aguas mieles')">✔ Manejo de aguas mieles</button>
+                                <button *ngFor="let sub of beneficiado_humedo"
+                                    class="btn btn-outline-primary w-100 mb-2" (click)="abrirModal(sub)"
+                                    data-bs-toggle="modal" data-bs-target="#modalSubtema">✔ {{sub.nombre}}</button>
                             </div>
 
                         </div>
@@ -455,21 +432,9 @@
                             <div class="modal-body">
                                 <p>Etapa crítica para preservar calidad y estabilidad del café pergamino.</p>
 
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Secado en patios')">✔ Secado en patios</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Guardiolas')">✔ Guardiolas</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Secado solar / camas africanas')">✔ Secado solar / camas
-                                    africanas</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Control de humedad')">✔ Control de humedad</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Trillado')">✔ Trillado</button>
+                                <button *ngFor="let sub of secado_almacenamiento"
+                                    class="btn btn-outline-primary w-100 mb-2" (click)="abrirModal(sub)"
+                                    data-bs-toggle="modal" data-bs-target="#modalSubtema">✔ {{sub.nombre}}</button>
                             </div>
 
                         </div>
@@ -489,21 +454,9 @@
                             <div class="modal-body">
                                 <p>Métodos que otorgan perfiles únicos mediante técnicas avanzadas.</p>
 
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Honey')">✔ Honey</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Natural')">✔ Natural</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Fermentaciones controladas')">✔ Fermentaciones
-                                    controladas</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Micro-lotes')">✔ Micro-lotes</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Café de especialidad')">✔ Café de especialidad</button>
+                                <button *ngFor="let sub of procesos_diferenciados"
+                                    class="btn btn-outline-primary w-100 mb-2" (click)="abrirModal(sub)"
+                                    data-bs-toggle="modal" data-bs-target="#modalSubtema">✔ {{sub.nombre}}</button>
                             </div>
 
                         </div>
@@ -523,20 +476,9 @@
                             <div class="modal-body">
                                 <p>Controles destinados a garantizar un café consistente y de alta calidad.</p>
 
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Análisis físico')">✔ Análisis físico</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Catación')">✔ Catación</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Trazabilidad')">✔ Trazabilidad</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Defectología')">✔ Defectología</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Normas y estándares')">✔ Normas y estándares</button>
+                                <button *ngFor="let sub of aseguramiento_calidad"
+                                    class="btn btn-outline-primary w-100 mb-2" (click)="abrirModal(sub)"
+                                    data-bs-toggle="modal" data-bs-target="#modalSubtema">✔ {{sub.nombre}}</button>
                             </div>
 
                         </div>
@@ -555,18 +497,9 @@
 
                             <div class="modal-body">
                                 <p>Sistemas y tecnología necesarios para operar un beneficiado eficiente.</p>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Diseño de beneficios')">✔ Diseño de beneficios</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Mantenimiento de maquinaria')">✔ Mantenimiento de
-                                    maquinaria</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Innovación tecnológica en equipo')">✔ Innovación
-                                    tecnológica en
-                                    equipo</button>
+                                <button *ngFor="let sub of infraestructura" class="btn btn-outline-primary w-100 mb-2"
+                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">✔
+                                    {{sub.nombre}}</button>
                             </div>
 
                         </div>
@@ -586,16 +519,9 @@
                             <div class="modal-body">
                                 <p>Estrategias para minimizar el impacto ambiental del proceso de beneficiado.</p>
 
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Tratamiento de aguas residuales')">✔ Tratamiento de aguas
-                                    residuales</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro(' Uso eficiente de energía')">✔ Uso eficiente de
-                                    energía</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Manejo de residuos')">✔ Manejo de residuos</button>
+                                <button *ngFor="let sub of gestion_ambiental" class="btn btn-outline-primary w-100 mb-2"
+                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">✔
+                                    {{sub.nombre}}</button>
                             </div>
 
                         </div>
@@ -661,19 +587,9 @@
                             <div class="modal-body">
                                 <p>Etapas claves para transformar el café verde en un producto listo para consumo.</p>
 
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro(' Perfiles de tostado')">✔ Perfiles de tostado</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Control de calidad en tostado')">✔ Control de calidad en
-                                    tostado</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Innovaciones en tostadoras')">✔ Innovaciones en
-                                    tostadoras</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Estándares de molienda')">✔ Estándares de molienda</button>
+                                <button *ngFor="let sub of tostado_molido" class="btn btn-outline-primary w-100 mb-2"
+                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">✔
+                                    {{sub.nombre}}</button>
                             </div>
 
                         </div>
@@ -693,20 +609,9 @@
                             <div class="modal-body">
                                 <p>Creación de productos diferenciados que agregan valor al café.</p>
 
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Diseño de empaque')">✔ Diseño de empaque</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Innovación en presentaciones (drip bag, cápsulas, cold brew)')">✔
-                                    Innovación en presentaciones (drip
-                                    bag, cápsulas, cold brew)</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Valor agregado')">✔ Valor agregado</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Normatividad (NOMs aplicables)')">✔ Normatividad (NOMs
-                                    aplicables)</button>
+                                <button *ngFor="let sub of desarrollo_producto"
+                                    class="btn btn-outline-primary w-100 mb-2" (click)="abrirModal(sub)"
+                                    data-bs-toggle="modal" data-bs-target="#modalSubtema">✔ {{sub.nombre}}</button>
                             </div>
 
                         </div>
@@ -727,21 +632,9 @@
                                 <p>Elementos que fortalecen la identidad y posicionamiento competitivo de una marca de
                                     café.</p>
 
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Identidad de marca')">✔ Identidad de marca</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Estrategias de branding')">✔ Estrategias de
-                                    branding</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Narrativa y storytelling')">✔ Narrativa y
-                                    storytelling</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Denominación de origen y marca colectiva')">✔ Denominación
-                                    de origen y marca
-                                    colectiva</button>
+                                <button *ngFor="let sub of desarrollo_marca" class="btn btn-outline-primary w-100 mb-2"
+                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">✔
+                                    {{sub.nombre}}</button>
                             </div>
 
                         </div>
@@ -761,19 +654,9 @@
                             <div class="modal-body">
                                 <p>Conocimiento de los distintos mercados donde el café puede ser comercializado.</p>
 
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro(' Mercado interno')">✔ Mercado interno</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Mercado de exportación')">✔ Mercado de exportación</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Café de especialidad')">✔ Café de especialidad</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Mercados emergentes (online, consumo joven, etc.)')">✔
-                                    Mercados emergentes (online,
-                                    consumo joven, etc.)</button>
+                                <button *ngFor="let sub of mercados" class="btn btn-outline-primary w-100 mb-2"
+                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">✔
+                                    {{sub.nombre}}</button>
                             </div>
 
                         </div>
@@ -793,24 +676,9 @@
                             <div class="modal-body">
                                 <p>Estrategias y canales para llevar el producto final al consumidor.</p>
 
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Marketing')">✔ Ventas directas</button>
-
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Comercio electrónico')">✔ Comercio electrónico</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Cadenas de valor cortas')">✔ Cadenas de valor
-                                    cortas</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Estrategias de precio')">✔ Estrategias de precio</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('ntegración a cadenas de suministro')">✔ Integración a
-                                    cadenas de
-                                    suministro</button>
+                                <button *ngFor="let sub of comercializacion" class="btn btn-outline-primary w-100 mb-2"
+                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">✔
+                                    {{sub.nombre}}</button>
                             </div>
 
                         </div>
@@ -830,22 +698,9 @@
                             <div class="modal-body">
                                 <p>Distintivos que permiten acceder a mercados especializados y con mejores precios.</p>
 
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Orgánico')">✔ Orgánico</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Comercio justo')">✔ Comercio justo</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Rainforest')">✔ Rainforest</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('UTZ')">✔ UTZ</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Cafés diferenciados por atributos')">✔ Cafés diferenciados
-                                    por
-                                    atributos</button>
+                                <button *ngFor="let sub of certificaciones" class="btn btn-outline-primary w-100 mb-2"
+                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">✔
+                                    {{sub.nombre}}</button>
                             </div>
 
                         </div>
@@ -865,27 +720,9 @@
                             <div class="modal-body">
                                 <p>Herramientas clave para administrar una empresa cafetalera sostenible.</p>
 
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Finanzas del negocio')">✔ Finanzas del negocio</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Planes de negocios')">✔ Planes de negocios</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro(' Análisis de costos y márgenes')">✔ Análisis de costos y
-                                    márgenes</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Estrategias de crecimiento')">✔ Estrategias de
-                                    crecimiento</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Cooperativas y empresas sociales')">✔ Cooperativas y
-                                    empresas
-                                    sociales</button>
-
-                                <button type="button" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="navegarAFiltro('Turismo de experiencia')">✔ Turismo de experiencia</button>
+                                <button *ngFor="let sub of gestion_empresarial"
+                                    class="btn btn-outline-primary w-100 mb-2" (click)="abrirModal(sub)"
+                                    data-bs-toggle="modal" data-bs-target="#modalSubtema">✔ {{sub.nombre}}</button>
                             </div>
 
                         </div>
