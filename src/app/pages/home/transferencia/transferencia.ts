@@ -1,7 +1,7 @@
-import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { TransferenciaService } from '../../../services/transferencia.service'; // Ajusta la ruta
-import { API_BASE } from '../../../config/api-base';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-registro',
@@ -14,13 +14,10 @@ export class TransferenciaComponent implements OnInit {
 
   listaDatos: any[] = [];
   // URL base para descargar los archivos desde tu backend
-  // Derivada según entorno (navegador vs servidor)
-  readonly URL_ARCHIVOS: string;
+  // Asegúrate de que coincida con tu configuración de archivos estáticos en Spring
+  readonly URL_ARCHIVOS = 'http://localhost:8080/uploads/'; 
 
-  constructor(private transferenciaService: TransferenciaService, @Inject(PLATFORM_ID) private platformId: Object) {
-    const origin = isPlatformBrowser(this.platformId) ? window.location.origin : API_BASE.replace('/api', '');
-    this.URL_ARCHIVOS = `${origin}/uploads/`;
-  }
+  constructor(private transferenciaService: TransferenciaService, private router: Router) {}
 
   ngOnInit(): void {
     this.obtenerDatosReales();
@@ -44,4 +41,10 @@ export class TransferenciaComponent implements OnInit {
       alert('Este archivo no está disponible.');
     }
   }
+
+  
+public regresarMenu() {
+  this.router.navigate(['/home']);
+}
+
 }
