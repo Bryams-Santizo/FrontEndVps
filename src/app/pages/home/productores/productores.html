@@ -7,7 +7,19 @@
 </nav>
 
 <nav class="navbar-inferior">
-  <div class="titulo-navbar">Panel de Productores</div>
+  <div class="nav-content">
+    <button class="btn-regreso" (click)="regresarMenu()">
+      <i class="fas fa-home"></i> <span>Volver al Inicio</span>
+    </button>
+    
+    <div class="nav-titulo">
+    Panel de Productores
+    </div>
+  </div>
+    
+    
+  
+ 
 
 
 </nav>
@@ -310,62 +322,92 @@
           </div>
         </div>
 
-        <div class="scenario bg-light p-3 rounded border-start border-4"
-          [class.border-success]="res.viabilidad === 'Verde'"
-          [class.border-warning]="res.viabilidad === 'Amarillo'"
-          [class.border-danger]="res.viabilidad === 'Rojo'">
-          
-          <h6 class="text-primary border-bottom pb-2">ESCENARIO B: MODELO ADICAM</h6>
+       <div class="scenario bg-light p-3 rounded border-start border-4"
+  [class.border-success]="res.viabilidad === 'Verde'"
+  [class.border-warning]="res.viabilidad === 'Amarillo'"
+  [class.border-danger]="res.viabilidad === 'Rojo'">
+  
+  <h6 class="text-primary border-bottom pb-2">ESCENARIO B: MODELO ADICAM</h6>
 
-          <div class="small mb-1 d-flex justify-content-between">
-            <span>Peso Final (Neto):</span>
-            <span>{{res.pesoFinal | number:'1.1-1'}} kg</span>
-          </div>
+  <div class="small mb-2 d-flex justify-content-between">
+    <span>Peso Entrada:</span>
+    <span class="fw-bold">{{sim.volumenEntrada}} {{sim.unidadVolumen}}</span>
+  </div>
+  <div class="small mb-3 d-flex justify-content-between border-bottom pb-2">
+    <span>Peso Neto Final:</span>
+    <span class="fw-bold text-success">{{res.pesoFinal | number:'1.1-1'}} kg</span>
+  </div>
 
-          <!-- Desglose Inversión -->
-          <div class="small mb-1 d-flex justify-content-between text-danger">
-            <span>Trazabilidad:</span>
-            <span>- {{res.inversionPuestaPunto | currency}}</span>
-          </div>
-          <div class="small mb-1 d-flex justify-content-between text-danger">
-            <span>Análisis de suelo:</span>
-            <span>- {{res.inversionPuestaPunto | currency}}</span>
-          </div>
-          <div class="small mb-1 d-flex justify-content-between text-danger">
-            <span>Certificaciones:</span>
-            <span>- {{res.inversionPuestaPunto | currency}}</span>
-          </div>
+ <h6 class="fw-bold text-muted d-block small mb-2">DESGLOSE DE COSTOS ADICIONALES:</h6>
 
-          <!-- Desglose Logística -->
-          <div class="small mb-1 d-flex justify-content-between text-danger">
-            <span>Flete terrestre:</span>
-            <span>- {{res.costoLogisticaTotal | currency}}</span>
-          </div>
-          <div class="small mb-1 d-flex justify-content-between text-danger">
-            <span>Gastos aduanales:</span>
-            <span>- {{res.costoLogisticaTotal | currency}}</span>
-          </div>
-          <div class="small mb-1 d-flex justify-content-between text-danger">
-            <span>Certificados fitosanitarios:</span>
-            <span>- {{res.costoLogisticaTotal | currency}}</span>
-          </div>
-          <div class="small mb-1 d-flex justify-content-between text-danger">
-            <span>Certificado de origen AMECAFE:</span>
-            <span>- {{res.costoLogisticaTotal | currency}}</span>
-          </div>
+  <div *ngIf="sim.tieneGNSS === 'No'" class="small mb-1 d-flex justify-content-between text-danger">
+    <span>• Geolocalización GNSS:</span>
+    <span>-$1,500.00</span>
+  </div>
+  <div *ngIf="sim.tieneSuelo === 'No'" class="small mb-1 d-flex justify-content-between text-danger">
+    <span>• Análisis de Suelo:</span>
+    <span>-$1,500.00</span>
+  </div>
 
-          <div class="mt-3 p-2 bg-white rounded text-center">
-            <p class="mb-0 small">Beneficio de incursionar en nuevo segmento</p>
-            <h3 class="m-0" [class.text-success]="res.utilidadADICAM > 0">
-              {{res.utilidadADICAM | currency}}
-            </h3>
-          </div>
+  <div *ngIf="!sim.certCheck.sca" class="small mb-1 d-flex justify-content-between text-danger">
+    <span>• Certificación SCA (Cata):</span>
+    <span>-$4,000.00</span>
+  </div>
+  <div *ngIf="!sim.certCheck.organico" class="small mb-1 d-flex justify-content-between text-danger">
+    <span>• Certificación Orgánico:</span>
+    <span>-$5,000.00</span>
+  </div>
+  <div *ngIf="!sim.certCheck.fairtrade" class="small mb-1 d-flex justify-content-between text-danger">
+    <span>• Fair Trade (Comercio Justo):</span>
+    <span>-$4,500.00</span>
+  </div>
 
-          <!-- Leyenda -->
-          <div class="text-center mt-2">
-            <small class="text-muted">A MAYOR VOLUMEN MENORES COSTOS</small>
-          </div>
-        </div>
+  <div *ngIf="res.costoTrilla > 0" class="small mb-1 d-flex justify-content-between text-danger">
+    <span>• Beneficio (Costo Trilla):</span>
+    <span>-{{res.costoTrilla | currency}}</span>
+  </div>
+  <div *ngIf="res.costoTostado > 0" class="small mb-1 d-flex justify-content-between text-danger">
+    <span>• Costo de Tostado:</span>
+    <span>-{{res.costoTostado | currency}}</span>
+  </div>
+  <div *ngIf="res.costoMolido > 0" class="small mb-1 d-flex justify-content-between text-danger">
+    <span>• Proceso de Molido:</span>
+    <span>-{{res.costoMolido | currency}}</span>
+  </div>
+
+  <div class="small mb-1 d-flex justify-content-between text-danger">
+    <span>• Flete Terrestre (Usuario):</span>
+    <span>-{{sim.fleteTerrestre | currency}}</span>
+  </div>
+  <div *ngIf="res.costoFitosanitarios > 0" class="small mb-1 d-flex justify-content-between text-danger">
+    <span>• Fitosanitarios y Movilidad:</span>
+    <span>-{{res.costoFitosanitarios | currency}}</span>
+  </div>
+  <div *ngIf="res.costoEmbalajeLiner > 0" class="small mb-1 d-flex justify-content-between text-danger">
+    <span>• Embalaje Especial Liner:</span>
+    <span>-{{res.costoEmbalajeLiner | currency}}</span>
+  </div>
+  <div *ngIf="res.costoEmpacadoEtiquetado > 0" class="small mb-1 d-flex justify-content-between text-danger">
+    <span>• Embolsado y Etiquetado:</span>
+    <span>-{{res.costoEmpacadoEtiquetado | currency}}</span>
+  </div>
+
+  <div class="mt-3 pt-2 border-top small d-flex justify-content-between fw-bold text-dark">
+    <span>Costo Adicional Total:</span>
+    <span>{{res.costoLogisticaTotal | currency}}</span>
+  </div>
+
+  <div class="mt-3 p-2 bg-white rounded text-center shadow-sm">
+    <p class="mb-0 small text-muted">Beneficio Neto por Incursionar (ADICAM)</p>
+    <h3 class="m-0" [class.text-success]="res.utilidadADICAM > 0" [class.text-danger]="res.utilidadADICAM <= 0">
+      {{res.utilidadADICAM | currency}}
+    </h3>
+  </div>
+
+  <div class="text-center mt-2">
+    <small class="text-muted">DATOS ESTIMADOS SEGÚN PARAMETRIZACIÓN</small>
+  </div>
+</div>
 
         <div class="semaforo text-center mt-4 p-3 rounded"
           [style.background-color]="res.viabilidad === 'Verde' ? '#d4edda' : res.viabilidad === 'Amarillo' ? '#fff3cd' : '#f8d7da'">
