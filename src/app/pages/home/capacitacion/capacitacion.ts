@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CapacitacionService, ICapacitacion } from '../../../services/capacitacion.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-capacitacion-publica',
@@ -25,7 +26,7 @@ export class CapacitacionComponent implements OnInit {
   datosAlumno = { nombre: '', email: '', telefono: '' };
 
 
-  constructor(private CapacitacionService: CapacitacionService, private route: ActivatedRoute) {}
+  constructor(private CapacitacionService: CapacitacionService, private route: ActivatedRoute,  private router: Router) {}
 
   ngOnInit(): void {
     this.cargarCursos();
@@ -100,4 +101,9 @@ enviarInscripcion() {
     }
   });
 }
+
+public regresarMenu() {
+  this.router.navigate(['/home']);
+}
+
 }
