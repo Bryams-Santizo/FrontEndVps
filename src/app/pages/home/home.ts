@@ -61,7 +61,6 @@ mercados: any[] = [];
 comercializacion: any[] = [];
 certificaciones: any[] = [];
 gestion_empresarial: any[] = [];
-
   // =========================================================
   // 🚩 PROPIEDADES PARA PROYECTOS (AÑADIDAS)
   proyectos: ProyectoPublico[] = []; 
@@ -80,36 +79,39 @@ capacitaciones: ICapacitacion[] = [];
 
     
 
-  ngOnInit(): void {
-    this.cargarUltimosEventos();
-    this.cargarProyectos(); // 🚩 CARGA DE PROYECTOS AÑADIDA
-    this.cargarCapacitaciones();
-    this.obtenercolaboraciones();
-    this.http.get('assets/data/subtemas.json')
-    .subscribe((data: any) => {
-      this.subtemas = data.subtemas;
-      this.manejo_del_cultivo = data.manejo_del_cultivo;
-      this.sanidad_vegetal = data.sanidad_vegetal;
-      this.tecnificacion_buenas_practicas = data.tecnificacion_buenas_practicas;
-      this.organizacion_gestion = data.organizacion_gestion;
-this.sustentabilidad = data.sustentabilidad;
+ngOnInit(): void {
+  this.cargarUltimosEventos();
+  this.cargarProyectos();
+  this.cargarCapacitaciones();
+  this.obtenercolaboraciones();
 
-this.beneficiado_humedo = data.beneficiado_humedo;
-this.secado_almacenamiento = data.secado_almacenamiento;
-this.procesos_diferenciados = data.procesos_diferenciados;
-this.aseguramiento_calidad = data.aseguramiento_calidad;
-this.infraestructura = data.infraestructura;
-this.gestion_ambiental = data.gestion_ambiental;
+  this.http.get('assets/data/subtemas.json').subscribe((data: any) => {
+    // Niveles raíz
+    this.subtemas = data.subtemas;
+    this.manejo_del_cultivo = data.manejo_del_cultivo;
+    this.sanidad_vegetal = data.sanidad_vegetal;
+    this.tecnificacion_buenas_practicas = data.tecnificacion_buenas_practicas;
+    this.organizacion_gestion = data.organizacion_gestion;
+    this.sustentabilidad = data.sustentabilidad;
 
-this.tostado_molido = data.tostado_molido;
-this.desarrollo_producto = data.desarrollo_producto;
-this.desarrollo_marca = data.desarrollo_marca;
-this.mercados = data.mercados;
-this.comercializacion = data.comercializacion;
-this.certificaciones = data.certificaciones;
-this.gestion_empresarial = data.gestion_empresarial;
-    });
-  }
+    // Niveles dentro de procesamiento_calidad
+    this.beneficiado_humedo = data.procesamiento_calidad.beneficiado_humedo;
+    this.secado_almacenamiento = data.procesamiento_calidad.secado_almacenamiento;
+    this.procesos_diferenciados = data.procesamiento_calidad.procesos_diferenciados;
+    this.aseguramiento_calidad = data.procesamiento_calidad['Aseguramiento de la calidad '];
+    this.infraestructura = data.procesamiento_calidad['Infraestructura y equipamiento '];
+    this.gestion_ambiental = data.procesamiento_calidad['Gestión ambiental del beneficiado '];
+
+    // Niveles dentro de comercializacion
+    this.tostado_molido = data.comercializacion.tostado_molido;
+    this.desarrollo_producto = data.comercializacion['Desarrollo de Producto'];
+    this.desarrollo_marca = data.comercializacion['Desarrollo de marca'];
+    this.mercados = data.comercializacion.mercados;
+    this.comercializacion = data.comercializacion['Ventas y Comercialización'];
+    this.certificaciones = data.comercializacion.certificaciones;
+    this.gestion_empresarial = data.comercializacion['Gestión Empresarial '];
+  });
+}
 
 abrirModal(subtema: any) {
   this.subtemaActual = subtema;
