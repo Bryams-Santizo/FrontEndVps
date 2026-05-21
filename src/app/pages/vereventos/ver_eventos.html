@@ -7,9 +7,17 @@
 </nav>
 
 <nav class="navbar-inferior">
-    <div class="titulo-navbar">
-        Eventos 
+
+    <div class="nav-content">
+    <button class="btn-regreso" (click)="regresarMenu()">
+      <i class="fas fa-home"></i> <span>Volver al Inicio</span>
+    </button>
+    
+    <div class="nav-titulo">
+     Eventos
     </div>
+  </div>
+    
 </nav>
 
 <div class="contenedor-vista">
@@ -43,7 +51,7 @@
     <div *ngIf="errorCarga" class="estado-panel error">{{ errorCarga }}</div>
     <div *ngIf="!cargando && eventos.length === 0 && !errorCarga"
          class="estado-panel vacio">
-        No hay eventos por el momento.
+        No hay eventos registrados en la base de datos.
     </div>
 
     <div *ngIf="eventos.length > 0" class="eventos-lista">
