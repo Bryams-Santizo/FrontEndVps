@@ -7,11 +7,15 @@
 </nav>
 
 <nav class="navbar-inferior">
+     <div class="d-flex align-items-center">
+    <button class="btn-nav-custom" (click)="regresarMenu()">
+      <i class="fas fa-home"></i> <span>Inicio</span>
+    </button>
     <div class="titulo-navbar">Mapa Regional de Café Chiapas</div>
+  </div>
+    
 </nav>
-<button class="btn btn-warning btn-sm mb-2" (click)="regresarMapa()">
-    ⬅ Regresar al mapa
-</button>
+
 
 <div class="contenedor-principal-mapa mt-3 px-3">
     <div class="row g-0 h-100">
@@ -47,6 +51,12 @@
         </div>
 
         <div class="col-md-7 position-relative px-2 mb-3 mb-md-0 d-flex flex-column">
+
+            <button *ngIf="nombreEstadoSeleccionado !== 'México'" class="btn btn-warning shadow-lg position-absolute"
+                style="top: 20px; right: 25px; z-index: 1000; border-radius: 20px; font-weight: bold;"
+                (click)="regresarMapa()">
+                <i class="fas fa-sync-alt me-2"></i> Volver al Mapa Nacional
+            </button>
             <div id="map-container" class="rounded border shadow-sm flex-grow-1"
                 style="min-height: 450px; width: 100%;"></div>
 
@@ -170,6 +180,9 @@
                                 <div class="item-info">
                                     <span>Ayuntamientos:</span><b>{{selectedRegionData.actoresDetalle.ayuntamientos}}</b>
                                 </div>
+                                <div class="item-info">
+                                    <span>Empresas:</span><b>{{selectedRegionData.actoresDetalle.empresas}}</b>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -259,13 +272,13 @@
                 <div
                     class="h-100 d-flex flex-column justify-content-center align-items-center p-4 text-center text-white-50">
                     <i class="fas fa-hand-pointer fa-3x mb-3 text-warning"></i>
-                    <p>
-                        Haz click en tu estado y selecciona la región o municipio de tu interés.
+                    <p class="fs-5">
+                        Haz click en tu estado y selecciona la región y/o municipio de tu interés para acceder a la
+                        información.
                     </p>
 
-                    <div class="alert alert-warning mt-3">
-                        Para cambiar de región, aleja el mapa con el mouse y selecciona otro estado.
-                    </div>
+                    <!-- Aquí aplicamos tu idea del botón para evitar que usen el "Atrás" del navegador -->
+
                 </div>
             </ng-template>
         </div>
@@ -280,9 +293,19 @@
                 </h5>
 
                 <div class="d-flex gap-2">
-                    <button (click)="cambiarVista('productores')">Productores</button>
-                    <button (click)="cambiarVista('empresas')">Empresas</button>
-                    <button (click)="cambiarVista('institutos')">Institutos</button>
+                    <button class="btn"
+                        [ngClass]="vistaActual === 'productores' ? 'btn-warning' : 'btn-outline-warning'"
+                        (click)="cambiarVista('productores')">
+                        <i class="fas fa-leaf me-1"></i> Ver Productores
+                    </button>
+                    <button class="btn" [ngClass]="vistaActual === 'empresas' ? 'btn-warning' : 'btn-outline-warning'"
+                        (click)="cambiarVista('empresas')">
+                        <i class="fas fa-building me-1"></i> Ver Empresas
+                    </button>
+                    <button class="btn" [ngClass]="vistaActual === 'institutos' ? 'btn-warning' : 'btn-outline-warning'"
+                        (click)="cambiarVista('institutos')">
+                        <i class="fas fa-university me-1"></i> Institutos Relacionados
+                    </button>
                 </div>
             </div>
 
@@ -336,8 +359,9 @@
                         <tr *ngFor="let e of empresasMunicipio">
                             <td>{{e.nombre}}</td>
                             <td>{{e.giro}}</td>
+                            <!-- Ejemplo para la tabla de Empresas -->
                             <td>
-                                <button class="btn btn-outline-warning btn-sm">
+                         <button class="btn btn-outline-warning btn-sm">
                                     Contactar
                                 </button>
                             </td>
@@ -357,9 +381,9 @@
                             <td>{{i.nombre}}</td>
                             <td>{{i.tipo}}</td>
                             <td>
-                                <button class="btn btn-light btn-sm">
-                                    Contactar
-                                </button>
+                                         <button class="btn btn-outline-warning btn-sm" (click)="contactarTecnologico(selectedMunicipio?.nombre || '')">
+                    <i class="fas fa-envelope me-1"></i> ¿Quieres contactar con este actor?
+                </button>
                             </td>
                         </tr>
                     </tbody>
