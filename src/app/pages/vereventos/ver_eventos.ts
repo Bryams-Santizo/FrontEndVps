@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms'; 
+import { Router } from '@angular/router';
 
 // Importamos la interfaz y el servicio
 import { EventoService, IEventoVisualizacion } from '../../services/eventos.service';
@@ -31,7 +32,7 @@ export class VerEventosComponent implements OnInit {
  
 
   // Inyección de dependencias
-  constructor(private eventoService: EventoService) {} 
+  constructor(private eventoService: EventoService,  private router: Router) {} 
 
   ngOnInit(): void {
     this.cargarEventos();
@@ -81,6 +82,8 @@ export class VerEventosComponent implements OnInit {
 }
 
   // ------------------------------------
-
+public regresarMenu() {
+  this.router.navigate(['/home']);
+}
   
 }
