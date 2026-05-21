@@ -10,11 +10,11 @@
     },
     {
       "nombre": "Preparación de suelos",
-      "descripcion": "Conjunto de actividades realizadas antes de la siembra para mejorar el suelo."
+      "descripcion": "Conjunto de actividades realizadas antes de la siembra para mejorar las condiciones físicas, químicas y biológicas del suelo y favorecer el desarrollo del cultivo de café."
     },
     {
       "nombre": "Diseño y trazado de plantaciones",
-      "descripcion": "Proceso de planificación de la distribución de las plantas para optimizar producción."
+      "descripcion": "Proceso de planificación y distribución de las plantas de café en el terreno para optimizar el espacio, facilitar el manejo del cultivo y mejorar la producción."
     }
   ],
   "manejo_del_cultivo": [
@@ -24,214 +24,362 @@
     },
     {
       "nombre": "Manejo de arvenses",
-      "descripcion": "Prácticas para controlar plantas no deseadas que compiten por recursos."
+      "descripcion": "Conjunto de prácticas utilizadas para controlar las plantas no deseadas que compiten con el cultivo de café por agua, luz y nutrientes."
     },
     {
       "nombre": "Podas y renovación",
-      "descripcion": "Eliminación de ramas viejas y sustitución de plantas para mantener productividad."
+      "descripcion": "Prácticas agrícolas utilizadas para eliminar ramas viejas o dañadas y sustituir plantas envejecidas con el fin de mantener la productividad y salud del cultivo de café."
     },
     {
       "nombre": "Manejo hídrico",
-      "descripcion": "Uso y control adecuado del agua para asegurar el desarrollo del cultivo."
+      "descripcion": "Conjunto de prácticas destinadas al uso y control adecuado del agua en el cultivo de café para asegurar el crecimiento y desarrollo de las plantas."
     }
   ],
   "sanidad_vegetal": [
     {
       "nombre": "Roya del café",
-      "descripcion": "Enfermedad causada por el hongo Hemileia vastatrix que afecta hojas y producción."
+      "descripcion": "Enfermedad fúngica causada por el hongo Hemileia vastatrix que afecta las hojas y reduce la producción y calidad del café."
     },
     {
       "nombre": "Broca del café",
-      "descripcion": "Plaga causada por Hypothenemus hampei que perfora los frutos."
+      "descripcion": "Plaga causada por el insecto Hypothenemus hampei que perfora los frutos del café y afecta la calidad y rendimiento de la producción."
     },
     {
       "nombre": "Enfermedades foliares y sistémicas",
-      "descripcion": "Afectan hojas o toda la planta a través de sus tejidos."
+      "descripcion": "Las enfermedades foliares afectan principalmente las hojas del cafeto, mientras que las sistémicas dañan toda la planta al propagarse a través de sus tejidos internos."
     },
     {
       "nombre": "Plagas secundarias",
-      "descripcion": "Organismos de impacto menor pero dañinos en ciertas condiciones."
+      "descripcion": "Organismos que afectan el cultivo de café de manera ocasional o con menor impacto que las plagas principales, pero que pueden causar daños en ciertas condiciones."
     },
     {
       "nombre": "Manejo integrado de plagas",
-      "descripcion": "Estrategia que combina métodos biológicos, culturales, físicos y químicos."
+      "descripcion": "Estrategia de control que combina métodos biológicos, culturales, físicos y químicos para prevenir y reducir el daño de plagas en el cultivo de café de forma sostenible."
     }
   ],
   "tecnificacion_buenas_practicas": [
     {
       "nombre": "Sistemas agroforestales",
-      "descripcion": "Integración del café con árboles para mejorar biodiversidad y suelo."
+      "descripcion": "Sistema de producción que combina el cultivo de café con árboles forestales para mejorar la conservación del suelo, la biodiversidad y las condiciones ambientales."
     },
     {
       "nombre": "Tecnología para monitoreo agrícola",
-      "descripcion": "Uso de sensores, drones y sistemas digitales."
+      "descripcion": "Uso de herramientas tecnológicas como sensores, drones y sistemas digitales para supervisar y mejorar las condiciones y producción de los cultivos agrícolas."
     },
     {
       "nombre": "Agricultura de precisión",
-      "descripcion": "Uso de datos y tecnología para optimizar recursos."
+      "descripcion": "Sistema de manejo agrícola que utiliza tecnologías digitales y datos para optimizar el uso de recursos y mejorar la productividad de los cultivos."
     },
     {
       "nombre": "Modelos de predicción climática",
-      "descripcion": "Herramientas para anticipar cambios climáticos."
+      "descripcion": "Herramientas para anticipar cambios climáticos.Herramientas científicas que utilizan datos meteorológicos y tecnológicos para pronosticar cambios climáticos y apoyar la toma de decisiones en la agricultura."
     },
     {
       "nombre": "Innovaciones en el campo",
-      "descripcion": "Nuevas tecnologías y técnicas agrícolas."
+      "descripcion": "Desarrollo e implementación de nuevas tecnologías, técnicas y herramientas para mejorar la producción, eficiencia y sostenibilidad agrícola."
     }
   ],
   "organizacion_gestion": [
     {
       "nombre": "Costos de producción",
-      "descripcion": "Gastos necesarios para producir café."
+      "descripcion": "Conjunto de gastos necesarios para realizar el cultivo y producción de café, incluyendo mano de obra, insumos, maquinaria y mantenimiento."
     },
     {
       "nombre": "Administración de unidades productivas",
-      "descripcion": "Gestión de recursos para mejorar eficiencia."
+      "descripcion": "Proceso de organización y control de los recursos humanos, económicos y materiales para mejorar la eficiencia y productividad de una unidad agrícola."
     },
     {
       "nombre": "Formalización",
-      "descripcion": "Cumplimiento de requisitos legales."
+      "descripcion": "Proceso mediante el cual una actividad productiva o empresa cumple con los requisitos legales y administrativos para operar de manera oficial."
     },
     {
       "nombre": "Buenas Prácticas Agrícolas",
-      "descripcion": "Normas para producción segura y sostenible."
+      "descripcion": "Conjunto de normas y técnicas aplicadas en la producción agrícola para garantizar alimentos seguros, proteger el ambiente y cuidar la salud de los trabajadores."
     }
   ],
   "sustentabilidad": [
     {
       "nombre": "Suelo",
-      "descripcion": "Conservación de fertilidad y prevención de erosión."
+      "descripcion": "Capa superficial de la tierra compuesta por minerales, materia orgánica, agua y aire que sirve de soporte y fuente de nutrientes para las plantas. Aplicación de técnicas agrícolas que previenen la erosión y conservan la fertilidad del suelo cafetalero."
     },
     {
       "nombre": "Agua",
-      "descripcion": "Uso eficiente y reducción de contaminación."
+      "descripcion": "Recurso natural esencial para el crecimiento, desarrollo y producción de los cultivos agrícolas. Implementación de prácticas que reduzcan la contaminación y promuevan el uso eficiente del agua en los cultivos de café."
     },
     {
       "nombre": "Biodiversidad",
-      "descripcion": "Protección de especies y ecosistemas."
+      "descripcion": "Conjunto de acciones destinadas a proteger y mantener la variedad de especies vegetales, animales y microorganismos presentes en los ecosistemas."
     },
     {
       "nombre": "Captura de carbono",
-      "descripcion": "Absorción de CO2 por sistemas cafetaleros."
+      "descripcion": "Proceso mediante el cual los árboles y plantas de los sistemas cafetaleros absorben dióxido de carbono de la atmósfera y ayudan a reducir el cambio climático."
     },
     {
       "nombre": "Adaptación al cambio climático",
-      "descripcion": "Estrategias frente a cambios climáticos."
+      "descripcion": "Conjunto de estrategias utilizadas en la caficultura para enfrentar cambios de temperatura, lluvias y eventos climáticos extremos."
     }
   ],
   "procesamiento_calidad": {
     "beneficiado_humedo": [
       {
         "nombre": "Cosecha y selección",
-        "descripcion": "Recolección y clasificación del grano."
+        "descripcion": "Proceso de recolección y clasificación de los granos de café según su grado de madurez y calidad para garantizar un mejor producto final."
       },
       {
         "nombre": "Despulpado",
-        "descripcion": "Eliminación de la pulpa del fruto."
+        "descripcion": "Proceso en el que se retira la pulpa o cáscara externa del fruto del café para obtener el grano antes del secado y procesamiento."
       },
       {
         "nombre": "Fermentación",
-        "descripcion": "Proceso biológico para eliminar mucílago."
+        "descripcion": "Proceso biológico en el que microorganismos descomponen el mucílago del café después del despulpado para facilitar el lavado y mejorar la calidad del grano."
       },
       {
         "nombre": "Lavado",
-        "descripcion": "Limpieza del grano tras fermentación."
+        "descripcion": "Proceso mediante el cual se elimina el mucílago y residuos presentes en los granos de café después de la fermentación utilizando agua limpia."
       },
       {
         "nombre": "Manejo de aguas mieles",
-        "descripcion": "Tratamiento de aguas residuales."
+        "descripcion": "Conjunto de prácticas utilizadas para tratar y disponer adecuadamente las aguas residuales generadas durante el procesamiento del café para reducir la contaminación ambiental."
       }
     ],
     "secado_almacenamiento": [
       {
         "nombre": "Secado en patios",
-        "descripcion": "Secado al sol en superficies abiertas."
+        "descripcion": "Método de secado del café en el que los granos se extienden sobre superficies abiertas para reducir su humedad mediante la exposición al sol."
       },
       {
         "nombre": "Guardiola",
-        "descripcion": "Secado mecánico con aire caliente."
+        "descripcion": "Equipo mecánico utilizado en el procesamiento del café para secar los granos mediante aire caliente y movimiento rotatorio controlado."
       },
       {
         "nombre": "Secado solar",
-        "descripcion": "Uso de camas africanas ventiladas."
+        "descripcion": "Método de secado del café en el que los granos se colocan sobre camas elevadas y ventiladas para aprovechar la energía solar y mejorar la calidad del secado."
       },
       {
         "nombre": "Control de humedad",
-        "descripcion": "Regulación de humedad del grano."
+        "descripcion": "Proceso de supervisar y regular el nivel de humedad de los granos de café para conservar su calidad y evitar daños durante el almacenamiento."
       },
       {
         "nombre": "Trillado",
-        "descripcion": "Eliminación del pergamino."
+        "descripcion": "Proceso industrial en el que se elimina la capa seca o pergamino que recubre el grano de café después del secado."
       }
     ],
     "procesos_diferenciados": [
       {
         "nombre": "Método honey",
-        "descripcion": "Secado con mucílago adherido."
+        "descripcion": "Proceso de beneficio del café en el que se retira la cáscara del fruto, pero se deja parte del mucílago adherido al grano durante el secado, lo que influye en el sabor y la dulzura del café."
       },
       {
         "nombre": "Método natural",
-        "descripcion": "Secado del fruto completo."
+        "descripcion": "Proceso de beneficio del café en el que el fruto se seca completo (con pulpa y mucílago) antes de retirar las capas externas del grano."
       },
       {
         "nombre": "Fermentaciones controladas",
-        "descripcion": "Control de variables en fermentación."
+        "descripcion": "Proceso en el que la fermentación del café se regula de manera intencional mediante el control de variables como tiempo, temperatura y microorganismos para mejorar la calidad del grano."
       },
       {
         "nombre": "Micro-lotes",
-        "descripcion": "Producciones pequeñas de alta calidad."
+        "descripcion": "Pequeñas producciones de café cuidadosamente seleccionadas y procesadas por separado para resaltar características especiales de calidad, origen y sabor."
+      },
+        {
+        "nombre": "Café de especialidad",
+        "descripcion": "Tipo de café de alta calidad que cumple con estándares estrictos de evaluación, destacando por su sabor, aroma, trazabilidad y manejo cuidadoso en toda su cadena de producción."
+      }
+    ],
+    "Aseguramiento de la calidad ": [
+      {
+        "nombre": "Análisis físico ",
+        "descripcion": "Calidad del café incluye evaluaciones físicas del grano como tamaño, humedad, defectos, densidad y color, que permite asegurar uniformidad y calidad constante en el producto."
+      },
+      {
+        "nombre": "Catación",
+        "descripcion": "Estándares y preferencia técnica para evaluar la calidad del café como comercio internacional."
+      },
+      {
+        "nombre": "Trazabilidad ",
+        "descripcion": "Procedimientos, registros de información para conocer la procedencia y los procesos de elaboración, comercialización y distribución del producto."
+      },
+      {
+        "nombre": "Defectología ",
+        "descripcion": "Estudio y clasificación de los defectos físicos del grano de café verde, los cueles afectan directamente la calidad, el sabor y el valor comercial del producto."
+      },
+        {
+        "nombre": "Normas y estándares",
+        "descripcion": "Métodos estandarizados para la evaluación de defectos, humedad y tamaño de grano de café, permitiendo la comparabilidad internacional de la calidad."
+      }
+    ],
+     "Infraestructura y equipamiento ": [
+      {
+        "nombre": "Diseño de beneficios ",
+        "descripcion": "Planificar la infraestructura, distribución de áreas de flujo del proceso para transformar la cereza en café pergamino o verde de forma eficiente."
+      },
+      {
+        "nombre": "Mantenimiento de maquinaria ",
+        "descripcion": "Limpieza, calibración y mantenimiento constante de la maquinaria es indispensable para que el café no pierda calidad durante el beneficio."
+      },
+      {
+        "nombre": "Innovación tecnológica",
+        "descripcion": "Permite mejorar la eficiencia del equipo, reducir el consumo de agua y aumentar la calidad del producto."
+      }
+    ],
+     "Gestión ambiental del beneficiado ": [
+      {
+        "nombre": "Tratamientos de aguas ",
+        "descripcion": "Implementación de sistemas de tratamiento de agua residuales y el uso eficiente del recurso hídrico para reducir el impacto ambiental en el proceso productivo."
+      },
+      {
+        "nombre": "Uso eficiente de energía ",
+        "descripcion": "Reducir el consumo de energía (eléctrico o térmica) en beneficio del café, sin afectar la calidad del producto, optimizar recursos como el secado, despulpado y procesamiento."
+      },
+      {
+        "nombre": "Manejo de residuos ",
+        "descripcion": "Acciones técnicas y ambientales destinadas a gestionar, tratar y aprovechar los residuos sólidos y líquidos generados durante el beneficio del café, como la pulpa, el mucílago y las aguas residuales, con el fin de reducir la contaminación y mejorar la sostenibilidad del proceso productivo."
       }
     ]
+
+
   },
   "comercializacion": {
     "tostado_molido": [
       {
         "nombre": "Perfiles de tostado",
-        "descripcion": "Tueste claro, medio y oscuro."
+        "descripcion": "Tueste claro, Tueste medio y Tueste Medio-Oscuro, que determinan su sabor aroma y acidez. "
       },
       {
         "nombre": "Control de calidad",
-        "descripcion": "Control de temperatura y tiempo."
+        "descripcion": " Controlar la temperatura, tiempo y color de grano para obtener un tostado uniforme y sabor de calidad."
       },
       {
         "nombre": "Innovaciones en tostado",
-        "descripcion": "Automatización y control digital."
+        "descripcion": "Uso de tecnología digital y automatización para controlar con precisión la temperatura, tiempo y curvas del tostado."
       },
       {
         "nombre": "Estándares de molienda",
-        "descripcion": "Molienda uniforme según preparación."
+        "descripcion": "Uniforme y adecuado al método de preparación para lograr una extracción equilibrada y mantener la calidad del café."
+      }
+    ],
+    "Desarrollo de Producto": [
+      {
+        "nombre": "Diseño de empaque ",
+        "descripcion": "Proceso de crear envases y etiquetas que protegen el café y mejorar su presentación y comercialización  "
+      },
+      {
+        "nombre": "Nuevas presentaciones",
+        "descripcion": " Desarrollo de nuevas formas de preparar y consumir café de manera práctica y moderna."
+      },
+      {
+        "nombre": "Valor agregado",
+        "descripcion": "Se obtiene por las características especiales y la calidad que hacen que el café tenga más valor en el mercado gracias a sus atributos especiales."
+      },
+      {
+        "nombre": "Normativa (NOMs).",
+        "descripcion": "Establece normas oficiales que regulan higiene, etiquetado y control sanitario para alimentos y bebidas como el café."
+      }
+    ],
+    "Desarrollo de marca": [
+      {
+        "nombre": "Identidad de marca ",
+        "descripcion": " La bese del marketing, integra elementos visuales, percepciones y valores que permiten reconocer diferenciar una marca de café."
+      },
+      {
+        "nombre": "Branding",
+        "descripcion": "Acciones que ayudan a posicionar una marca y generar reconocimientos y confianza a los consumidores."
+      },
+      {
+        "nombre": "Storytelling ",
+        "descripcion": "Técnica de comunicación que utiliza historias para transmitir la identidad, origen y valores de una marca de café."
+      },
+      {
+        "nombre": "Denominación de origen ",
+        "descripcion": "  El IMPI establece que la denominación de origen protege productos cuya calidad y características se debe al lugar donde producen."
       }
     ],
     "mercados": [
       {
         "nombre": "Mercado interno",
-        "descripcion": "Comercialización nacional."
+        "descripcion": "Corresponde a la comercialización y consumo del café dentro del país productor. "
       },
       {
         "nombre": "Exportación",
-        "descripcion": "Venta en mercados internacionales."
+        "descripcion": "Se destina a mercados internacionales y presenta una actividad económica para los países productores. "
+      },
+        {
+        "nombre": "Café de especialidad",
+        "descripcion": "Café con atributos y calidad superior que generen mayor valor en el mercado."
       },
       {
         "nombre": "Mercados emergentes",
-        "descripcion": "E-commerce y consumo joven."
+        "descripcion": "Nuevos patrones de consumo especialmente en comercio electrónico, consumidores jóvenes y bebidas innovadoras."
+      }
+    ],
+    "Ventas y Comercialización": [
+      {
+        "nombre": "Ventas directas ",
+        "descripcion": "Permite que compradores y productores establezcan relaciones comerciales sin tantos intermedios, mejorando ingresos y trazabilidad del café."
+      },
+      {
+        "nombre": "E-commerce",
+        "descripcion": "Operaciones de compra y venta realizada por internet mediante plataformas digitales y pagos eléctricos.   "
+      },
+        {
+        "nombre": "Cadenas de valor cortas",
+        "descripcion": "Comercialización reducen intermediarios entre productores y consumidores, favoreciendo mejores ingresos y comercio local."
+      },
+      {
+        "nombre": "Estrategia de precio",
+        "descripcion": "Métodos utilizados para fijar el valor del producto considerando costos, competencias, calidad y demanda del mercado."
+      },
+       {
+        "nombre": "Cadena de suministro",
+        "descripcion": "Coordinar producción, procesamiento, distribuidores y consumidores para fortalecer competitividad y accesos a mercados"
       }
     ],
     "certificaciones": [
       {
         "nombre": "Orgánico",
-        "descripcion": "Producción sin químicos sintéticos."
+        "descripcion": "Certificación que garantiza que el café fue producido sin pesticidas químicos sintéticos ni fertilizantes artificiales, cuidando el medio ambiente y salud. "
       },
       {
         "nombre": "Comercio justo",
-        "descripcion": "Pago justo a productores."
+        "descripcion": "Busca que los productores reciban un pago justo y tengan mejores condiciones laborales y sociales."
       },
       {
         "nombre": "Rainforest",
-        "descripcion": "Sostenibilidad ambiental."
+        "descripcion": "Certificación enfocada en la sostenibilidad ambiental, protección de bosques, biodiversidad y mejores condiciones para la agricultura. "
       },
       {
         "nombre": "UTZ",
-        "descripcion": "Buenas prácticas agrícolas."
+        "descripcion": "Certificación enfocada en agricultura sostenible y mejores prácticas de cultivo."
+      },
+      {
+        "nombre": "Cafés diferenciados ",
+        "descripcion": "Cafés reconocidos por sus características como sabor, aroma, origen, altura o calidad."
+      }
+    ],
+    "Gestión Empresarial ": [
+      {
+        "nombre": "Finanzas del negocio",
+        "descripcion": "Actividades relacionadas con el manejo del dinero de una empresa, ingresos, gastos, inversiones, ahorro y ganancias. "
+      },
+      {
+        "nombre": "Planes de negocios ",
+        "descripcion": "Documento donde se describe como funcionara una empresa, sus objetivos, estrategias, costos y oportunidades de crecimiento. "
+      },
+      {
+        "nombre": "Estrategias de crecimiento ",
+        "descripcion": "Acciones que permite que la empresa aumente ventas, producción y competitividad. "
+      },
+      {
+        "nombre": "Análisis de costos ",
+        "descripcion": "Calcula cuánto cuesta producir café y cuánto dinero gana la empresa después de venderlo.  "
+      },
+      {
+        "nombre": "Cooperativas y sociales",
+        "descripcion": "Cafés reconocidos por sus características como sabor, aroma, origen, altura o calidad."
+      },
+      {
+        "nombre": "Turismo de experiencia",
+        "descripcion": "Cafés reconocidos por sus características como sabor, aroma, origen, altura o calidad."
       }
     ]
   }
