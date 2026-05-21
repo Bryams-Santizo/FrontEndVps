@@ -29,17 +29,17 @@
                                     class="bi bi-people me-2"></i>Participantes</a></li>
 
 
-                                <li class="nav-item"><a class="nav-link text-white" routerLink="/vermapas"><i
+                        <li class="nav-item"><a class="nav-link text-white" routerLink="/vermapas"><i
                                     class="bi bi-map me-2"></i>Mapas
                                 regionales</a></li>
 
                         <li><a class="nav-link text-white" routerLink="/globo"><i
-                                    class="bi bi-globe me-2"></i>Mercado</a>
-                            
-                        <li class="nav-item"><a class="nav-link text-white" routerLink="/certificaciones"><i
-                         class="bi bi-people me-2"></i>Certificaciones</a></li>
+                                    class="bi bi-globe me-2"></i>Mercados</a>
 
-                       
+                        <li class="nav-item"><a class="nav-link text-white" routerLink="/certificaciones"><i
+                                    class="bi bi-people me-2"></i>Certificaciones</a></li>
+
+
                         <li class="nav-item"><a class="nav-link text-white" routerLink="/productores"><i
                                     class="bi bi-person-badge me-2"></i>Calculadora</a></li>
 
@@ -51,8 +51,8 @@
                             </a>
                             <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdownMas">
 
-                                 <li class="nav-item"><a class="dropdown-item" routerLink="/verproyectos"><i
-                                    class="bi bi-folder2-open me-2"></i>Proyectos</a></li>
+                                <li class="nav-item"><a class="dropdown-item" routerLink="/verproyectos"><i
+                                            class="bi bi-folder2-open me-2"></i>Proyectos Academicos</a></li>
 
                                 <li class="nav-item"><a class="dropdown-item" routerLink="/capacitacion"><i
                                             class="bi bi-mortarboard-fill me-2"></i>Capacitación</a></li>
@@ -88,8 +88,7 @@
         </div>
     </nav>
 
-    <!--Carrusel-->
-    <section id="eventos" class="py-5 bg-gray-soft font-montserrat">
+   <section id="eventos" class="py-5 bg-gray-soft font-montserrat">
         <div class="container">
 
             <!-- TÍTULO -->
@@ -103,53 +102,50 @@
 
                 <!-- CARD 1 -->
                 <div class="col-md-4 mb-4">
-                    <div class="coffee-card">
-                        <img src="/Imegenes/mundial.jpeg" alt="">
-                        <div class="coffee-overlay">
-                            <h5>El café de México en el mundo</h5>
-                            <p>Impacto del café mexicano en el mercado internacional.</p>
-                            <a [routerLink]="['/mapas']" class="btn-primary-custom">
-                                Ver más
-                            </a>
+                    <!-- Envolvemos todo el contenido en el enlace -->
+                    <a [routerLink]="['/mapas']" class="coffee-card-link"
+                        style="text-decoration: none; color: inherit;">
+                        <div class="coffee-card">
+                            <img src="/Imegenes/mundial.jpg" alt="Café de México">
+                            <div class="coffee-overlay">
+                                <h5>El café de México en el mundo</h5>
+                                <p>Impacto del café mexicano en el mercado internacional.</p>
+                                <!-- El botón ha sido eliminado -->
+                            </div>
                         </div>
-                    </div>
+                    </a>
                 </div>
 
                 <!-- CARD 2 -->
                 <div class="col-md-4 mb-4">
-                    <div class="coffee-card">
-                        <img src="/Imegenes/nacional.jpeg" alt="">
-                        <div class="coffee-overlay">
-                            <h5>Panorama nacional</h5>
-                            <p>Producción, consumo y desarrollo del café en México.</p>
-                            <a [routerLink]="['/mapas']" class="btn-primary-custom">
-                                Ver más
-                            </a>
+                    <a [routerLink]="['/mapas']" style="text-decoration: none; color: inherit;">
+                        <div class="coffee-card">
+                            <img src="/Imegenes/nacional.jpeg" alt="Panorama nacional">
+                            <div class="coffee-overlay">
+                                <h5>Panorama nacional</h5>
+                                <p>Producción, consumo y desarrollo del café en México.</p>
+                            </div>
                         </div>
-                    </div>
+                    </a>
                 </div>
 
                 <!-- CARD 3 -->
                 <div class="col-md-4 mb-4">
-                    <div class="coffee-card">
-                        <img src="/Imegenes/estatal.jpeg" alt="">
-                        <div class="coffee-overlay">
-                            <h5>El café en tu estado</h5>
-                            <p>Características y producción cafetalera local.</p>
-                            <a [routerLink]="['/mapas']" class="btn-primary-custom">
-                                Ver más
-                            </a>
+                    <a [routerLink]="['/mapas']" style="text-decoration: none; color: inherit;">
+                        <div class="coffee-card">
+                            <img src="/Imegenes/estatal.jpeg" alt="El café en tu estado">
+                            <div class="coffee-overlay">
+                                <h5>El café en tu estado</h5>
+                                <p>Características y producción cafetalera local.</p>
+                            </div>
                         </div>
-                    </div>
+                    </a>
                 </div>
 
             </div>
 
         </div>
     </section>
-
-
-
 
     <!-- FASES -->
   <!-- FASES -->
