@@ -228,7 +228,7 @@ export class Home implements OnInit {
   }
 
   obtenerUrlImagen(url: string | null): string {
-    return url || '/Imegenes/default_project.png';
+    return url || '';
   }
 
   formatearDia(fechaStr: string): string {
