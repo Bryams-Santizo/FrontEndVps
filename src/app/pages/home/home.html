@@ -1,1191 +1,1027 @@
-<div id="home-scope">
-    <header class="bg-white border-bottom py-2">
+<!-- ========================================================================== -->
+<!-- ADICAM - PLATAFORMA DE INNOVACIÓN Y DESARROLLO CAFETALERO              -->
+<!-- VISTA PRINCIPAL (HOME COMPONENT)                                          -->
+<!-- ========================================================================== -->
+
+<div id="home-scope" class="home-wrapper font-montserrat">
+
+    <!-- ====================================================================== -->
+    <!-- 1. HEADER SUPERIOR (LOGOS INSTITUCIONALES Y UBICACIÓN)                  -->
+    <!-- Elementos: Plecas de Educación, TecNM, Estado y texto de sede          -->
+    <!-- ====================================================================== -->
+    <header class="top-header bg-white border-bottom py-2 shadow-xs">
         <div class="container d-flex justify-content-between align-items-center">
-            <div class="d-flex align-items-center">
-                <img src="/Imegenes/pleca_educacion_dic24.png" alt="Logo de Educación" class="logo-top me-3">
-                <img src="/Imegenes/pleca_tecnm.jpg" alt="Logo de TecNM" class="logo-top">
-                <img src="/Imegenes/Imagen1.png" alt="Logo de Chiapas" class="logo-top me-3">
+            <!-- Logos institucionales -->
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <img src="/Imegenes/pleca_educacion_dic24.png" alt="Logo de Educación" class="logo-top" />
+                <div class="logo-divider d-none d-sm-block"></div>
+                <img src="/Imegenes/pleca_tecnm.jpg" alt="Logo de TecNM" class="logo-top" />
+                <div class="logo-divider d-none d-sm-block"></div>
+                <img src="/Imegenes/Imagen1.png" alt="Logo de Chiapas" class="logo-top" />
+            </div>
+            <!-- Ubicación geográfica -->
+            <div class="d-none d-md-flex align-items-center text-muted small fw-semibold">
+               
             </div>
         </div>
     </header>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom">
-        <div class="container">
-            <a class="navbar-brand fw-bold fs-4 text-white" href="#inicio">
-                ADICAM
-            </a>
+   <!-- ====================================================================== -->
+<!-- 2. NAVEGACIÓN PRINCIPAL (NAVBAR STICKY)                                -->
+<!-- Elementos: Brand ADICAM, enlaces de rutas, dropdown de servicios y login-->
+<!-- ====================================================================== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom sticky-top shadow-sm">
+    <div class="container">
+        <!-- Marca y Logotipo -->
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4 text-white me-lg-4 text-nowrap" routerLink="/">
+            <span>ADICAM</span>
+        </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <!-- Botón Hamburguesa Responsive -->
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-            <div class="collapse navbar-collapse" id="navbarNav">
+        <!-- Menú de Enlaces -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto align-items-lg-center fw-semibold gap-1 gap-xl-2 my-2 my-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link d-inline-flex align-items-center text-white hover-white px-2 px-xl-3 text-nowrap"
+                        routerLink="/verparticipantes" routerLinkActive="active-nav">
+                        <i class="bi bi-people me-2"></i><span>Participantes</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link d-inline-flex align-items-center text-white hover-white px-2 px-xl-3 text-nowrap"
+                        routerLink="/vermapas" routerLinkActive="active-nav">
+                        <i class="bi bi-map me-2"></i><span>Mapas regionales</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link d-inline-flex align-items-center text-white hover-white px-2 px-xl-3 text-nowrap"
+                        routerLink="/globo" routerLinkActive="active-nav">
+                        <i class="bi bi-globe me-2"></i><span>Mercados</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link d-inline-flex align-items-center text-white hover-white px-2 px-xl-3 text-nowrap"
+                        routerLink="/certificaciones" routerLinkActive="active-nav">
+                        <i class="bi bi-patch-check me-2"></i><span>Certificaciones</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link d-inline-flex align-items-center text-white hover-white px-2 px-xl-3 text-nowrap"
+                        routerLink="/productores" routerLinkActive="active-nav">
+                        <i class="bi bi-person-badge me-2"></i><span>Calculadora</span>
+                    </a>
+                </li>
 
-                <div class="d-lg-flex w-100 mx-auto justify-content-lg-center align-items-lg-center">
-
-                    <ul class="navbar-nav fw-semibold gap-3">
-                        <li class="nav-item"><a class="nav-link text-white" routerLink="/verparticipantes"><i
-                                    class="bi bi-people me-2"></i>Participantes</a></li>
-
-
-                        <li class="nav-item"><a class="nav-link text-white" routerLink="/vermapas"><i
-                                    class="bi bi-map me-2"></i>Mapas
-                                regionales</a></li>
-
-                        <li><a class="nav-link text-white" routerLink="/globo"><i
-                                    class="bi bi-globe me-2"></i>Mercados</a>
-
-                        <li class="nav-item"><a class="nav-link text-white" routerLink="/certificaciones"><i
-                                    class="bi bi-people me-2"></i>Certificaciones</a></li>
-
-
-                        <li class="nav-item"><a class="nav-link text-white" routerLink="/productores"><i
-                                    class="bi bi-person-badge me-2"></i>Calculadora</a></li>
-
-
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdownMas" role="button"
-                                data-bs-toggle="dropdown" aria-expanded="false">
-                                Más
+                <!-- Dropdown "Más" -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle d-inline-flex align-items-center text-white hover-white px-2 px-xl-3 text-nowrap"
+                        href="#" id="navbarDropdownMas" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span>Más</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark border-0 shadow-lg"
+                        aria-labelledby="navbarDropdownMas">
+                        <li>
+                            <a class="dropdown-item py-2" routerLink="/verproyectos">
+                                <i class="bi bi-folder2-open me-2 text-success-custom"></i>Proyectos Académicos
                             </a>
-                            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdownMas">
-
-                                <li class="nav-item"><a class="dropdown-item" routerLink="/verproyectos"><i
-                                            class="bi bi-folder2-open me-2"></i>Proyectos Academicos</a></li>
-
-                                <li class="nav-item"><a class="dropdown-item" routerLink="/capacitacion"><i
-                                            class="bi bi-mortarboard-fill me-2"></i>Capacitación</a></li>
-
-                                <li><a class="dropdown-item" routerLink="/asistencia">
-                                        <i class="bi bi-headset me-2"></i>Asistencia técnica</a></li>
-
-                                <li><a class="dropdown-item" routerLink="/redes">
-                                        <i class="bi bi-diagram-3 me-2"></i>Redes y Colaboraciones</a></li>
-
-                                <li><a class="dropdown-item" routerLink="/tranferencia">
-                                        <i class="bi bi-rocket-takeoff me-2"></i>Impulso Tecnológico</a></li>
-
-                                <li><a class="dropdown-item" routerLink="/vereventos"><i
-                                            class="bi bi-calendar-event me-2"></i>Eventos</a>
-
-                                <li><a class="dropdown-item" routerLink="/verestadisticas"><i
-                                            class="bi bi-bar-chart me-2"></i>Estadisticas</a>
-
-                            </ul>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2" routerLink="/capacitacion">
+                                <i class="bi bi-mortarboard-fill me-2 text-success-custom"></i>Capacitación
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2" routerLink="/asistencia">
+                                <i class="bi bi-headset me-2 text-success-custom"></i>Asistencia técnica
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2" routerLink="/redes">
+                                <i class="bi bi-diagram-3 me-2 text-success-custom"></i>Redes y Colaboraciones
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2" routerLink="/tranferencia">
+                                <i class="bi bi-rocket-takeoff me-2 text-success-custom"></i>Impulso Tecnológico
+                            </a>
+                        </li>
+                        <li>
+                            <hr class="dropdown-divider border-secondary my-1">
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2" routerLink="/vereventos">
+                                <i class="bi bi-calendar-event me-2 text-success-custom"></i>Eventos
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2" routerLink="/verestadisticas">
+                                <i class="bi bi-bar-chart me-2 text-success-custom"></i>Estadísticas
+                            </a>
                         </li>
                     </ul>
-                </div>
+                </li>
+            </ul>
 
-                <ul class="navbar-nav ms-auto mt-3 mt-lg-0">
-                    <li class="nav-item">
-                        <a href="/login" class="btn btn-outline-light fw-bold px-3">
-                            <i class="bi bi-box-arrow-in-right me-2"></i> Acceder
-                        </a>
-                    </li>
-                </ul>
+            <!-- Acceso / Login -->
+            <div class="d-flex align-items-center mt-3 mt-lg-0 ms-lg-3">
+                <a routerLink="/login"
+                    class="btn btn-login-custom d-inline-flex align-items-center justify-content-center w-100 w-lg-auto fw-bold px-3 text-nowrap">
+                    <i class="bi bi-box-arrow-in-right me-2"></i><span>Acceder</span>
+                </a>
             </div>
         </div>
-    </nav>
+    </div>
+</nav>
 
-   <section id="eventos" class="py-5 bg-gray-soft font-montserrat">
-        <div class="container">
-
-            <!-- TÍTULO -->
+    <!-- ====================================================================== -->
+    <!-- 3. SECCIÓN: IMPORTANCIA DEL CAFÉ                                       -->
+    <!-- Tarjetas de contexto: Internacional, Nacional y Estatal                 -->
+    <!-- ====================================================================== -->
+    <section id="importancia-cafe" class="py-5 bg-gray-soft">
+        <div class="container py-3">
+            <!-- Encabezado de sección -->
             <div class="text-center mb-5">
-                <h2 class="section-title">
-                    Importancia del café
-                </h2>
+            
+                <h2 class="section-title">Importancia del Café</h2>
+                <div class="section-divider"></div>
+                
             </div>
 
-            <div class="row justify-content-center">
-
-                <!-- CARD 1 -->
-                <div class="col-md-4 mb-4">
-                    <!-- Envolvemos todo el contenido en el enlace -->
-                    <a [routerLink]="['/mapas']" class="coffee-card-link"
-                        style="text-decoration: none; color: inherit;">
+            <!-- Grid de Tarjetas de Información -->
+            <div class="row justify-content-center g-4">
+                <!-- CARD 1: Internacional -->
+                <div class="col-md-6 col-lg-4">
+                    <a [routerLink]="['/mapas']" class="coffee-card-link text-decoration-none">
                         <div class="coffee-card">
-                            <img src="/Imegenes/mundial.jpeg" alt="Café de México">
+                            <div class="coffee-img-wrapper">
+                                <img src="/Imegenes/mundial.jpeg" alt="Café de México en el Mundo" class="coffee-img">
+                                <span class="coffee-badge">Internacional</span>
+                            </div>
                             <div class="coffee-overlay">
                                 <h5>El café de México en el mundo</h5>
                                 <p>Impacto del café mexicano en el mercado internacional.</p>
-                                <!-- El botón ha sido eliminado -->
+                                <span class="overlay-action">Ver mapa <i class="bi bi-arrow-right ms-1"></i></span>
                             </div>
                         </div>
                     </a>
                 </div>
 
-                <!-- CARD 2 -->
-                <div class="col-md-4 mb-4">
-                    <a [routerLink]="['/mapas']" style="text-decoration: none; color: inherit;">
+                <!-- CARD 2: Nacional -->
+                <div class="col-md-6 col-lg-4">
+                    <a [routerLink]="['/mapas']" class="coffee-card-link text-decoration-none">
                         <div class="coffee-card">
-                            <img src="/Imegenes/nacional.jpeg" alt="Panorama nacional">
+                            <div class="coffee-img-wrapper">
+                                <img src="/Imegenes/nacional.jpeg" alt="Panorama nacional" class="coffee-img">
+                                <span class="coffee-badge">Nacional</span>
+                            </div>
                             <div class="coffee-overlay">
                                 <h5>Panorama nacional</h5>
                                 <p>Producción, consumo y desarrollo del café en México.</p>
+                                <span class="overlay-action">Ver estadísticas <i class="bi bi-arrow-right ms-1"></i></span>
                             </div>
                         </div>
                     </a>
                 </div>
 
-                <!-- CARD 3 -->
-                <div class="col-md-4 mb-4">
-                    <a [routerLink]="['/mapas']" style="text-decoration: none; color: inherit;">
+                <!-- CARD 3: Chiapas / Regional -->
+                <div class="col-md-6 col-lg-4">
+                    <a [routerLink]="['/mapas']" class="coffee-card-link text-decoration-none">
                         <div class="coffee-card">
-                            <img src="/Imegenes/estatal.jpeg" alt="El café en tu estado">
+                            <div class="coffee-img-wrapper">
+                                <img src="/Imegenes/estatal.jpeg" alt="El café en tu estado" class="coffee-img">
+                                <span class="coffee-badge">Chiapas</span>
+                            </div>
                             <div class="coffee-overlay">
                                 <h5>El café en tu estado</h5>
                                 <p>Características y producción cafetalera local.</p>
+                                <span class="overlay-action">Ver región <i class="bi bi-arrow-right ms-1"></i></span>
                             </div>
                         </div>
                     </a>
                 </div>
-
             </div>
-
         </div>
     </section>
 
-    <!-- FASES -->
-  <!-- FASES -->
+    <!-- ====================================================================== -->
+    <!-- 4. SECCIÓN: FASES DEL CAFÉ (FLIP CARDS CON EFECTO 3D)                  -->
+    <!-- Tarjetas de las 3 fases de la cadena productiva y sus subtemas         -->
+    <!-- ====================================================================== -->
     <section id="proyectos-aplicados" class="py-5 bg-white">
-        <div class="container">
-            <div class="text-center mb-5 wow animate_animated animate_fadeIn">
-                <h2 class="display-6 fw-bold text-dark mb-3">Fases del Café</h2>
-                <p class="text-muted mx-auto" style="max-width: 700px;">
-                    Conoce los procesos clave de la cadena productiva del café.
+        <div class="container py-3">
+            <!-- Encabezado de sección -->
+            <div class="text-center mb-5">
+                <span class="badge-subheading mb-2">Cadena Productiva</span>
+                <h2 class="section-title">Fases del Café</h2>
+                <div class="section-divider"></div>
+                <p class="text-muted mx-auto max-w-650 mt-3">
+                    Conoce los procesos clave de la cadena productiva y tecnificación del café.
                 </p>
             </div>
 
             <div class="row g-4">
-
-                <!-- FASE 1 -->
-                <div class="col-md-6 col-lg-4 wow animate_animated animate_slideInLeft">
-                    <div class="flip-card portfolio-item shadow-sm h-100">
+                <!-- FASE 1: Producción y Tecnificación -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="flip-card shadow-sm h-100">
                         <div class="flip-card-inner">
-
-                            <!-- FRONT -->
-                            <div class="flip-card-front card overflow-hidden">
+                            <!-- Frente -->
+                            <div class="flip-card-front card border-0">
                                 <img src="/Imegenes/Fase1.png" class="card-img-top portfolio-img" alt="Cultivo de café">
-                                <div class="card-body text-center">
-                                    <h5 class="fw-bold mb-2 text-primary-custom">Producción y tecnificación del cultivo
-                                    </h5>
-                                    <span class="badge bg-primary-custom text-white me-1">PRODUCCIÓN / CULTIVO</span>
+                                <div class="card-body text-center p-4">
+                                    <span class="badge bg-primary-soft text-primary-custom mb-2">FASE 1</span>
+                                    <h5 class="fw-bold mb-2 text-primary-custom">Producción y tecnificación del cultivo</h5>
+                                    <p class="text-muted small mb-0">Establecimiento, manejo, sanidad y sustentabilidad.</p>
                                 </div>
                             </div>
-
-                            <!-- BACK -->
-                            <div
-                                class="flip-card-back bg-primary-custom text-white d-flex flex-column justify-content-center p-4">
-                                <p class="small mb-3">Procesos relacionados al establecimiento, manejo, sanidad y
-                                    sustentabilidad del cultivo.</p>
-
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase1a">a) Establecimiento del
-                                    cultivo</button>
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase1b">b) Manejo del cultivo</button>
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase1c">c) Sanidad vegetal</button>
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase1d">d) Tecnificación y buenas
-                                    prácticas</button>
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase1e">e) Organización y gestión del
-                                    productor</button>
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase1f">f) Sustentabilidad y
-                                    conservación</button>
+                            <!-- Reverso con Subtemas -->
+                            <div class="flip-card-back bg-primary-custom text-white p-4">
+                                <h6 class="fw-bold mb-3 border-bottom pb-2 text-warning-custom">Subtemas de Producción</h6>
+                                <div class="d-flex flex-column gap-2 subtemas-scroll">
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase1a">a) Establecimiento del cultivo</button>
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase1b">b) Manejo del cultivo</button>
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase1c">c) Sanidad vegetal</button>
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase1d">d) Tecnificación y buenas prácticas</button>
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase1e">e) Organización y gestión</button>
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase1f">f) Sustentabilidad y conservación</button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- MODALES FASE 1 -->
-
-                <!-- Modal 1A -->
-                <div class="modal fade" id="fase1a" tabindex="-1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Establecimiento del cultivo</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-                            <div class="modal-body">
-                                <p>Se refiere a todas las actividades necesarias para iniciar una plantación de café:
-                                    elegir variedades, preparar suelos y organizar cómo se sembrará.</p>
-
-
-
-                                <button *ngFor="let sub of subtemas" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
-
-                                    ✔ {{ sub.nombre }}
-                                </button>
-
-
-
-
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Modal 1B -->
-                <div class="modal fade" id="fase1b" tabindex="-1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Manejo del cultivo</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-                            <div class="modal-body">
-                                <p>Son las prácticas para mantener el cafetal sano y productivo: fertilización,
-                                    control de sombra, podas, riego y manejo de malezas.</p>
-                                <button *ngFor="let sub of manejo_del_cultivo"
-                                    class="btn btn-outline-primary w-100 mb-2" (click)="abrirModal(sub)"
-                                    data-bs-toggle="modal" data-bs-target="#modalSubtema">
-
-                                    ✔ {{ sub.nombre }}
-                                </button>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Modal 1C -->
-                <div class="modal fade" id="fase1c" tabindex="-1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Sanidad vegetal</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-                            <div class="modal-body">
-                                <p>Incluye la prevención y control de plagas y enfermedades que dañan el café, como
-                                    roya, broca y hongos.</p>
-                                <button *ngFor="let sub of sanidad_vegetal" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
-
-                                    ✔ {{ sub.nombre }}
-                                </button>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Modal 1D -->
-                <div class="modal fade" id="fase1d" tabindex="-1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Tecnificación y buenas prácticas</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-                            <div class="modal-body">
-                                <p>Uso de tecnologías modernas y métodos avanzados
-                                    (sensores, drones, sistemas agroforestales) para mejorar la producción y hacerlo de
-                                    forma sostenible.</p>
-                                <button *ngFor="let sub of tecnificacion_buenas_practicas"
-                                    class="btn btn-outline-primary w-100 mb-2" (click)="abrirModal(sub)"
-                                    data-bs-toggle="modal" data-bs-target="#modalSubtema">
-
-                                    ✔ {{ sub.nombre }}
-                                </button>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Modal 1E -->
-                <div class="modal fade" id="fase1e" tabindex="-1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Organización y gestión del productor</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-                            <div class="modal-body">
-                                <p>Administración del trabajo, costos, documentación y
-                                    prácticas necesarias para que el productor gestione su finca de manera eficiente y
-                                    formal.</p>
-                                <button *ngFor="let sub of organizacion_gestion"
-                                    class="btn btn-outline-primary w-100 mb-2" (click)="abrirModal(sub)"
-                                    data-bs-toggle="modal" data-bs-target="#modalSubtema">
-
-                                    ✔ {{ sub.nombre }}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Modal 1F -->
-                <div class="modal fade" id="fase1f" tabindex="-1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Sustentabilidad y conservación</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-                            <div class="modal-body">
-                                <p>Acciones para proteger el ambiente: cuidar suelos, agua,
-                                    biodiversidad y adaptarse al cambio climático para mantener la producción a largo
-                                    plazo.</p>
-                                <button *ngFor="let sub of sustentabilidad" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
-                                    ✔ {{ sub.nombre }}
-                                </button>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-                <!-- FASE 2 -->
-                <div class="col-md-6 col-lg-4 wow animate_animated animate_fadeInUp">
-                    <div class="flip-card portfolio-item shadow-sm h-100">
+                <!-- FASE 2: Procesamiento y Aseguramiento -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="flip-card shadow-sm h-100">
                         <div class="flip-card-inner">
-
-                            <!-- FRONT -->
-                            <div class="flip-card-front card overflow-hidden">
-                                <img src="/Imegenes/Fase2.png" class="card-img-top portfolio-img"
-                                    alt="Procesamiento de café">
-                                <div class="card-body text-center">
-                                    <h5 class="fw-bold mb-2 text-primary-custom">Procesamiento y aseguramiento de
-                                        calidad</h5>
-                                    <span class="badge bg-primary-custom text-white me-1">PROCESAMIENTO / CALIDAD</span>
+                            <!-- Frente -->
+                            <div class="flip-card-front card border-0">
+                                <img src="/Imegenes/Fase2.png" class="card-img-top portfolio-img" alt="Procesamiento de café">
+                                <div class="card-body text-center p-4">
+                                    <span class="badge bg-primary-soft text-primary-custom mb-2">FASE 2</span>
+                                    <h5 class="fw-bold mb-2 text-primary-custom">Procesamiento y aseguramiento de calidad</h5>
+                                    <p class="text-muted small mb-0">Beneficiado, secado, fermentación y control de calidad.</p>
                                 </div>
                             </div>
-
-                            <!-- BACK -->
-                            <div
-                                class="flip-card-back bg-primary-custom text-white d-flex flex-column justify-content-center p-4">
-                                <p class="small mb-3">Procesos posteriores a la cosecha para garantizar calidad y
-                                    diferenciación.</p>
-
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase2a">a) Beneficiado húmedo</button>
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase2b">b) Secado y almacenamiento</button>
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase2c">c) Procesos diferenciados</button>
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase2d">d) Aseguramiento de la
-                                    calidad</button>
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase2e">e) Infraestructura y
-                                    equipamiento</button>
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase2f">f) Gestión ambiental del
-                                    beneficiado</button>
+                            <!-- Reverso con Subtemas -->
+                            <div class="flip-card-back bg-primary-custom text-white p-4">
+                                <h6 class="fw-bold mb-3 border-bottom pb-2 text-warning-custom">Subtemas de Procesamiento</h6>
+                                <div class="d-flex flex-column gap-2 subtemas-scroll">
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase2a">a) Beneficiado húmedo</button>
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase2b">b) Secado y almacenamiento</button>
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase2c">c) Procesos diferenciados</button>
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase2d">d) Aseguramiento de la calidad</button>
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase2e">e) Infraestructura y equipamiento</button>
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase2f">f) Gestión ambiental</button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- MODALES FASE 2 -->
-                <!-- a) Beneficiado húmedo -->
-                <div class="modal fade" id="fase2a" tabindex="-1" tabindex="1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Beneficiado húmedo</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-
-                            <div class="modal-body">
-                                <p>Proceso inicial clave donde se separa pulpa, mucílago y se gestionan aguas mieles.
-                                </p>
-
-                                <button *ngFor="let sub of beneficiado_humedo"
-                                    class="btn btn-outline-primary w-100 mb-2" (click)="abrirModal(sub)"
-                                    data-bs-toggle="modal" data-bs-target="#modalSubtema">✔ {{sub.nombre}}</button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- b) Secado y almacenamiento -->
-
-                <div class="modal fade" id="fase2b" tabindex="-1" tabindex="1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Secado y almacenamiento</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-
-                            <div class="modal-body">
-                                <p>Etapa crítica para preservar calidad y estabilidad del café pergamino.</p>
-
-                                <button *ngFor="let sub of secado_almacenamiento"
-                                    class="btn btn-outline-primary w-100 mb-2" (click)="abrirModal(sub)"
-                                    data-bs-toggle="modal" data-bs-target="#modalSubtema">✔ {{sub.nombre}}</button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- c) Procesos diferenciados -->
-                <div class="modal fade" id="fase2c" tabindex="-1" tabindex="1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Procesos diferenciados</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-
-                            <div class="modal-body">
-                                <p>Métodos que otorgan perfiles únicos mediante técnicas avanzadas.</p>
-
-                                <button *ngFor="let sub of procesos_diferenciados"
-                                    class="btn btn-outline-primary w-100 mb-2" (click)="abrirModal(sub)"
-                                    data-bs-toggle="modal" data-bs-target="#modalSubtema">✔ {{sub.nombre}}</button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- d) Aseguramiento de la calidad -->
-                <div class="modal fade" id="fase2d" tabindex="-1" tabindex="1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Aseguramiento de la calidad</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-
-                            <div class="modal-body">
-                                <p>Controles destinados a garantizar un café consistente y de alta calidad.</p>
-
-                                <button *ngFor="let sub of aseguramiento_calidad"
-                                    class="btn btn-outline-primary w-100 mb-2" (click)="abrirModal(sub)"
-                                    data-bs-toggle="modal" data-bs-target="#modalSubtema">✔ {{sub.nombre}}</button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- e) Infraestructura y equipamiento -->
-                <div class="modal fade" id="fase2e" tabindex="-1" tabindex="1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Infraestructura y equipamiento</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-
-                            <div class="modal-body">
-                                <p>Sistemas y tecnología necesarios para operar un beneficiado eficiente.</p>
-                                <button *ngFor="let sub of infraestructura" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">✔
-                                    {{sub.nombre}}</button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- f) Gestión ambiental del beneficiado -->
-                <div class="modal fade" id="fase2f" tabindex="-1" tabindex="1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Gestión ambiental del beneficiado</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-
-                            <div class="modal-body">
-                                <p>Estrategias para minimizar el impacto ambiental del proceso de beneficiado.</p>
-
-                                <button *ngFor="let sub of gestion_ambiental" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">✔
-                                    {{sub.nombre}}</button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FASE 3 -->
-                <div class="col-md-6 col-lg-4 wow animate_animated animate_fadeInUp">
-                    <div class="flip-card portfolio-item shadow-sm h-100">
+                <!-- FASE 3: Comercialización y Posicionamiento -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="flip-card shadow-sm h-100">
                         <div class="flip-card-inner">
-
-                            <!-- FRONT -->
-                            <div class="flip-card-front card overflow-hidden">
-                                <img src="/Imegenes/Fase3.jpg" class="card-img-top portfolio-img"
-                                    alt="Comercialización de café">
-                                <div class="card-body text-center">
-                                    <h5 class="fw-bold mb-2 text-primary-custom">Comercialización y posicionamiento de
-                                        marca</h5>
-                                    <span class="badge bg-primary-custom text-white me-1">COMERCIALIZACIÓN</span>
+                            <!-- Frente -->
+                            <div class="flip-card-front card border-0">
+                                <img src="/Imegenes/Fase3.jpg" class="card-img-top portfolio-img" alt="Comercialización de café">
+                                <div class="card-body text-center p-4">
+                                    <span class="badge bg-primary-soft text-primary-custom mb-2">FASE 3</span>
+                                    <h5 class="fw-bold mb-2 text-primary-custom">Comercialización y posicionamiento</h5>
+                                    <p class="text-muted small mb-0">Tostado, marcas, comercialización y gestión.</p>
                                 </div>
                             </div>
-
-                            <!-- BACK -->
-                            <div
-                                class="flip-card-back bg-primary-custom text-white d-flex flex-column justify-content-center p-4">
-                                <p class="small mb-3">Estrategias para transformar, posicionar y vender café en mercados
-                                    competitivos.</p>
-
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase3a">a) Tostado y molido</button>
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase3b">b) Desarrollo de producto</button>
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase3c">c) Desarrollo de marca</button>
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase3d">d) Mercados</button>
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase3e">e) Comercialización</button>
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase3f">f) Certificaciones
-                                    comerciales</button>
-                                <button class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2"
-                                    data-bs-toggle="modal" data-bs-target="#fase3g">g) Gestión empresarial</button>
+                            <!-- Reverso con Subtemas -->
+                            <div class="flip-card-back bg-primary-custom text-white p-4">
+                                <h6 class="fw-bold mb-3 border-bottom pb-2 text-warning-custom">Subtemas de Comercialización</h6>
+                                <div class="d-flex flex-column gap-2 subtemas-scroll">
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase3a">a) Tostado y molido</button>
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase3b">b) Desarrollo de producto</button>
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase3c">c) Desarrollo de marca</button>
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase3d">d) Mercados</button>
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase3e">e) Comercialización</button>
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase3f">f) Certificaciones comerciales</button>
+                                    <button class="btn btn-subtema-pill" data-bs-toggle="modal" data-bs-target="#fase3g">g) Gestión empresarial</button>
+                                </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
-
-
-                <!-- MODALES FASE 3 -->
-
-                <!-- a) Tostado y molido -->
-                <div class="modal fade" id="fase3a" tabindex="-1" tabindex="1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Tostado y molido</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-
-                            <div class="modal-body">
-                                <p>Etapas claves para transformar el café verde en un producto listo para consumo.</p>
-
-                                <button *ngFor="let sub of tostado_molido" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">✔
-                                    {{sub.nombre}}</button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- b) Desarrollo de producto -->
-                <div class="modal fade" id="fase3b" tabindex="-1" tabindex="1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Desarrollo de producto</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-
-                            <div class="modal-body">
-                                <p>Creación de productos diferenciados que agregan valor al café.</p>
-
-                                <button *ngFor="let sub of desarrollo_producto"
-                                    class="btn btn-outline-primary w-100 mb-2" (click)="abrirModal(sub)"
-                                    data-bs-toggle="modal" data-bs-target="#modalSubtema">✔ {{sub.nombre}}</button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- c) Desarrollo de marca -->
-                <div class="modal fade" id="fase3c" tabindex="-1" tabindex="1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Desarrollo de marca</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-
-                            <div class="modal-body">
-                                <p>Elementos que fortalecen la identidad y posicionamiento competitivo de una marca de
-                                    café.</p>
-
-                                <button *ngFor="let sub of desarrollo_marca" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">✔
-                                    {{sub.nombre}}</button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- d) Mercados -->
-                <div class="modal fade" id="fase3d" tabindex="-1" tabindex="1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Mercados</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-
-                            <div class="modal-body">
-                                <p>Conocimiento de los distintos mercados donde el café puede ser comercializado.</p>
-
-                                <button *ngFor="let sub of mercados" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">✔
-                                    {{sub.nombre}}</button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- e) Comercialización -->
-                <div class="modal fade" id="fase3e" tabindex="-1" tabindex="1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Comercialización</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-
-                            <div class="modal-body">
-                                <p>Estrategias y canales para llevar el producto final al consumidor.</p>
-
-                                <button *ngFor="let sub of comercializacion" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">✔
-                                    {{sub.nombre}}</button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- f) Certificaciones comerciales -->
-                <div class="modal fade" id="fase3f" tabindex="-1" tabindex="1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Certificaciones comerciales</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-
-                            <div class="modal-body">
-                                <p>Distintivos que permiten acceder a mercados especializados y con mejores precios.</p>
-
-                                <button *ngFor="let sub of certificaciones" class="btn btn-outline-primary w-100 mb-2"
-                                    (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">✔
-                                    {{sub.nombre}}</button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- g) Gestión empresarial -->
-                <div class="modal fade" id="fase3g" tabindex="-1" tabindex="1">
-                    <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-
-                            <div class="modal-header bg-primary-custom text-white">
-                                <h5 class="modal-title">Gestión empresarial</h5>
-                                <button class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-
-                            <div class="modal-body">
-                                <p>Herramientas clave para administrar una empresa cafetalera sostenible.</p>
-
-                                <button *ngFor="let sub of gestion_empresarial"
-                                    class="btn btn-outline-primary w-100 mb-2" (click)="abrirModal(sub)"
-                                    data-bs-toggle="modal" data-bs-target="#modalSubtema">✔ {{sub.nombre}}</button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-            </div> <!-- row -->
-        </div> <!-- container -->
+            </div>
+        </div>
     </section>
 
-    <!-- MODAL GLOBAL -->
-    <div class="modal fade" id="modalSubtema" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
+    <!-- ====================================================================== -->
+    <!-- 5. MODALES DE SUBTEMAS (FASES 1, 2 Y 3) Y MODAL DETALLE                -->
+    <!-- ====================================================================== -->
 
+    <!-- SUBTEMAS FASE 1 -->
+    <div class="modal fade" id="fase1a" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
                 <div class="modal-header bg-primary-custom text-white">
-                    <h5 class="modal-title">
-                        {{ subtemaActual?.nombre }}
-                    </h5>
-                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                    <h5 class="modal-title">Establecimiento del cultivo</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
-
-                <div class="modal-body">
-                    <p>{{ subtemaActual?.descripcion }}</p>
-                </div>
-
-                <div class="modal-footer">
-                    <button class="btn btn-secondary" data-bs-dismiss="modal">
-                        Cerrar
-                    </button>
-
-                    <button class="btn btn-primary" (click)="navegarAFiltro(subtemaActual.nombre)"
-                        data-bs-dismiss="modal">
-                        Ver proyectos
+                <div class="modal-body p-4">
+                    <p class="text-muted">Actividades necesarias para iniciar una plantación: variedades, preparación de suelos y trazado.</p>
+                    <button *ngFor="let sub of subtemas" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
                     </button>
                 </div>
-
             </div>
         </div>
     </div>
 
-    <!-- carrucel de los tec-->
+    <div class="modal fade" id="fase1b" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Manejo del cultivo</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Prácticas para mantener el cafetal sano y productivo: fertilización, control de sombra y podas.</p>
+                    <button *ngFor="let sub of manejo_del_cultivo" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <section class="institucion-carousel-compacta py-5">
-        <div class="container">
-            <h2 class="text-center mb-5"
-                style="font-family: 'Montserrat', sans-serif; font-weight: 700; color: #343a40;">INSTITUCIONES ASOCIADAS
-            </h2>
+    <div class="modal fade" id="fase1c" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Sanidad vegetal</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Prevención y control integral de plagas y enfermedades (roya, broca, hongos).</p>
+                    <button *ngFor="let sub of sanidad_vegetal" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
+    <div class="modal fade" id="fase1d" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Tecnificación y buenas prácticas</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Uso de tecnologías modernas, sensores y métodos avanzados agroforestales.</p>
+                    <button *ngFor="let sub of tecnificacion_buenas_practicas" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="fase1e" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Organización y gestión del productor</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Administración del trabajo, costos y gestión eficiente y formal de la finca.</p>
+                    <button *ngFor="let sub of organizacion_gestion" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="fase1f" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Sustentabilidad y conservación</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Protección de suelos, agua y biodiversidad con adaptación al cambio climático.</p>
+                    <button *ngFor="let sub of sustentabilidad" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUBTEMAS FASE 2 -->
+    <div class="modal fade" id="fase2a" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Beneficiado húmedo</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Separación de pulpa, mucílago y gestión responsable de aguas mieles.</p>
+                    <button *ngFor="let sub of beneficiado_humedo" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="fase2b" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Secado y almacenamiento</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Etapa crítica para preservar calidad y estabilidad del café pergamino.</p>
+                    <button *ngFor="let sub of secado_almacenamiento" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="fase2c" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Procesos diferenciados</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Métodos que otorgan perfiles únicos: anaeróbicos, honeys y naturales.</p>
+                    <button *ngFor="let sub of procesos_diferenciados" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="fase2d" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Aseguramiento de la calidad</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Controles y catación para garantizar un café consistente y de alta puntuación.</p>
+                    <button *ngFor="let sub of aseguramiento_calidad" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="fase2e" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Infraestructura y equipamiento</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Sistemas y tecnología necesarios para operar un beneficiado eficiente.</p>
+                    <button *ngFor="let sub of infraestructura" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="fase2f" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Gestión ambiental del beneficiado</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Estrategias para minimizar el impacto ambiental del beneficiado y tratar subproductos.</p>
+                    <button *ngFor="let sub of gestion_ambiental" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUBTEMAS FASE 3 -->
+    <div class="modal fade" id="fase3a" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Tostado y molido</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Etapas clave para transformar el café verde en un producto terminado de alta calidad.</p>
+                    <button *ngFor="let sub of tostado_molido" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="fase3b" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Desarrollo de producto</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Creación de productos diferenciados y empaques que agregan valor al café.</p>
+                    <button *ngFor="let sub of desarrollo_producto" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="fase3c" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Desarrollo de marca</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Identidad comercial, diseño y posicionamiento competitivo de una marca de café.</p>
+                    <button *ngFor="let sub of desarrollo_marca" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="fase3d" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Mercados</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Conocimiento de los distintos canales de comercialización nacionales y globales.</p>
+                    <button *ngFor="let sub of mercados" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="fase3e" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Comercialización</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Estrategias de venta directa y logística para llevar el café al consumidor.</p>
+                    <button *ngFor="let sub of comercializacion" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="fase3f" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Certificaciones comerciales</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Sellos que permiten acceder a nichos de especialidad con sobreprecio.</p>
+                    <button *ngFor="let sub of certificaciones" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="fase3g" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title">Gestión empresarial</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Herramientas clave para administrar una empresa cafetalera sostenible y rentable.</p>
+                    <button *ngFor="let sub of gestion_empresarial" class="btn btn-outline-custom w-100 mb-2 text-start"
+                        (click)="abrirModal(sub)" data-bs-toggle="modal" data-bs-target="#modalSubtema">
+                        <i class="bi bi-check2-circle me-2 text-success-custom"></i> {{ sub.nombre }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL GLOBAL DETALLE SUBTEMA -->
+    <div class="modal fade" id="modalSubtema" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title fw-bold">
+                        <i class="bi bi-info-circle me-2 text-warning-custom"></i>
+                        {{ subtemaActual?.nombre || 'Detalle del Subtema' }}
+                    </h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-secondary leading-relaxed mb-0">
+                        {{ subtemaActual?.descripcion || 'No hay descripción disponible para este subtema.' }}
+                    </p>
+                </div>
+                <div class="modal-footer bg-light border-0">
+                    <button type="button" class="btn btn-secondary px-4 rounded-pill" data-bs-dismiss="modal">
+                        Cerrar
+                    </button>
+                    <button type="button" class="btn btn-primary-custom px-4 rounded-pill"
+                        (click)="subtemaActual && navegarAFiltro(subtemaActual.nombre)" data-bs-dismiss="modal">
+                        Ver proyectos relacionados <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- 6. SECCIÓN: INSTITUCIONES ASOCIADAS (CARRUSEL INTERACTIVO)              -->
+    <!-- Tarjetas de tecnológicos de Chiapas participantes en ADICAM            -->
+    <!-- ====================================================================== -->
+    <section class="instituciones-section py-5 bg-gray-soft">
+        <div class="container py-3">
+            <!-- Encabezado de sección -->
+            <div class="text-center mb-5">
+                <span class="badge-subheading mb-2">Red Tecnológica</span>
+                <h2 class="section-title">Instituciones Asociadas</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Carrusel Bootstrap -->
             <div id="institucionesCarouselCompacta" class="carousel slide" data-bs-ride="carousel">
                 <div class="carousel-inner">
-
+                    <!-- Institución 1: Comitán -->
                     <div class="carousel-item active">
-                        <div class="d-flex justify-content-center align-items-center carrusel-card-body-compacto">
-                            <div class="card shadow-lg institucion-card-compacta">
-                                <div class="row g-0">
-                                    <div class="col-md-5 d-flex align-items-center justify-content-center">
-                                        <img src="Imegenes/TecComi.png" class="img-fluid rounded-start logo-compacto"
-                                            alt="Logo Instituto de Investigación Tecnológica">
-                                    </div>
-                                    <div class="col-md-7">
-                                        <div class="card-body text-md-start card-body-personalizado">
-                                            <h5 class="card-title-personalizado mb-1">Instituto Tecnologico De
-                                                Comitan
-                                            </h5>
-                                            <p class="card-text mb-2"><small class="text-muted-personalizada">Chiapas,
-                                                    México</small></p>
-                                            <p class="card-text info-descripcion">Comprometido con la innovación
-                                                tecnológica aplicada al café,
-                                                impulsa proyectos que combinan sostenibilidad y tecnología para mejorar
-                                                la producción.</p>
-                                            <ul class="lista-colaboracion">
-                                                <li><small>Desarrollo de sistemas inteligentes para el control de
-                                                        cultivos.</small></li>
-                                                <li><small>Proyectos de análisis de datos sobre calidad del
-                                                        café.</small></li>
-                                            </ul>
-
-                                            <a href="https://comitan.tecnm.mx/" target="_blank"
-                                                class="btn btn-outline-primary btn-sm btn-info-personalizado mb-3">Página
-                                                Web</a>
-
-                                            <div class="social-links">
-                                                <a href="https://www.facebook.com/share/1ADqjduAu7/" target="_blank"
-                                                    class="social-icon facebook me-2">
-                                                    <i class="bi bi-facebook"></i>
-                                                </a>
-
-                                                <a href="https://wa.me/9631920348" target="_blank"
-                                                    style="display: inline-block; width: 35px; height: 40px; background-color: #25d366; color: #FFF; border-radius: 60%; text-align: center; font-size: 30px; box-shadow: 2px 2px 3px #999; text-decoration: none;">
-                                                    <i class="fab fa-whatsapp" style="line-height: 35px;"></i>
-                                                </a>
-
-
-                                            </div>
-                                        </div>
+                        <div class="institucion-card shadow-md">
+                            <div class="row g-0 align-items-center">
+                                <div class="col-md-5 logo-container-col">
+                                    <img src="Imegenes/TecComi.png" class="institucion-logo" alt="TecNM Comitán" />
+                                </div>
+                                <div class="col-md-7 p-4 p-lg-5">
+                                    <span class="badge bg-primary-soft text-primary-custom mb-2">Chiapas, México</span>
+                                    <h4 class="fw-bold text-primary-custom mb-3">Instituto Tecnológico de Comitán</h4>
+                                    <p class="text-secondary small mb-3">
+                                        Comprometido con la innovación tecnológica aplicada al café, impulsa proyectos que combinan sostenibilidad y digitalización para mejorar la producción.
+                                    </p>
+                                    <ul class="institucion-pills list-unstyled mb-4 small">
+                                        <li><i class="bi bi-check-circle-fill text-success-custom me-2"></i>Desarrollo de sistemas inteligentes para el control de cultivos.</li>
+                                        <li><i class="bi bi-check-circle-fill text-success-custom me-2"></i>Proyectos de análisis de datos sobre calidad del café.</li>
+                                    </ul>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <a href="https://comitan.tecnm.mx/" target="_blank"
+                                            class="btn btn-outline-primary-custom btn-sm">
+                                            Página Web <i class="bi bi-box-arrow-up-right ms-1"></i>
+                                        </a>
+                                        <a href="https://www.facebook.com/share/1ADqjduAu7/" target="_blank"
+                                            class="social-circle facebook" aria-label="Facebook">
+                                            <i class="bi bi-facebook"></i>
+                                        </a>
+                                        <a href="https://wa.me/9631920348" target="_blank" class="social-circle whatsapp"
+                                            aria-label="WhatsApp">
+                                            <i class="bi bi-whatsapp"></i>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
+                    <!-- Institución 2: Tapachula -->
                     <div class="carousel-item">
-                        <div class="d-flex justify-content-center align-items-center carrusel-card-body-compacto">
-                            <div class="card shadow-lg institucion-card-compacta">
-                                <div class="row g-0">
-                                    <div class="col-md-5 d-flex align-items-center justify-content-center">
-                                        <img src="Imegenes/TecTapa.png" class="img-fluid rounded-start logo-compacto"
-                                            alt="Logo Universidad Nacional del Sur">
-                                    </div>
-                                    <div class="col-md-7">
-                                        <div class="card-body text-md-start card-body-personalizado">
-                                            <h5 class="card-title-personalizado mb-1">Instituto Tecnologico De
-                                                Tapachula</h5>
-                                            <p class="card-text mb-2"><small class="text-muted-personalizada">
-                                                    Chiapas,
-                                                    México</small></p>
-
-                                            <p class="card-text info-descripcion">El Instituto Tecnológico de Tapachula
-                                                busca formar profesionistas íntegros, con conocimientos técnicos y
-                                                científicos sólidos, así como con habilidades sociales y valores éticos.
-                                            </p>
-
-                                            <ul class="lista-colaboracion">
-                                                <li><small>Investigación en técnicas de fermentación y beneficio del
-                                                        café.</small></li>
-                                                <li><small>Colaboración con productores locales para optimizar la
-                                                        calidad.</small></li>
-                                            </ul>
-
-                                            <a href="https://www.tapachula.tecnm.mx/" target="_blank"
-                                                class="btn btn-outline-primary btn-sm btn-info-personalizado mb-3">Página
-                                                Web</a>
-
-                                            <div class="social-links">
-                                                <a href="https://www.facebook.com/share/1HdZ7UkRcT/" target="_blank"
-                                                    class="social-icon facebook me-2">
-                                                    <i class="bi bi-facebook"></i>
-                                                </a>
-
-
-
-                                            </div>
-                                        </div>
+                        <div class="institucion-card shadow-md">
+                            <div class="row g-0 align-items-center">
+                                <div class="col-md-5 logo-container-col">
+                                    <img src="Imegenes/TecTapa.png" class="institucion-logo" alt="TecNM Tapachula" />
+                                </div>
+                                <div class="col-md-7 p-4 p-lg-5">
+                                    <span class="badge bg-primary-soft text-primary-custom mb-2">Chiapas, México</span>
+                                    <h4 class="fw-bold text-primary-custom mb-3">Instituto Tecnológico de Tapachula</h4>
+                                    <p class="text-secondary small mb-3">
+                                        Busca formar profesionistas íntegros, con conocimientos técnicos y científicos sólidos orientados a la producción cafetalera del Soconusco.
+                                    </p>
+                                    <ul class="institucion-pills list-unstyled mb-4 small">
+                                        <li><i class="bi bi-check-circle-fill text-success-custom me-2"></i>Investigación en técnicas de fermentación y beneficio.</li>
+                                        <li><i class="bi bi-check-circle-fill text-success-custom me-2"></i>Colaboración directa con productores locales.</li>
+                                    </ul>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <a href="https://www.tapachula.tecnm.mx/" target="_blank"
+                                            class="btn btn-outline-primary-custom btn-sm">
+                                            Página Web <i class="bi bi-box-arrow-up-right ms-1"></i>
+                                        </a>
+                                        <a href="https://www.facebook.com/share/1HdZ7UkRcT/" target="_blank"
+                                            class="social-circle facebook" aria-label="Facebook">
+                                            <i class="bi bi-facebook"></i>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
+                    <!-- Institución 3: Tuxtla Gutiérrez -->
                     <div class="carousel-item">
-                        <div class="d-flex justify-content-center align-items-center carrusel-card-body-compacto">
-                            <div class="card shadow-lg institucion-card-compacta">
-                                <div class="row g-0">
-                                    <div class="col-md-5 d-flex align-items-center justify-content-center">
-                                        <img src="Imegenes/TecTuxt.png" class="img-fluid rounded-start logo-compacto"
-                                            alt="Logo Centro de Estudios Avanzados">
-                                    </div>
-                                    <div class="col-md-7">
-                                        <div class="card-body text-md-start card-body-personalizado">
-                                            <h5 class="card-title-personalizado mb-1">Instituto Tecnológico de Tuxtla
-                                                Gutiérrez
-                                            </h5>
-                                            <p class="card-text mb-2"><small class="text-muted-personalizada">
-                                                    Chiapas,
-                                                    México.</small></p>
-                                            <p class="card-text info-descripcion">Centro de innovación y sostenibilidad
-                                                que impulsa la
-                                                cadena de valor del café desde la ciencia, la industria y la tecnología.
-                                            </p>
-
-                                            <ul class="lista-colaboracion">
-                                                <li><small>Desarrollo de herramientas digitales para la trazabilidad del
-                                                        café.</small></li>
-                                                <li><small>Programas de capacitación y emprendimiento
-                                                        cafetalero.</small></li>
-                                            </ul>
-
-                                            <a href="https://www.tuxtla.tecnm.mx/" target="_blank"
-                                                class="btn btn-outline-primary btn-sm btn-info-personalizado mb-3">Página
-                                                Web</a>
-
-                                            <div class="social-links">
-                                                <a href="https://www.facebook.com/share/1BD46c1a8C/" target="_blank"
-                                                    class="social-icon facebook me-2">
-                                                    <i class="bi bi-facebook"></i>
-                                                </a>
-
-
-                                                <a href="https://wa.me/9616150138" target="_blank"
-                                                    style="display: inline-block; width: 35px; height: 40px; background-color: #25d366; color: #FFF; border-radius: 60%; text-align: center; font-size: 30px; box-shadow: 2px 2px 3px #999; text-decoration: none;">
-                                                    <i class="fab fa-whatsapp" style="line-height: 35px;"></i>
-                                                </a>
-
-
-
-                                            </div>
-                                        </div>
+                        <div class="institucion-card shadow-md">
+                            <div class="row g-0 align-items-center">
+                                <div class="col-md-5 logo-container-col">
+                                    <img src="Imegenes/TecTuxt.png" class="institucion-logo" alt="TecNM Tuxtla Gutiérrez" />
+                                </div>
+                                <div class="col-md-7 p-4 p-lg-5">
+                                    <span class="badge bg-primary-soft text-primary-custom mb-2">Chiapas, México</span>
+                                    <h4 class="fw-bold text-primary-custom mb-3">Instituto Tecnológico de Tuxtla Gutiérrez</h4>
+                                    <p class="text-secondary small mb-3">
+                                        Centro de innovación y sostenibilidad que impulsa la cadena de valor del café desde la ciencia, la industria y la tecnología.
+                                    </p>
+                                    <ul class="institucion-pills list-unstyled mb-4 small">
+                                        <li><i class="bi bi-check-circle-fill text-success-custom me-2"></i>Desarrollo de herramientas digitales para trazabilidad.</li>
+                                        <li><i class="bi bi-check-circle-fill text-success-custom me-2"></i>Programas de capacitación y emprendimiento cafetalero.</li>
+                                    </ul>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <a href="https://www.tuxtla.tecnm.mx/" target="_blank"
+                                            class="btn btn-outline-primary-custom btn-sm">
+                                            Página Web <i class="bi bi-box-arrow-up-right ms-1"></i>
+                                        </a>
+                                        <a href="https://www.facebook.com/share/1BD46c1a8C/" target="_blank"
+                                            class="social-circle facebook" aria-label="Facebook">
+                                            <i class="bi bi-facebook"></i>
+                                        </a>
+                                        <a href="https://wa.me/9616150138" target="_blank" class="social-circle whatsapp"
+                                            aria-label="WhatsApp">
+                                            <i class="bi bi-whatsapp"></i>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-
+                    <!-- Institución 4: Cintalapa -->
                     <div class="carousel-item">
-                        <div class="d-flex justify-content-center align-items-center carrusel-card-body-compacto">
-                            <div class="card shadow-lg institucion-card-compacta">
-                                <div class="row g-0">
-                                    <div class="col-md-5 d-flex align-items-center justify-content-center">
-                                        <img src="Imegenes/ITSC.jpeg" class="img-fluid rounded-start logo-compacto"
-                                            alt="Logo Centro de Estudios Avanzados">
-                                    </div>
-                                    <div class="col-md-7">
-                                        <div class="card-body text-md-start card-body-personalizado">
-                                            <h5 class="card-title-personalizado mb-1">Instituto Tecnológico Superior de
-                                                Cintalapa
-                                            </h5>
-                                            <p class="card-text mb-2"><small class="text-muted-personalizada">
-                                                    Chiapas,
-                                                    México.</small></p>
-                                            <p class="card-text info-descripcion">El ITSC está comprometido con la
-                                                innovación en la educación superior.
-                                                La institución ofrece una variedad de programas y servicios que
-                                                promueven la creatividad y el emprendimiento entre sus estudiantes.
-
-                                            <ul class="lista-colaboracion">
-                                                <li><small>Desarrollo de herramientas digitales para la trazabilidad del
-                                                        café.</small></li>
-                                                <li><small>Programas de capacitación y emprendimiento
-                                                        cafetalero.</small></li>
-                                            </ul>
-
-                                            <a href="https://cintalapa.tecnm.mx/" target="_blank"
-                                                class="btn btn-outline-primary btn-sm btn-info-personalizado mb-3">Página
-                                                Web</a>
-
-                                            <div class="social-links">
-                                                <a href="https://www.facebook.com/share/15wcdiNvAg/" target="_blank"
-                                                    class="social-icon facebook me-2">
-                                                    <i class="bi bi-facebook"></i>
-                                                </a>
-                                                <a href="https://wa.me/9681218826" target="_blank"
-                                                    style="display: inline-block; width: 35px; height: 40px; background-color: #25d366; color: #FFF; border-radius: 60%; text-align: center; font-size: 30px; box-shadow: 2px 2px 3px #999; text-decoration: none;">
-                                                    <i class="fab fa-whatsapp" style="line-height: 35px;"></i>
-                                                </a>
-
-                                            </div>
-                                        </div>
+                        <div class="institucion-card shadow-md">
+                            <div class="row g-0 align-items-center">
+                                <div class="col-md-5 logo-container-col">
+                                    <img src="Imegenes/ITSC.jpeg" class="institucion-logo" alt="TecNM Cintalapa" />
+                                </div>
+                                <div class="col-md-7 p-4 p-lg-5">
+                                    <span class="badge bg-primary-soft text-primary-custom mb-2">Chiapas, México</span>
+                                    <h4 class="fw-bold text-primary-custom mb-3">Instituto Tecnológico Superior de Cintalapa</h4>
+                                    <p class="text-secondary small mb-3">
+                                        Comprometido con la innovación en la educación superior, promoviendo la creatividad y el desarrollo sustentable entre los estudiantes.
+                                    </p>
+                                    <ul class="institucion-pills list-unstyled mb-4 small">
+                                        <li><i class="bi bi-check-circle-fill text-success-custom me-2"></i>Desarrollo de tecnologías agropecuarias y trazabilidad.</li>
+                                        <li><i class="bi bi-check-circle-fill text-success-custom me-2"></i>Programas de incubación de empresas cafetaleras.</li>
+                                    </ul>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <a href="https://cintalapa.tecnm.mx/" target="_blank"
+                                            class="btn btn-outline-primary-custom btn-sm">
+                                            Página Web <i class="bi bi-box-arrow-up-right ms-1"></i>
+                                        </a>
+                                        <a href="https://www.facebook.com/share/15wcdiNvAg/" target="_blank"
+                                            class="social-circle facebook" aria-label="Facebook">
+                                            <i class="bi bi-facebook"></i>
+                                        </a>
+                                        <a href="https://wa.me/9681218826" target="_blank" class="social-circle whatsapp"
+                                            aria-label="WhatsApp">
+                                            <i class="bi bi-whatsapp"></i>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
+                    <!-- Institución 5: Frontera Comalapa (Sede) -->
                     <div class="carousel-item">
-                        <div class="d-flex justify-content-center align-items-center carrusel-card-body-compacto">
-                            <div class="card shadow-lg institucion-card-compacta">
-                                <div class="row g-0">
-                                    <div class="col-md-5 d-flex align-items-center justify-content-center">
-                                        <img src="Imegenes/ITFC.jpeg" class="img-fluid rounded-start logo-compacto"
-                                            alt="Logo Centro de Estudios Avanzados">
-                                    </div>
-                                    <div class="col-md-7">
-                                        <div class="card-body text-md-start card-body-personalizado">
-                                            <h5 class="card-title-personalizado mb-1">Instituto Tecnológico de Frontera
-                                                Comalapa
-                                            </h5>
-                                            <p class="card-text mb-2"><small class="text-muted-personalizada">
-                                                    Chiapas,
-                                                    México.</small></p>
-                                            <p class="card-text info-descripcion">Formar estudiantes altamente
-                                                competentes, con valores y actitudes en armonía con el medio ambiente,
-                                                que contribuyan al desarrollo de la sociedad.
-                                            </p>
-
-                                            <ul class="lista-colaboracion">
-                                                <li><small>Desarrollo de herramientas digitales para la trazabilidad del
-                                                        café.</small></li>
-                                                <li><small>Programas de capacitación y emprendimiento
-                                                        cafetalero.</small></li>
-                                            </ul>
-
-                                            <a href="http://www.fcomalapa.tecnm.mx/" target="_blank"
-                                                class="btn btn-outline-primary btn-sm btn-info-personalizado mb-3">Página
-                                                Web</a>
-
-                                            <div class="social-links">
-                                                <a href="https://www.facebook.com/share/1BnhX2XVMQ/" target="_blank"
-                                                    class="social-icon facebook me-2">
-                                                    <i class="bi bi-facebook"></i>
-                                                </a>
-
-                                                <a href="https://wa.me/9631024881" target="_blank"
-                                                    style="display: inline-block; width: 35px; height: 40px; background-color: #25d366; color: #FFF; border-radius: 60%; text-align: center; font-size: 30px; box-shadow: 2px 2px 3px #999; text-decoration: none;">
-                                                    <i class="fab fa-whatsapp" style="line-height: 35px;"></i>
-                                                </a>
-
-
-                                            </div>
-                                        </div>
+                        <div class="institucion-card shadow-md">
+                            <div class="row g-0 align-items-center">
+                                <div class="col-md-5 logo-container-col">
+                                    <img src="Imegenes/ITFC.jpeg" class="institucion-logo" alt="TecNM Frontera Comalapa" />
+                                </div>
+                                <div class="col-md-7 p-4 p-lg-5">
+                                    <span class="badge bg-primary-soft text-primary-custom mb-2">Chiapas, México</span>
+                                    <h4 class="fw-bold text-primary-custom mb-3">Instituto Tecnológico de Frontera Comalapa</h4>
+                                    <p class="text-secondary small mb-3">
+                                        Forma estudiantes altamente competentes, con valores y actitudes en armonía con el medio ambiente para impulsar el sector cafetalero regional.
+                                    </p>
+                                    <ul class="institucion-pills list-unstyled mb-4 small">
+                                        <li><i class="bi bi-check-circle-fill text-success-custom me-2"></i>Coordinación y desarrollo del proyecto ADICAM.</li>
+                                        <li><i class="bi bi-check-circle-fill text-success-custom me-2"></i>Asesoría técnica integral y vinculación directa con el productor.</li>
+                                    </ul>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <a href="http://www.fcomalapa.tecnm.mx/" target="_blank"
+                                            class="btn btn-outline-primary-custom btn-sm">
+                                            Página Web <i class="bi bi-box-arrow-up-right ms-1"></i>
+                                        </a>
+                                        <a href="https://www.facebook.com/share/1BnhX2XVMQ/" target="_blank"
+                                            class="social-circle facebook" aria-label="Facebook">
+                                            <i class="bi bi-facebook"></i>
+                                        </a>
+                                        <a href="https://wa.me/9631024881" target="_blank" class="social-circle whatsapp"
+                                            aria-label="WhatsApp">
+                                            <i class="bi bi-whatsapp"></i>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-
                 </div>
 
+                <!-- Controles del Carrusel -->
                 <button class="carousel-control-prev" type="button" data-bs-target="#institucionesCarouselCompacta"
                     data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Anterior</span>
+                    <span class="carousel-nav-btn"><i class="bi bi-chevron-left"></i></span>
                 </button>
                 <button class="carousel-control-next" type="button" data-bs-target="#institucionesCarouselCompacta"
                     data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Siguiente</span>
+                    <span class="carousel-nav-btn"><i class="bi bi-chevron-right"></i></span>
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- Eventos inicio-->
-    <section id="eventos" class="py-5 bg-light font-montserrat">
-        <div class="container">
-
-            <!-- TÍTULO -->
-            <div class="text-center mb-5 wow animate_animated animate_fadeIn">
-                <h2 class="display-5 fw-bold text-dark mb-3">
-                    Eventos
-                </h2>
-
-                <p class="text-secondary mx-auto lead" style="max-width: 750px;">
-                    Descubre los nuevos eventos realizados por diversas institucioces y mantente informado.
+    <!-- ====================================================================== -->
+    <!-- 7. SECCIÓN: PRÓXIMOS EVENTOS                                           -->
+    <!-- Tarjetas interactivas con overlay hover y fecha destacada              -->
+    <!-- ====================================================================== -->
+    <section id="eventos" class="py-5 bg-white">
+        <div class="container py-3">
+            <!-- Encabezado de sección -->
+            <div class="text-center mb-5">
+                <span class="badge-subheading mb-2">Agenda Activa</span>
+                <h2 class="section-title">Próximos Eventos</h2>
+                <div class="section-divider"></div>
+                <p class="text-muted mx-auto max-w-650 mt-3">
+                    Descubre los eventos realizados por diversas instituciones y mantente informado.
                 </p>
             </div>
 
-            <!-- CARGANDO -->
-            <div *ngIf="cargando" class="text-center p-5">
-                <p class="text-primary-accent">
-                    Cargando los últimos eventos...
-                </p>
+            <!-- Estado de Carga -->
+            <div *ngIf="cargando" class="text-center py-5">
+                <div class="spinner-border text-primary-custom" role="status">
+                    <span class="visually-hidden">Cargando eventos...</span>
+                </div>
             </div>
 
-            <!-- SIN EVENTOS -->
-            <div *ngIf="!cargando && ultimosEventos.length === 0" class="text-center p-5">
-                <p class="text-secondary">
-                    No hay eventos próximos registrados actualmente.
-                </p>
+            <!-- Estado Vacío -->
+            <div *ngIf="!cargando && ultimosEventos.length === 0" class="text-center py-5">
+                <i class="bi bi-calendar-x text-muted display-4 mb-3 d-block"></i>
+                <p class="text-secondary">No hay eventos próximos registrados actualmente.</p>
             </div>
 
-            <!-- LISTADO DE EVENTOS -->
-            <div *ngIf="ultimosEventos.length > 0" class="row g-4">
-
-                <div *ngFor="let evento of ultimosEventos; let i = index" class="col-md-6 col-lg-4 wow animate_animated"
-                    [ngClass]="{
-          'animate_slideInLeft': i < 2,
-          'animate_slideInRight': i === 2
-        }">
-
-                    <!-- CARD -->
-                    <div class="card-premium-effect shadow-lg h-100 position-relative overflow-hidden cursor-pointer"
+            <!-- Listado de Eventos Activos -->
+            <div *ngIf="!cargando && ultimosEventos.length > 0" class="row g-4 justify-content-center">
+                <div *ngFor="let evento of ultimosEventos" class="col-md-6 col-lg-4">
+                    <div class="card-premium-effect shadow-sm h-100 position-relative overflow-hidden cursor-pointer"
                         [routerLink]="['/vereventos']">
 
-                        <!-- FECHA -->
+                        <!-- Badge de Fecha Superior -->
                         <div class="date-badge">
                             <span class="day">{{ formatearDia(evento.fechaInicio) }}</span>
                             <span class="month">{{ formatearMes(evento.fechaInicio) }}</span>
                         </div>
 
-                        <!-- IMAGEN -->
-                        <img [src]="evento.rutaImagen 
-              ? obtenerUrlEvidencia(evento.rutaImagen) 
-              : '/Imegenes/default_event.png'" class="card-img-top portfolio-img img-fluid" [alt]="evento.nombre" />
+                        <!-- Imagen del Evento -->
+                        <div class="event-img-wrapper">
+                            <img [src]="evento.rutaImagen ? obtenerUrlEvidencia(evento.rutaImagen) : '/Imegenes/default_event.png'"
+                                class="card-img-top portfolio-img" [alt]="evento.nombre" />
+                        </div>
 
-                        <!-- CONTENIDO -->
+                        <!-- Información Básica -->
                         <div class="content-box p-3">
-                            <h5 class="fw-bolder mb-1 text-primary-accent">
+                            <h5 class="fw-bolder mb-1 text-primary-custom text-truncate">
                                 {{ evento.nombre }}
                             </h5>
-
-                            <p class="text-secondary mb-0">
+                            <p class="text-secondary small mb-0 text-truncate">
                                 {{ evento.tipo }} | {{ evento.lugar }}
                             </p>
-
-                            <span class="badge bg-primary-soft text-primary-accent fw-medium rounded-pill mt-2">
-                                <i class="bi bi-calendar-check me-1"></i>
-                                {{ evento.fechaInicio }}
+                            <span class="badge bg-primary-soft text-primary-custom fw-medium rounded-pill mt-2">
+                                <i class="bi bi-calendar-check me-1"></i> {{ evento.fechaInicio }}
                             </span>
                         </div>
 
-                        <!-- OVERLAY -->
-                        <div
-                            class="card-overlay-content bg-primary-custom  text-white d-flex flex-column justify-content-center p-4">
-
+                        <!-- Overlay Desplegable al Hover -->
+                        <div class="card-overlay-content bg-primary-custom text-white d-flex flex-column justify-content-center p-4">
                             <h5 class="fw-bold mb-3 border-bottom pb-2">
                                 {{ evento.nombre }}
                             </h5>
-
                             <div class="d-flex align-items-center mb-2">
-                                <i class="bi bi-calendar-check me-3 fs-5"></i>
+                                <i class="bi bi-calendar-check me-3 fs-5 text-warning-custom"></i>
                                 <div>
-                                    <small class="text-secondary-subtle">FECHA INICIO</small>
+                                    <small class="text-white-50">FECHA INICIO</small>
                                     <p class="mb-0 fw-bold">{{ evento.fechaInicio }}</p>
                                 </div>
                             </div>
-
                             <div class="d-flex align-items-center mb-3">
-                                <i class="bi bi-pin-map-fill me-3 fs-5"></i>
+                                <i class="bi bi-pin-map-fill me-3 fs-5 text-warning-custom"></i>
                                 <div>
-                                    <small class="text-secondary-subtle">LUGAR</small>
+                                    <small class="text-white-50">LUGAR</small>
                                     <p class="mb-0 fw-bold">{{ evento.lugar }}</p>
                                 </div>
                             </div>
-
-                            <!-- ENLACE EXTERNO -->
-
-
-                            <!-- VER DETALLES -->
-                            <a [routerLink]="['/vereventos']"
-                                class="btn btn-lg btn-accent-fill rounded-pill mt-3 fw-bold">
+                            <a [routerLink]="['/vereventos']" class="btn btn-accent-fill rounded-pill mt-3 fw-bold">
                                 Ver Detalles <i class="bi bi-arrow-right"></i>
                             </a>
-
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
 
-
-    <!-- Eventos fin-->
-
-
-    <!-- Proyectos-->
-    <section id="proyectos-recientes" class="py-5 bg-white">
-        <div class="container">
-            <div class="text-center mb-5 wow animate_animated animate_fadeIn">
-                <h2 class="display-6 fw-bold text-dark mb-3">Proyectos Recientes</h2>
-                <p class="text-muted mx-auto" style="max-width: 700px;">
-                    Descubre los proyectos que puedan ayudarte a solucionar situaciones para mejorarte
+    <!-- ====================================================================== -->
+    <!-- 8. SECCIÓN: PROYECTOS RECIENTES                                        -->
+    <!-- Flip cards de proyectos con sección colapsable (Cargar más)            -->
+    <!-- ====================================================================== -->
+    <section id="proyectos-recientes" class="py-5 bg-gray-soft">
+        <div class="container py-3">
+            <!-- Encabezado de sección -->
+            <div class="text-center mb-5">
+                <span class="badge-subheading mb-2">Innovación Aplicada</span>
+                <h2 class="section-title">Proyectos Recientes</h2>
+                <div class="section-divider"></div>
+                <p class="text-muted mx-auto max-w-650 mt-3">
+                    Iniciativas y proyectos desarrollados para impulsar el sector cafetalero.
                 </p>
             </div>
 
-            <div *ngIf="proyectos.length === 0" class="text-center p-5">
-                <p class="text-secondary">
-                    No hay proyectos disponibles en este momento.
-                </p>
+            <!-- Estado Vacío -->
+            <div *ngIf="proyectos.length === 0" class="text-center py-5">
+                <p class="text-secondary">No hay proyectos disponibles en este momento.</p>
             </div>
 
+            <!-- Listado de Proyectos -->
             <div *ngIf="proyectos.length > 0" class="row g-4">
-                <div *ngFor="let proyecto of proyectos | slice:0:3; let i = index"
-                    class="col-md-6 col-lg-4 wow animate_animated" [ngClass]="{
-                    'animate_slideInLeft': i === 0,
-                    'animate_fadeInUp': i === 1,
-                    'animate_slideInRight': i === 2
-                }">
+                <!-- Primeros 3 Proyectos -->
+                <div *ngFor="let proyecto of proyectos | slice:0:3; let i = index" class="col-md-6 col-lg-4">
                     <div class="flip-card portfolio-item shadow-sm h-100" (click)="verProyecto(proyecto)">
                         <div class="flip-card-inner">
-                            <div class="flip-card-front card overflow-hidden">
+                            <div class="flip-card-front card border-0">
                                 <img [src]="obtenerUrlImagen(proyecto.imagenUrl)" class="card-img-top portfolio-img"
                                     [alt]="proyecto.nombre">
-                                <div class="card-body text-center">
-                                    <h5 class="fw-bold mb-2 text-primary-custom">{{ proyecto.nombre }}</h5>
+                                <div class="card-body text-center p-4">
+                                    <h5 class="fw-bold mb-2 text-primary-custom text-truncate">{{ proyecto.nombre }}</h5>
                                     <span [class]="obtenerClaseEstatus(proyecto.estado)">
                                         {{ proyecto.estado }}
                                     </span>
@@ -1194,17 +1030,13 @@
 
                             <div [ngClass]="obtenerFondoDinamico(i)"
                                 class="flip-card-back text-white d-flex flex-column justify-content-center p-4">
-
-                                <p class="small mb-3">{{ proyecto.descripcion }}</p>
-
+                                <p class="small mb-3 text-truncate-3">{{ proyecto.descripcion }}</p>
                                 <a [routerLink]="['/verproyectos', proyecto.id]"
-                                    class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2">
+                                    class="btn btn-sm btn-outline-light rounded-pill mt-2">
                                     Detalles del proyecto <i class="bi bi-arrow-right"></i>
                                 </a>
-
-
                                 <button (click)="$event.stopPropagation(); previewFile(proyecto);"
-                                    class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2">
+                                    class="btn btn-sm btn-outline-light rounded-pill mt-2">
                                     Más información <i class="bi bi-search"></i>
                                 </button>
                             </div>
@@ -1212,17 +1044,17 @@
                     </div>
                 </div>
 
+                <!-- Proyectos Adicionales Desplegables -->
                 <div class="collapse w-100" id="masProyectos" *ngIf="proyectos.length > 3">
                     <div class="row g-4 mt-0 pt-0">
-                        <div *ngFor="let proyecto of proyectos | slice:3; let i = index"
-                            class="col-md-6 col-lg-4 wow animate_animated animate_slideInLeft">
+                        <div *ngFor="let proyecto of proyectos | slice:3; let i = index" class="col-md-6 col-lg-4">
                             <div class="flip-card portfolio-item shadow-sm h-100" (click)="verProyecto(proyecto)">
                                 <div class="flip-card-inner">
-                                    <div class="flip-card-front card overflow-hidden">
+                                    <div class="flip-card-front card border-0">
                                         <img [src]="obtenerUrlImagen(proyecto.imagenUrl)"
                                             class="card-img-top portfolio-img" [alt]="proyecto.nombre">
-                                        <div class="card-body text-center">
-                                            <h5 class="fw-bold mb-2 text-primary-custom">{{ proyecto.nombre }}</h5>
+                                        <div class="card-body text-center p-4">
+                                            <h5 class="fw-bold mb-2 text-primary-custom text-truncate">{{ proyecto.nombre }}</h5>
                                             <span [class]="obtenerClaseEstatus(proyecto.estado)">
                                                 {{ proyecto.estado }}
                                             </span>
@@ -1230,17 +1062,13 @@
                                     </div>
                                     <div [ngClass]="obtenerFondoDinamico(i + 3)"
                                         class="flip-card-back text-white d-flex flex-column justify-content-center p-4">
-                                        <p class="small mb-3">{{ proyecto.descripcion }}</p>
-
+                                        <p class="small mb-3 text-truncate-3">{{ proyecto.descripcion }}</p>
                                         <a [routerLink]="['/verproyectos', proyecto.id]"
-                                            class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2">
+                                            class="btn btn-sm btn-outline-light rounded-pill mt-2">
                                             Detalles del proyecto <i class="bi bi-arrow-right"></i>
                                         </a>
-
-
-
                                         <button (click)="$event.stopPropagation(); previewFile(proyecto);"
-                                            class="btn btn-sm btn-outline-light rounded-pill liquid-button mt-2">
+                                            class="btn btn-sm btn-outline-light rounded-pill mt-2">
                                             Más información <i class="bi bi-search"></i>
                                         </button>
                                     </div>
@@ -1251,354 +1079,328 @@
                 </div>
             </div>
 
+            <!-- Botón Cargar Más / Ver Menos -->
             <div class="text-center mt-5" *ngIf="proyectos.length > 3">
-                <a class="btn btn-lg btn-primary-custom" data-bs-toggle="collapse" href="#masProyectos" role="button"
-                    aria-expanded="false" aria-controls="masProyectos">
-                    <span class="collapsed-text">Cargar más proyectos</span>
-                    <span class="collapsing-text"></span>
-                    <span class="expanded-text">Ver menos proyectos</span>
-                </a>
+                <button class="btn btn-outline-primary-custom px-4 rounded-pill" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#masProyectos" aria-expanded="false" aria-controls="masProyectos">
+                    <span class="collapsed-text"><i class="bi bi-plus-circle me-1"></i> Cargar más proyectos</span>
+                    <span class="expanded-text"><i class="bi bi-dash-circle me-1"></i> Ver menos proyectos</span>
+                </button>
             </div>
         </div>
     </section>
-    <!-- Proyectos Fin-->
 
-    <!-- Cursos Inicio-->
-
-    <section id="cursos" class="py-5 bg-light font-montserrat">
-        <div class="container">
-
-            <div class="text-center mb-5 wow animate_animated animate_fadeIn">
-                <h2 class="display-5 fw-bold text-dark mb-3">
-                    Cursos y Capacitación
-                </h2>
-                <p class="text-secondary mx-auto lead" style="max-width: 750px;">
-                    Cursos dedicados al mundo del café.
+       <!-- ====================================================================== -->
+    <!-- 9. SECCIÓN: CURSOS Y CAPACITACIÓN (DISEÑO PREMIUM 3-TIER)              -->
+    <!-- Tarjetas modernas con Grid responsivo y barra de metadatos institucional-->
+    <!-- ====================================================================== -->
+    <section id="cursos" class="py-5 bg-white">
+        <div class="container py-3">
+            <!-- Encabezado de sección -->
+            <div class="text-center mb-5">
+                <span class="badge-subheading mb-2">Formación</span>
+                <h2 class="section-title">Cursos y Capacitación</h2>
+                <div class="section-divider"></div>
+                <p class="text-muted mx-auto max-w-650 mt-3">
+                    Cursos dedicados al fortalecimiento de conocimientos en el mundo del café.
                 </p>
             </div>
 
-            <div *ngIf="cargandoCapacitaciones" class="text-center p-5">
-                <div class="spinner-border text-primary" role="status">
+            <!-- Estado de Carga -->
+            <div *ngIf="cargandoCapacitaciones" class="text-center py-5">
+                <div class="spinner-border text-primary-custom" role="status">
                     <span class="visually-hidden">Cargando...</span>
                 </div>
             </div>
 
-            <div *ngIf="!cargandoCapacitaciones && capacitaciones.length === 0" class="text-center p-5">
-                <p class="text-muted">No hay capacitaciones o cursos activas en este momento.</p>
+            <!-- Estado Vacío -->
+            <div *ngIf="!cargandoCapacitaciones && capacitaciones.length === 0" class="text-center py-5">
+                <p class="text-muted">No hay capacitaciones o cursos activos en este momento.</p>
             </div>
 
-            <div *ngIf="!cargandoCapacitaciones && capacitaciones.length > 0" class="row g-4">
+            <!-- Grid de Cursos Responsivo -->
+            <div *ngIf="!cargandoCapacitaciones && capacitaciones.length > 0" class="cursos-grid">
+                <div *ngFor="let curso of capacitaciones" class="course-card">
+                    
+                    <!-- ========================================================== -->
+                    <!-- 1. SECCIÓN SUPERIOR: IMAGEN CABECERA, FECHA Y MODALIDAD    -->
+                    <!-- ========================================================== -->
+                    <div class="course-card-header">
+                        <!-- Imagen de portada con fallback temático -->
+                        <img src="/Imegenes/estatal.jpeg" class="course-cover-img" [alt]="curso.nombre" />
+                        <div class="course-header-overlay"></div>
 
-                <div *ngFor="let curso of capacitaciones; let i = index" class="col-md-6 col-lg-4 wow animate_animated"
-                    [ngClass]="{'animate_slideInLeft': i === 0, 'animate_fadeInUp': i === 1, 'animate_slideInRight': i === 2}">
-
-                    <div
-                        class="card-premium-effect shadow-lg h-100 position-relative overflow-hidden cursor-pointer bg-white rounded-3">
-
-                        <div class="date-badge" style="z-index: 10;">
+                        <!-- Píldora de Fecha elegante (Naranja Corporativo) -->
+                        <div class="course-date-pill">
                             <span class="day">{{ obtenerFechaCurso(curso.id).getDate() }}</span>
                             <span class="month">{{ obtenerFechaCurso(curso.id) | date:'MMM' }}</span>
                         </div>
 
-                        <div class="card-header-visual d-flex align-items-center justify-content-center"
-                            style="height: 220px; background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);">
-                            <i class="bi bi-mortarboard-fill text-secondary opacity-25" style="font-size: 5rem;"></i>
-                        </div>
-
-                        <div class="content-box p-4">
-                            <h5 class="fw-bolder mb-2 text-primary-accent text-truncate">{{ curso.nombre }}</h5>
-
-                            <p class="text-secondary mb-3 small">
-                                {{ curso.contenido.length > 80 ? (curso.contenido | slice:0:80) + '...' :
-                                curso.contenido }}
-                            </p>
-
-                            <div class="mb-3">
-                                <div class="mb-2"> <span
-                                        class="badge bg-primary-soft text-primary-accent fw-medium rounded-pill">
-                                        <i class="bi bi-people-fill me-1"></i> {{ curso.publicoObjetivo }}
-                                    </span>
-                                </div>
-                                <div> <small class="text-muted fw-bold">
-                                        {{ curso.tipo }}
-                                    </small>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div
-                            class="card-overlay-content bg-primary-custom  text-white d-flex flex-column justify-content-center p-4">
-                            <h5 class="fw-bold mb-3 border-bottom pb-2">
-                                <i class="bi bi-pc-display me-2"></i> {{ curso.disponibilidad }}
-                            </h5>
-
-                            <div class="d-flex align-items-center mb-2">
-                                <i class="bi bi-clock me-3 fs-5 text-warning"></i>
-                                <div>
-                                    <small class="text-secondary-subtle" style="font-size: 0.75rem;">DURACIÓN</small>
-                                    <p class="mb-0 fw-bold">{{ curso.duracion }}</p>
-                                </div>
-                            </div>
-
-                            <div class="d-flex align-items-center mb-2">
-                                <i class="bi bi-currency-dollar me-3 fs-5 text-success"></i>
-                                <div>
-                                    <small class="text-secondary-subtle" style="font-size: 0.75rem;">COSTO</small>
-                                    <p class="mb-0 fw-bold">{{ curso.costo }}</p>
-                                </div>
-                            </div>
-
-                            <div class="d-flex align-items-start mb-3" *ngIf="curso.requisitos">
-                                <i class="bi bi-info-circle me-3 fs-5 text-info"></i>
-                                <div>
-                                    <small class="text-secondary-subtle" style="font-size: 0.75rem;">REQUISITOS</small>
-                                    <p class="mb-0 small lh-sm">{{ curso.requisitos | slice:0:50 }}...</p>
-                                </div>
-                            </div>
-
-                            <a [routerLink]="['/capacitacion']"
-                                class="btn btn-light rounded-pill mt-auto fw-bold text-primary-accent w-100">
-                                Ver Detalles <i class="bi bi-arrow-right ms-1"></i>
-                            </a>
-
-                        </div>
-
+                        <!-- Badge de Modalidad / Tipo -->
+                        <span class="course-type-badge">
+                            <i class="bi bi-mortarboard-fill me-1"></i> {{ curso.tipo }}
+                        </span>
                     </div>
-                </div>
 
-            </div>
-        </div>
-    </section>
-    <!-- Cursos fin-->
+                    <!-- ========================================================== -->
+                    <!-- 2. SECCIÓN CENTRAL: INFORMACIÓN Y AUDIENCIA (FONDO BLANCO)  -->
+                    <!-- ========================================================== -->
+                    <div class="course-card-body">
+                        <!-- Título del Curso -->
+                        <h4 class="course-title" [title]="curso.nombre">
+                            {{ curso.nombre }}
+                        </h4>
 
-    <!-- Sitios-->
+                        <!-- Descripción / Subtítulo -->
+                        <p class="course-description">
+                            {{ curso.contenido }}
+                        </p>
 
-    <section id="colaboraciones" class="py-5 bg-white font-montserrat">
-        <div class="container">
-            <div class="text-center mb-5 wow animate__animated animate__fadeIn">
-                <h2 class="display-5 fw-bold text-dark mb-2">Instituciones y empresas que fortalecen el sector
-                    cafetalero</h2>
-            </div>
+                        <!-- Público Objetivo -->
+                        <div class="course-audience-tag">
+                            <i class="bi bi-people-fill me-2 text-primary-custom"></i>
+                            <span>{{ curso.publicoObjetivo }}</span>
+                        </div>
+                    </div>
 
-            <div class="row g-5">
-                <div class="col-lg-4 text-center">
-                    <h4 class="fw-bold mb-4 text-success border-bottom pb-2">Gobierno</h4>
-                    <div class="logo-grid mb-3">
-                        <a href="https://incafech.gob.mx/" target="_blank" class="logo-item shadow-sm">
-                            <img src="/Imegenes/INCAFECH.webp" alt="INCAFECH">
-                            <span class="logo-title">INCAFECH</span>
+                    <!-- ========================================================== -->
+                    <!-- 3. SECCIÓN INFERIOR: METADATOS Y LLAMADA A LA ACCIÓN (NAVY)-->
+                    <!-- ========================================================== -->
+                    <div class="course-card-footer">
+                        <!-- Barra de Metadatos en 3 Columnas -->
+                        <div class="course-meta-bar">
+                            <!-- Duración (Reloj Naranja) -->
+                            <div class="meta-item">
+                                <div class="meta-icon duration-icon">
+                                    <i class="bi bi-clock-fill"></i>
+                                </div>
+                                <div class="meta-text">
+                                    <span class="meta-label">DURACIÓN</span>
+                                    <span class="meta-value">{{ curso.duracion }}</span>
+                                </div>
+                            </div>
+
+                            <div class="meta-divider"></div>
+
+                            <!-- Costo (Dólar / Verde Esmeralda) -->
+                            <div class="meta-item">
+                                <div class="meta-icon cost-icon">
+                                    <i class="bi bi-currency-dollar"></i>
+                                </div>
+                                <div class="meta-text">
+                                    <span class="meta-label">COSTO</span>
+                                    <span class="meta-value text-success-bright">{{ curso.costo }}</span>
+                                </div>
+                            </div>
+
+                            <div class="meta-divider"></div>
+
+                            <!-- Requisitos (Info Icon) -->
+                            <div class="meta-item" [title]="curso.requisitos || 'Sin requisitos especiales'">
+                                <div class="meta-icon info-icon">
+                                    <i class="bi bi-info-circle-fill"></i>
+                                </div>
+                                <div class="meta-text">
+                                    <span class="meta-label">REQUISITOS</span>
+                                    <span class="meta-value text-truncate">{{ curso.requisitos ? curso.requisitos : 'General' }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botón Ver Detalles (Pill Shape con micro-interacción) -->
+                        <a [routerLink]="['/capacitacion']" class="btn-course-action">
+                            <span>Ver Detalles</span>
+                            <i class="bi bi-arrow-right"></i>
                         </a>
                     </div>
-                    <button type="button" class="btn btn-sm btn-outline-success rounded-pill" data-bs-toggle="modal"
-                        data-bs-target="#modalGobierno">
-                        Ver todas las Instituciones
-                    </button>
-                </div>
-
-                <div class="col-lg-4 text-center">
-                    <h4 class="fw-bold mb-4 text-primary border-bottom pb-2">Organizaciones</h4>
-                    <div class="logo-grid mb-3">
-                        <a href="https://amecafe.org.mx/" target="_blank" class="logo-item shadow-sm">
-                            <img src="/Imegenes/AMECAFE.jpg" alt="AMECAFE">
-                            <span class="logo-title">AMECAFÉ</span>
-                        </a>
-                    </div>
-                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" data-bs-toggle="modal"
-                        data-bs-target="#modalOrganizaciones">
-                        Ver más Organizaciones
-                    </button>
-                </div>
-
-                <div class="col-lg-4 text-center">
-                    <h4 class="fw-bold mb-4 text-dark border-bottom pb-2">Empresas</h4>
-
-
-
-                    <!--<button type="button" class="btn btn-sm btn-outline-dark rounded-pill" data-bs-toggle="modal" data-bs-target="#modalEmpresas">
-                    Ver todas las Empresas
-                </button>-->
 
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- //MODAL ORGANIZACIONES//-->
-    <div class="modal fade" id="modalOrganizaciones" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content border-0 shadow">
-                <div class="modal-header bg-primary text-white">
-                    <h5 class="modal-title fw-bold">Organizaciones Aliadas</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
-                </div>
-                <div class="modal-body bg-light">
-                    <div class="row g-4 justify-content-center">
+    <!-- ====================================================================== -->
+    <!-- 10. SECCIÓN: ALIADOS Y COLABORACIONES                                  -->
+    <!-- Vínculos con Gobierno y Organizaciones del sector cafetalero           -->
+    <!-- ====================================================================== -->
+    <section id="colaboraciones" class="py-5 bg-gray-soft">
+        <div class="container py-3">
+            <!-- Encabezado de sección -->
+            <div class="text-center mb-5">
+                <span class="badge-subheading mb-2">Alianzas Estratégicas</span>
+                <h2 class="section-title">Instituciones y Aliados del Sector</h2>
+                <div class="section-divider"></div>
+            </div>
 
-                        <div class="col-6 col-md-4">
-                            <a href="https://amecafe.org.mx/" target="_blank"
-                                class="logo-item bg-white p-3 d-block text-center rounded">
-                                <img src="/Imegenes/AMECAFE.jpg" class="img-fluid mb-2" style="max-height: 80px;">
-                                <p class="small fw-bold text-dark mb-0">AMECAFE</p>
+            <div class="row g-4 justify-content-center text-center">
+                <!-- Tarjeta: Sector Gobierno -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="partner-card-box p-4 bg-white shadow-sm h-100">
+                        <h4 class="fw-bold mb-3 text-success-custom border-bottom pb-2">Gobierno</h4>
+                        <div class="logo-grid my-3">
+                            <a href="https://incafech.gob.mx/" target="_blank" class="logo-item shadow-xs">
+                                <img src="/Imegenes/INCAFECH.webp" alt="INCAFECH">
+                                <span class="logo-title">INCAFECH</span>
                             </a>
                         </div>
+                        <button type="button" class="btn btn-sm btn-outline-success rounded-pill mt-2"
+                            data-bs-toggle="modal" data-bs-target="#modalGobierno">
+                            Ver todas las Instituciones
+                        </button>
+                    </div>
+                </div>
 
-
-
+                <!-- Tarjeta: Organizaciones Civiles y Productores -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="partner-card-box p-4 bg-white shadow-sm h-100">
+                        <h4 class="fw-bold mb-3 text-primary-custom border-bottom pb-2">Organizaciones</h4>
+                        <div class="logo-grid my-3">
+                            <a href="https://amecafe.org.mx/" target="_blank" class="logo-item shadow-xs">
+                                <img src="/Imegenes/AMECAFE.jpg" alt="AMECAFE">
+                                <span class="logo-title">AMECAFÉ</span>
+                            </a>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-primary-custom rounded-pill mt-2"
+                            data-bs-toggle="modal" data-bs-target="#modalOrganizaciones">
+                            Ver más Organizaciones
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- //MODAL GOBIERNO//-->
-
+    <!-- MODAL: DETALLE INSTITUCIONES DE GOBIERNO -->
     <div class="modal fade" id="modalGobierno" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content border-0 shadow">
-                <div class="modal-header bg-success text-white">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-success-custom text-white">
                     <h5 class="modal-title fw-bold">Instituciones Gubernamentales</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body bg-light">
-                    <div class="row g-4 justify-content-center">
-
+                <div class="modal-body bg-light p-4">
+                    <div class="row g-3 justify-content-center">
                         <div class="col-6 col-md-4">
-                            <a href="https://incafech.gob.mx/" target="_blank"
-                                class="logo-item bg-white p-3 d-block text-center rounded">
-                                <img src="/Imegenes/INCAFECH.webp" class="img-fluid mb-2" style="max-height: 80px;">
+                            <a href="https://incafech.gob.mx/" target="_blank" class="logo-item bg-white p-3 d-block text-center rounded shadow-xs">
+                                <img src="/Imegenes/INCAFECH.webp" class="img-fluid mb-2" style="max-height: 70px;">
                                 <p class="small fw-bold text-dark mb-0">INCAFECH</p>
                             </a>
                         </div>
-
                         <div class="col-6 col-md-4">
-                            <a href="https://www.gob.mx/agricultura" target="_blank"
-                                class="logo-item bg-white p-3 d-block text-center rounded">
-                                <img src="/Imegenes/SADER.jpg" class="img-fluid mb-2" style="max-height: 80px;">
+                            <a href="https://www.gob.mx/agricultura" target="_blank" class="logo-item bg-white p-3 d-block text-center rounded shadow-xs">
+                                <img src="/Imegenes/SADER.jpg" class="img-fluid mb-2" style="max-height: 70px;">
                                 <p class="small fw-bold text-dark mb-0">SADER</p>
                             </a>
                         </div>
-
                         <div class="col-6 col-md-4">
-                            <a href="https://www.gob.mx/fira" target="_blank"
-                                class="logo-item bg-white p-3 d-block text-center rounded">
-                                <img src="/Imegenes/FIRA.png" class="img-fluid mb-2" style="max-height: 80px;">
+                            <a href="https://www.gob.mx/fira" target="_blank" class="logo-item bg-white p-3 d-block text-center rounded shadow-xs">
+                                <img src="/Imegenes/FIRA.png" class="img-fluid mb-2" style="max-height: 70px;">
                                 <p class="small fw-bold text-dark mb-0">FIRA</p>
                             </a>
                         </div>
-
                         <div class="col-6 col-md-4">
-                            <a href="https://www.gob.mx/inifap" target="_blank"
-                                class="logo-item bg-white p-3 d-block text-center rounded">
-                                <img src="/Imegenes/INAFAP.jpg" class="img-fluid mb-2" style="max-height: 80px;">
+                            <a href="https://www.gob.mx/inifap" target="_blank" class="logo-item bg-white p-3 d-block text-center rounded shadow-xs">
+                                <img src="/Imegenes/INAFAP.jpg" class="img-fluid mb-2" style="max-height: 70px;">
                                 <p class="small fw-bold text-dark mb-0">INIFAP</p>
                             </a>
                         </div>
-
                         <div class="col-6 col-md-4">
-                            <a href="https://www.gob.mx/siap" target="_blank"
-                                class="logo-item bg-white p-3 d-block text-center rounded">
-                                <img src="/Imegenes/SIAP.jpg" class="img-fluid mb-2" style="max-height: 80px;">
+                            <a href="https://www.gob.mx/siap" target="_blank" class="logo-item bg-white p-3 d-block text-center rounded shadow-xs">
+                                <img src="/Imegenes/SIAP.jpg" class="img-fluid mb-2" style="max-height: 70px;">
                                 <p class="small fw-bold text-dark mb-0">SIAP</p>
                             </a>
                         </div>
-
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- //MODAL EMPRESAS//-->
-    <!--<div class="modal fade" id="modalEmpresas" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content border-0 shadow">
-            <div class="modal-header bg-dark text-white">
-                <h5 class="modal-title fw-bold">Empresas del Sector</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body bg-light">
-                <div class="row g-4 justify-content-center">
-                    
-                    <div class="col-6 col-md-4">
-                        <a href="#" target="_blank" class="logo-item bg-white p-3 d-block text-center rounded">
-                            <img src="assets/img/colaboradores/emp-1.png" class="img-fluid mb-2" style="max-height: 80px;">
-                            <p class="small fw-bold text-dark mb-0">Exportadora Central</p>
-                        </a>
+    <!-- MODAL: DETALLE ORGANIZACIONES -->
+    <div class="modal fade" id="modalOrganizaciones" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-md modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title fw-bold">Organizaciones Aliadas</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body bg-light p-4">
+                    <div class="row g-3 justify-content-center">
+                        <div class="col-8">
+                            <a href="https://amecafe.org.mx/" target="_blank" class="logo-item bg-white p-3 d-block text-center rounded shadow-xs">
+                                <img src="/Imegenes/AMECAFE.jpg" class="img-fluid mb-2" style="max-height: 70px;">
+                                <p class="small fw-bold text-dark mb-0">AMECAFÉ</p>
+                            </a>
+                        </div>
                     </div>
-                    
-                    </div>
+                </div>
             </div>
         </div>
     </div>
-</div> -->
 
+    <!-- ====================================================================== -->
+    <!-- 11. PIE DE PÁGINA (FOOTER INSTITUCIONAL)                               -->
+    <!-- Enlaces rápidos, datos de contacto, iframe de mapa y copyright        -->
+    <!-- ====================================================================== -->
     <footer class="footer-section bg-primary-custom text-white py-5">
         <div class="container">
-            <div class="row align-items-start">
-                <!-- Columna izquierda: enlaces y contacto -->
-                <div class="col-lg-8 mb-4">
-                    <div class="row">
-                        <!-- Logo -->
-
-
-                        <!-- Enlaces -->
-                        <div class="col-md-3 mb-3">
-                            <h5>Enlaces Rápidos</h5>
-                            <a href="/sobre-nosotros" class="d-block text-white-50 mb-2">Sobre ADICAM</a>
-
+            <div class="row align-items-start g-4">
+                <!-- Columna Enlaces y Contacto -->
+                <div class="col-lg-8">
+                    <div class="row g-4">
+                        <!-- Enlaces Rápidos -->
+                        <div class="col-md-4">
+                            <h5 class="fw-bold mb-3">Enlaces Rápidos</h5>
+                            <a routerLink="/sobre-nosotros" class="d-block text-white-50 mb-2 text-decoration-none hover-white">Sobre ADICAM</a>
+                            <a routerLink="/verproyectos" class="d-block text-white-50 mb-2 text-decoration-none hover-white">Proyectos</a>
+                            <a routerLink="/vermapas" class="d-block text-white-50 mb-2 text-decoration-none hover-white">Mapas</a>
                         </div>
 
                         <!-- Servicios -->
-                        <div class="col-md-3 mb-3">
-                            <h5>Servicios</h5>
-                            <a href="/capacitacion" class="d-block text-white-50 mb-2">Cursos y Capacitación</a>
-
-                            <a href="/contacto" class="d-block text-white-50 mb-2">Contacto</a>
+                        <div class="col-md-4">
+                            <h5 class="fw-bold mb-3">Servicios</h5>
+                            <a routerLink="/capacitacion" class="d-block text-white-50 mb-2 text-decoration-none hover-white">Cursos y Capacitación</a>
+                            <a routerLink="/asistencia" class="d-block text-white-50 mb-2 text-decoration-none hover-white">Asistencia Técnica</a>
+                            <a routerLink="/contacto" class="d-block text-white-50 mb-2 text-decoration-none hover-white">Contacto</a>
                         </div>
 
-                        <!-- Contacto -->
-                        <div class="col-md-3 mb-3">
-                            <h5>Contacto</h5>
-                            <p class="text-white-50 mb-2">TecNM Campus Frontera Comalapa</p>
-                            <p class="text-white-50 mb-2">Carretera Frontera Comalapa-Huixnayal Km. 1.5</p>
-                            <p class="text-white-50 mb-2">Frontera Comalapa, Chiapas, C.P. 30149</p>
-                            <p class="text-white-50 mb-2">(+52) 963 631 0154</p>
-                            <a href="mailto:dir_fcomalapa@tecnm.mx"
-                                class="text-white-50 text-decoration-none">dir_fcomalapa@tecnm.mx</a>
+                        <!-- Información de Contacto -->
+                        <div class="col-md-4">
+                            <h5 class="fw-bold mb-3">Contacto</h5>
+                            <p class="text-white-50 mb-1 small">TecNM Campus Frontera Comalapa</p>
+                            <p class="text-white-50 mb-1 small">Carr. Frontera Comalapa - Huixnayal Km 1.5</p>
+                            <p class="text-white-50 mb-1 small">Frontera Comalapa, Chiapas, C.P. 30149</p>
+                            <p class="text-white-50 mb-1 small">(+52) 963 631 0154</p>
+                            <a href="mailto:dir_fcomalapa@tecnm.mx" class="text-white-50 text-decoration-none small hover-white">dir_fcomalapa@tecnm.mx</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Columna derecha: mapa -->
-                <div class="col-lg-4 mb-4">
-                    <div class="map-container border border-light rounded shadow-sm overflow-hidden">
+                <!-- Columna Mapa Google Maps -->
+                <div class="col-lg-4">
+                    <div class="map-container border border-secondary rounded shadow-sm overflow-hidden">
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d21732.823357994443!2d-92.14589860355157!3d15.652617892390273!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x858da266a660c6db%3A0x35c59893a953c3ab!2sInstituto%20Tecnol%C3%B3gico%20de%20Frontera%20Comalapa!5e0!3m2!1ses!2smx!4v1697671046318!5m2!1ses!2smx"
-                            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade" title="Ubicación en el mapa">
+                            width="100%" height="180" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade" title="Ubicación TecNM">
                         </iframe>
                     </div>
                 </div>
             </div>
 
-            <!-- Línea inferior -->
-            <div class="row mt-4 pt-3 border-top border-light">
-                <div class="col-md-6">
-                    <div class="social-links">
-                        <a href="#" class="text-white-50 me-3"><i class="bi bi-facebook"></i></a>
-
-                        <a href="#" class="text-white-50"><i class="bi bi-twitter"></i></a>
+            <!-- Barra Inferior de Copyright y Redes -->
+            <div class="row mt-4 pt-3 border-top border-secondary align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                    <div class="social-links d-inline-flex gap-3">
+                        <a href="#" class="text-white-50 hover-white" aria-label="Facebook"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#" class="text-white-50 hover-white" aria-label="Twitter"><i class="bi bi-twitter-x fs-5"></i></a>
                     </div>
                 </div>
-                <div class="col-md-6 text-md-end">
-                    <div class="footer-bottom-links">
-                        <span class="text-white-50 me-3">ADICAM 2026 Todos los derechos reservados para ANDI, MAYK,
-                            JESUS Y JULIO</span>
-                        <a href="#" class="text-white-50 me-3">Políticas de Privacidad</a>
-                        <a href="#" class="text-white-50 me-3">Términos de Uso</a>
-                        <a href="#" class="text-white-50">Mapa del Sitio</a>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="footer-bottom-links small text-white-50">
+                        <span class="me-3">© 2026 ADICAM - Todos los derechos reservados.</span>
+                        <a routerLink="/privacidad" class="text-white-50 text-decoration-none me-2">Privacidad</a>
+                        <a routerLink="/terminos" class="text-white-50 text-decoration-none">Términos</a>
                     </div>
                 </div>
             </div>
