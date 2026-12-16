@@ -15,7 +15,7 @@ export class TransferenciaComponent implements OnInit {
   listaDatos: any[] = [];
   // URL base para descargar los archivos desde tu backend
   // Asegúrate de que coincida con tu configuración de archivos estáticos en Spring
-  readonly URL_ARCHIVOS = 'http://localhost:8080/uploads/'; 
+  readonly URL_ARCHIVOS = '/uploads/'; 
 
   constructor(private transferenciaService: TransferenciaService, private router: Router) {}
 
