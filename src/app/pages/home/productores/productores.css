@@ -1,381 +1,701 @@
-.navbar-superior { background: #fff; border-bottom: 3px solid #003b6f; padding: 5px 20px; }
-.logo-container img { height: 60px; }
-
-.navbar-inferior { background: #003b6f; color: #fff; padding: 10px 20px; font-weight: bold; }
-
-
-.container {
-  padding: 30px;
-  background-color: #f8f9fa;
+/* =========================================
+   BASE Y LAYOUT GENERAL
+   ========================================= */
+.pagina-productores {
+  min-height: 100vh;
+  background-color: #f4f6f9;
+  color: #1e293b;
+  display: flex;
+  flex-direction: column;
 }
 
-/* ===== HEADER ===== */
-.header-prod {
-  margin-bottom: 30px;
-  text-align: center;
-}
-
-/* ===== TARJETA ===== */
-.calc-card {
-  max-width: 500px;
+.main-wrapper {
+  width: 100%;
+  max-width: 1240px;
   margin: 0 auto;
-  background: white;
-  border-radius: 15px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  padding: 20px 24px 56px;
+  flex: 1;
+}
+
+/* =========================================
+   CABECERA INSTITUCIONAL (LOGOS Y NAVBAR)
+   ========================================= */
+.navbar-superior {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 10px 24px;
+}
+
+.logo-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.logo-container img {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+}
+
+.navbar-inferior {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: linear-gradient(90deg, #002855 0%, #003b6f 100%);
+  color: #ffffff;
+  padding: 12px 24px;
+  border-bottom: 3px solid #D4AF37;
+  box-shadow: 0 4px 12px rgba(0, 40, 85, 0.14);
+}
+
+.nav-content {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn-regreso {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  padding: 7px 18px;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-regreso:hover {
+  background: #ffffff;
+  color: #003b6f;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.nav-titulo {
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  border-left: 2px solid rgba(255, 255, 255, 0.35);
+  padding-left: 20px;
+}
+
+.btn-regresar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-regresar:hover {
+  background: #D4AF37;
+  border-color: #D4AF37;
+  color: #002855;
+  transform: translateX(-3px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.btn-regresar:active {
+  transform: scale(0.97);
+}
+
+.btn-regresar .arrow-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+/* =========================================
+   MENÚ INICIAL
+   ========================================= */
+.menu-inicial {
+  padding: 16px 0 32px;
+}
+
+.menu-header {
+  margin-bottom: 36px;
+}
+
+.menu-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #8a6d14;
+  background: #fef9e7;
+  border: 1px solid #f3e2a9;
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-bottom: 12px;
+}
+
+.menu-header h1 {
+  font-size: 2rem;
+  letter-spacing: 0.4px;
+  margin-bottom: 8px;
+}
+
+.menu-subtitle {
+  color: #64748b;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.menu-grid {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.opcion-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #003b6f;
+  border-radius: 18px;
+  padding: 36px 28px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.28s ease;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.opcion-card:hover {
+  transform: translateY(-6px);
+  background: #003b6f;
+  border-color: #003b6f;
+  border-top-color: #D4AF37;
+  color: #ffffff;
+  box-shadow: 0 18px 36px rgba(0, 59, 111, 0.22);
+}
+
+.icon-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: #eef4fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transition: background 0.28s ease;
+}
+
+.opcion-card:hover .icon-circle {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.opcion-card i {
+  font-size: 2.1rem;
+  color: #003b6f;
+  transition: color 0.28s ease;
+}
+
+.opcion-card:hover i {
+  color: #D4AF37;
+}
+
+.opcion-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.opcion-card p {
+  font-size: 0.95rem;
+  color: #64748b;
+  margin-bottom: 20px;
+  flex: 1;
+  transition: color 0.28s ease;
+}
+
+.opcion-card:hover p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.opcion-cta {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #003b6f;
+  transition: color 0.28s ease;
+}
+
+.opcion-card:hover .opcion-cta {
+  color: #D4AF37;
+}
+
+.badge-premium {
+  position: absolute;
+  top: -13px;
+  right: 22px;
+  background: #D4AF37;
+  color: #002855;
+  padding: 5px 14px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
+}
+
+/* =========================================
+   CALCULADORA DEL PRODUCTOR DE CAFÉ
+   ========================================= */
+.modulo-calculadora {
+  width: 100%;
+  padding: 8px 0 24px;
+}
+
+.calc-card {
+  max-width: 540px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
   overflow: hidden;
 }
 
-/* ===== CABECERA ===== */
 .calc-header {
-  background: #1B396A;
-  color: white;
-  padding: 20px;
+  background: linear-gradient(135deg, #0f2c59 0%, #1B396A 100%);
+  color: #ffffff;
+  padding: 26px 28px 22px;
   text-align: center;
+  border-bottom: 3px solid #D4AF37;
+}
+
+.header-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
 }
 
 .calc-header h2 {
-  margin-bottom: 6px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  color: #ffffff;
+  line-height: 1.25;
 }
 
-.calc-header p {
-  font-size: 0.85rem;
-  opacity: 0.9;
+/* Badge de estado de conexión en tiempo real */
+.badge-rt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.24);
 }
 
-/* ===== CUERPO ===== */
+.badge-rt .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94a3b8;
+  display: inline-block;
+}
+
+.badge-rt.online {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #d1fae5;
+}
+
+.badge-rt.online .dot {
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+}
+
+.badge-rt.offline {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fef3c7;
+}
+
+.badge-rt.offline .dot {
+  background: #fbbf24;
+}
+
+.calc-subtitle {
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
+/* Cuerpo de la calculadora */
 .calc-body {
-  padding: 25px;
+  padding: 28px;
 }
 
-/* ===== INPUTS ===== */
-.input-group {
-  margin-bottom: 20px;
-}
-
-.input-group label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: bold;
-  color: #444;
-}
-
-.input-group input,
-.input-group select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 1rem;
-  box-sizing: border-box;
-}
-
-.input-group input:focus,
-.input-group select:focus {
-  outline: none;
-  border-color: #1B396A;
-  box-shadow: 0 0 0 2px rgba(27, 57, 106, 0.15);
-}
-
-/* ===== RESULTADOS ===== */
-.results {
-  background: #f1f4f8;
-  padding: 20px;
+/* Alerta de error de conexión */
+.alert-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
   border-radius: 10px;
-  margin-top: 20px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  margin-bottom: 22px;
+}
+
+.alert-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #dc2626;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+/* Campos aislados para no chocar con .input-group de Bootstrap */
+.calc-body .input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+  width: 100%;
+}
+
+.calc-body .input-group label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #334155;
+}
+
+.calc-body .input-group input,
+.calc-body .input-group select {
+  width: 100%;
+  padding: 11px 14px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.98rem;
+  color: #0f172a;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.calc-body .input-group input:focus,
+.calc-body .input-group select:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: #003b6f;
+  box-shadow: 0 0 0 3px rgba(0, 59, 111, 0.14);
+}
+
+.calc-divider {
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+  margin: 22px 0;
+}
+
+/* Resultados */
+.results {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 18px 20px;
+  border-radius: 12px;
 }
 
 .result-item {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 10px;
-  font-size: 1.05rem;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
 }
 
 .result-item span:first-child {
-  color: #555;
+  color: #475569;
+}
+
+.text-green {
+  color: #15803d;
 }
 
 .highlight {
-  border-top: 2px solid #ccc;
-  padding-top: 15px;
-  font-weight: bold;
-  color: #1B396A;
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 14px;
+  margin-top: 12px;
+  margin-bottom: 0;
+  font-weight: 700;
+  color: #003b6f;
+  align-items: center;
 }
 
-/* ===== VALORES ===== */
 .value {
-  font-weight: 600;
+  font-weight: 700;
+  color: #0f172a;
 }
 
 .value.total {
-  font-size: 1.5rem;
+  font-size: 1.55rem;
+  color: #003b6f;
 }
 
-/* ===== PIE ===== */
-.calc-footer {
-  padding: 15px;
+/* Estado sin datos */
+.no-data-msg {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 20px 16px;
   text-align: center;
 }
 
+.no-data-msg p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+/* Pie de tarjeta */
+.calc-footer {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  padding: 14px 24px;
+  text-align: center;
+}
+
+.calc-footer p {
+  margin: 0 0 4px;
+  font-size: 0.82rem;
+  color: #475569;
+}
+
 .calc-footer small {
-  font-size: 0.75rem;
-  color: #666;
+  font-size: 0.76rem;
+  color: #64748b;
+  display: block;
 }
-
-/* ===== BOTÓN (por si luego lo usas) ===== */
-.btn-save {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  background: #28a745;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.btn-save:hover {
-  background: #218838;
-}
-
-
-
-
-
-.btn-regresar {
-  display: flex;
-  align-items: center;
-  padding: 8px 18px;
-  background-color: #007bff; /* Azul primario */
-  color: white;
-  border: none;
-  border-radius: 8px; /* Bordes redondeados modernos */
-  font-weight: 500;
-  font-size: 14px;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
-  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.2);
-  gap: 8px;
-}
-
-/* Al pasar el mouse (Hover) */
-.btn-regresar:hover {
-  background-color: #0056b3; /* Azul más oscuro */
-  box-shadow: 0 4px 8px rgba(0, 86, 179, 0.3);
-  transform: translateX(-3px); /* Se mueve ligeramente a la izquierda */
-}
-
-/* Al hacer clic (Active) */
-.btn-regresar:active {
-  transform: scale(0.95); /* Efecto de presionado */
-}
-
-.btn-regresar .icon {
-  font-weight: bold;
-}
-
-/* Estilos para el simulador */
-.punto-sim {
-  margin-bottom: 25px;
-  padding: 15px;
-  border-left: 4px solid #1B396A;
-}
-
-.gray-bg { background: #f9f9f9; }
-
-.check-group {
-  margin: 15px 0;
-  display: flex;
-  justify-content: space-between;
-}
-
-
-
-
-
 
 /* =========================================
-   ESTILOS FINALES: MENÚ Y SIMULADOR ADICAM
+   SIMULADOR ADICAM
    ========================================= */
-
-/* 1. CENTRADO GENERAL */
-.menu-inicial, .fade-in {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
+.simulador-container {
+  width: 100%;
 }
 
-/* 2. CARDS DEL MENÚ SEPARADAS (50px / 5cm aprox) */
-.menu-inicial .row {
-    width: 100%;
-    max-width: 1000px;
-    margin-top: 30px;
-    gap: 50px !important; /* Separación entre las dos opciones */
-    display: flex;
-    justify-content: center;
+.sim-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #8a6d14;
+  margin-bottom: 4px;
 }
 
-.opcion-card {
-    background: #ffffff !important;
-    border: 2px solid #003b6f !important;
-    border-radius: 20px !important;
-    padding: 40px !important;
-    text-align: center !important;
-    cursor: pointer !important;
-    transition: all 0.3s ease !important;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.05) !important;
-    position: relative;
-    height: 100%;
-}
-
-.opcion-card:hover {
-    transform: translateY(-10px) !important;
-    background: #003b6f !important;
-    color: #ffffff !important;
-    box-shadow: 0 15px 35px rgba(0, 59, 111, 0.3) !important;
-}
-
-.opcion-card i {
-    font-size: 3.5rem !important;
-    color: #003b6f !important;
-    margin-bottom: 20px !important;
-    display: block !important;
-}
-
-.opcion-card:hover i {
-    color: #D4AF37 !important; /* Dorado al hover */
-}
-
-/* Badge "Recomendado" */
-.badge-premium {
-    position: absolute;
-    top: -15px;
-    right: 20px;
-    background: #D4AF37 !important;
-    color: #003b6f !important;
-    padding: 5px 15px;
-    border-radius: 20px;
-    font-weight: bold;
-    font-size: 0.8rem;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-}
-
-/* 3. SIMULADOR: COLORES INSTITUCIONALES */
 .text-institucional {
-    color: #003b6f !important;
-    font-weight: bold;
+  color: #003b6f;
+  font-weight: 700;
 }
 
 .bg-institucional {
-    background-color: #003b6f !important;
-    color: #ffffff !important;
+  background-color: #003b6f !important;
+  color: #ffffff !important;
 }
 
-/* Forzar azul en headers que dicen bg-primary o bg-dark en tu HTML */
-.card-header.bg-primary, 
-.card-header.bg-dark,
-.card-header.bg-institucional {
-    background-color: #003b6f !important;
-    border-bottom: 2px solid #D4AF37 !important; /* Línea dorada divisoria */
-    font-weight: bold !important;
+.sim-card {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
+  overflow: hidden;
 }
 
-/* Forzar botones azules institucionales */
+.sim-card .card-header.bg-primary,
+.sim-card .card-header.bg-dark,
+.sim-card .card-header.bg-institucional,
+.sim-dashboard .card-header.bg-institucional {
+  background: linear-gradient(90deg, #002855 0%, #003b6f 100%) !important;
+  border-bottom: 2px solid #D4AF37 !important;
+  font-weight: 700;
+  padding: 13px 20px;
+}
+
+.sim-card .card-body {
+  padding: 20px;
+}
+
+.sim-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.sim-card .form-control,
+.sim-card .form-select {
+  border-color: #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.94rem;
+}
+
+.sim-card .form-control:focus,
+.sim-card .form-select:focus {
+  border-color: #003b6f;
+  box-shadow: 0 0 0 3px rgba(0, 59, 111, 0.14);
+}
+
 .btn-outline-primary {
-    border-color: #003b6f !important;
-    color: #003b6f !important;
+  border-color: #003b6f;
+  color: #003b6f;
+  font-weight: 600;
 }
 
-.btn-outline-primary.active, .btn-outline-primary:hover {
-    background-color: #003b6f !important;
-    color: #ffffff !important;
+.btn-outline-primary.active,
+.btn-outline-primary:hover {
+  background-color: #003b6f !important;
+  border-color: #003b6f !important;
+  color: #ffffff !important;
 }
 
-.btn-primary, .btn-success {
-    background-color: #003b6f !important;
-    border: none !important;
-    font-weight: bold !important;
+.btn-primary {
+  background-color: #003b6f !important;
+  border: none !important;
+  font-weight: 600;
+  border-radius: 10px;
 }
 
-/* DASHBOARD DERECHO (El momento de la verdad) */
-.scenario {
-    background: #ffffff !important;
-    border-radius: 10px !important;
-    padding: 15px !important;
-    margin-bottom: 15px !important;
-    border-left: 5px solid #003b6f !important;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05) !important;
+.btn-generar {
+  background: linear-gradient(90deg, #002855 0%, #003b6f 100%) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  letter-spacing: 0.4px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-generar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 59, 111, 0.25) !important;
+}
+
+/* Dashboard derecho */
+.sim-dashboard {
+  border-radius: 16px !important;
+}
+
+.scenario-local {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #64748b;
+  border-radius: 10px;
+  padding: 14px 16px;
 }
 
 .scenario h6 {
-    color: #003b6f !important;
-    font-weight: bold !important;
-    text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.3px;
 }
 
-/* Inputs y Selects */
-.form-control:focus, .form-select:focus {
-    border-color: #003b6f !important;
-    box-shadow: 0 0 0 0.25rem rgba(0, 59, 111, 0.2) !important;
+.beneficio-box {
+  border: 1px solid #e2e8f0;
 }
 
-/* 4. ANIMACIONES */
+.disclaimer-text {
+  font-size: 0.72rem;
+  letter-spacing: 0.3px;
+}
+
+.semaforo {
+  border-radius: 10px !important;
+}
+
+/* =========================================
+   ANIMACIONES Y RESPONSIVE
+   ========================================= */
 .fade-in {
-    animation: fadeIn 0.6s ease-out;
+  animation: fadeIn 0.35s ease-out;
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
+@media (max-width: 768px) {
+  .main-wrapper {
+    padding: 16px 14px 40px;
+  }
 
-/* Contenedor principal de la barra */
-.navbar-global-cafe {
-  background: #002147; /* Azul institucional TecNM */
-  padding: 12px 25px;
-  display: flex;
-  align-items: center;
-  border-bottom: 4px solid #003b6f; /* Línea de contraste */
-  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-  width: 100%;
+  .logo-container {
+    justify-content: center;
+  }
+
+  .logo-container img {
+    height: 44px;
+  }
+
+  .nav-titulo {
+    border-left: none;
+    padding-left: 0;
+    font-size: 1rem;
+  }
+
+  .calc-header,
+  .calc-body {
+    padding: 20px 18px;
+  }
 }
-
-.nav-content {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-/* El botón de regreso estilizado */
-.btn-regreso {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-  padding: 8px 20px;
-  border-radius: 50px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.btn-regreso:hover {
-  background: #003b6f;
-  color: #000000;
-  transform: translateX(-5px); /* Pequeño efecto de movimiento */
-}
-
-/* El título */
-.nav-titulo {
-  color: #ffffff;
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  border-left: 2px solid #e1e6ef;
-  padding-left: 20px;
+.simulador-container .sticky-top {
+  top: 82px !important;
 }
